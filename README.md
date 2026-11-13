@@ -15,3 +15,37 @@ Port of GOV.UK Frontend Nunjucks templates to Jinja templates for Python.
    ```bash
    ./build.sh
    ```
+
+## Running tests
+
+1. Create a virtual environment:
+
+   ```bash
+   python3.13 -m venv --prompt . --upgrade-deps .venv
+   ```
+
+1. Activate the virtual environment:
+
+   ```bash
+   source .venv/bin/activate
+   ```
+
+1. Install packages:
+
+   ```bash
+   pip install -e .[dev]
+   ```
+
+1. Run tests:
+
+   ```bash
+   pytest
+   ```
+
+## Formatting code
+
+To format the code:
+
+```bash
+black .
+```

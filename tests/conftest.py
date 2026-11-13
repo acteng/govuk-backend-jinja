@@ -1,0 +1,66 @@
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Generator
+
+import pytest
+from jinja2 import Environment, PackageLoader, PrefixLoader, Template
+from pytest import Metafunc
+
+
+@dataclass(frozen=True)
+class FrontendFixture:
+    component: str
+    example: str
+    options: dict[str, Any]
+    html: str
+
+
+@pytest.fixture(name="env", scope="session")
+def env_fixture() -> Environment:
+    loader = PrefixLoader({"govuk_backend_jinja": PackageLoader("govuk_backend_jinja")})
+    return Environment(loader=loader, autoescape=True)
+
+
+@pytest.fixture(name="template")
+def template_fixture(env: Environment, component: str) -> Template:
+    macro = _to_pascal_case(component)
+
+    source = f"""
+        {{%- from "govuk_backend_jinja/components/{component}/macro.html" import govuk{macro} -%}}
+        {{{{- govuk{macro}(params) -}}}}
+        """
+
+    return env.from_string(source)
+
+
+def pytest_generate_tests(metafunc: Metafunc) -> None:
+    params = [
+        pytest.param(
+            fixture.component,
+            fixture.example,
+            fixture.options,
+            fixture.html,
+            id=f"{fixture.component}-{fixture.example}",
+        )
+        for fixture in _load_frontend_fixtures()
+    ]
+    metafunc.parametrize("component,example,options,html", params)
+
+
+def _load_frontend_fixtures() -> Generator[FrontendFixture, None, None]:
+    dist_path = Path("node_modules/govuk-frontend/dist")
+
+    for fixture_path in sorted(dist_path.glob("govuk/components/*/fixtures.json")):
+        with fixture_path.open("r") as fixture_file:
+            fixtures = json.load(fixture_file)
+            component = fixtures["component"]
+
+            for fixture in fixtures["fixtures"]:
+                yield FrontendFixture(
+                    component=component, example=fixture["name"], options=fixture["options"], html=fixture["html"]
+                )
+
+
+def _to_pascal_case(string: str) -> str:
+    return "".join(segment.title() for segment in string.split("-"))
