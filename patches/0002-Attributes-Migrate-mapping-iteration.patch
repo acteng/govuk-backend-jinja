@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Tue, 17 Nov 2026 15:28:17 +0000
+Subject: [PATCH] Attributes: Migrate mapping iteration
+
+---
+ src/govuk_backend_jinja/templates/macros/attributes.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
+index a92b860..4ec6307 100644
+--- a/src/govuk_backend_jinja/templates/macros/attributes.html
++++ b/src/govuk_backend_jinja/templates/macros/attributes.html
+@@ -71,7 +71,7 @@
+ 
+   {#- Append attribute name/value pairs -#}
+   {%- elif attributes is mapping and attributes is not escaped %}
+-    {% for name, item in attributes %}
++    {% for name, item in attributes.items() %}
+       {#- Set default attribute options -#}
+       {% set options = item if item is mapping and item is not escaped else {
+         value: item,
+-- 
+2.43.0
+

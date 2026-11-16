@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Mon, 16 Nov 2026 16:54:30 +0000
+Subject: [PATCH] Button: Migrate operators
+
+---
+ .../templates/components/button/template.html                   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/button/template.html b/src/govuk_backend_jinja/templates/components/button/template.html
+index 400d2e4..0623910 100644
+--- a/src/govuk_backend_jinja/templates/components/button/template.html
++++ b/src/govuk_backend_jinja/templates/components/button/template.html
+@@ -37,7 +37,7 @@
+   {%- if params.value %} value="{{ params.value }}"{% endif %}
+   {%- if params.name %} name="{{ params.name }}"{% endif %}
+   {%- if params.disabled %} disabled aria-disabled="true"{% endif %}
+-  {%- if params.preventDoubleClick !== undefined %} data-prevent-double-click="{{ params.preventDoubleClick }}"{% endif %}
++  {%- if params.preventDoubleClick != undefined %} data-prevent-double-click="{{ params.preventDoubleClick }}"{% endif %}
+   {{- commonAttributes | safe }}>
+   {{ params.html | safe | trim | indent(2) if params.html else params.text }}
+   {{- _startIcon() | safe if params.isStartButton }}
+-- 
+2.43.0
+

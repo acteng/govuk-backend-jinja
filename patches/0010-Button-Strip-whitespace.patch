@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Mon, 16 Nov 2026 18:17:44 +0000
+Subject: [PATCH] Button: Strip whitespace
+
+---
+ .../templates/components/button/template.html        | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/button/template.html b/src/govuk_backend_jinja/templates/components/button/template.html
+index d2632a1..04335d8 100644
+--- a/src/govuk_backend_jinja/templates/components/button/template.html
++++ b/src/govuk_backend_jinja/templates/components/button/template.html
+@@ -3,13 +3,13 @@
+ {#- Set classes for this component #}
+ {%- set classNames = "govuk-button" -%}
+ 
+-{%- if params.classes %}
++{%- if params.classes -%}
+   {% set classNames = classNames + " " + params.classes %}
+-{% endif %}
++{%- endif %}
+ 
+-{%- if params.isStartButton %}
++{%- if params.isStartButton -%}
+   {% set classNames = classNames + " govuk-button--start" %}
+-{% endif %}
++{%- endif %}
+ 
+ {%- macro _startIcon() %}
+   {#- The SVG needs `focusable="false"` so that Internet Explorer does not
+@@ -26,13 +26,13 @@
+ 
+ {#- Actually create a button... or a link! #}
+ 
+-{%- if params.href %}
++{%- if params.href -%}
+ <a href="{{ params.href if params.href else '#' }}" role="button" draggable="false" {{- commonAttributes | safe }}>
+   {{ params.html | safe | trim | indent(2) if params.html else params.text }}
+   {{- _startIcon() | safe if params.isStartButton }}
+ </a>
+ 
+-{%- else %}
++{%- else -%}
+ <button type="{{ params.type if params.type else 'submit' }}"
+   {%- if params.value %} value="{{ params.value }}"{% endif %}
+   {%- if params.name %} name="{{ params.name }}"{% endif %}
+-- 
+2.43.0
+

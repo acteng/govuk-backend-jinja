@@ -1,0 +1,52 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Tue, 17 Nov 2026 15:52:53 +0000
+Subject: [PATCH] Attributes: Strip whitespace
+
+---
+ .../templates/macros/attributes.html             | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
+index 565b40d..ab84987 100644
+--- a/src/govuk_backend_jinja/templates/macros/attributes.html
++++ b/src/govuk_backend_jinja/templates/macros/attributes.html
+@@ -71,7 +71,7 @@
+     {% set ns.attributesHtml = attributes %}
+ 
+   {#- Append attribute name/value pairs -#}
+-  {%- elif attributes is mapping and attributes is not escaped %}
++  {%- elif attributes is mapping and attributes is not escaped -%}
+     {% for name, item in attributes.items() %}
+       {#- Set default attribute options -#}
+       {% set options = item if item is mapping and item is not escaped else {
+@@ -92,19 +92,19 @@
+ 
+       {#- Otherwise assume escaping is necessary -#}
+       {#- https://github.com/alphagov/govuk-frontend/issues/4940 -#}
+-      {%- else %}
+-        {% set value = options.value %}
+-        {% set valueEscaped = options.value | escape %}
++      {%- else -%}
++        {% set value = options.value -%}
++        {% set valueEscaped = options.value | escape -%}
+       {% endif %}
+ 
+       {#- Output ` name` only (no value) for boolean attributes -#}
+       {% if options.optional is true and value is true %}
+         {% set ns.attributesHtml = ns.attributesHtml + " " + name | escape %}
+       {#- Skip optional empty attributes or output ` name="value"` pair by default -#}
+-      {% elif (options.optional is true and value not in [undefined, null, false]) or options.optional is not true %}
+-        {% set ns.attributesHtml = ns.attributesHtml + " " + name | escape + '="' | safe + valueEscaped + '"' | safe %}
+-      {% endif %}
+-    {% endfor %}
++      {% elif (options.optional is true and value not in [undefined, null, false]) or options.optional is not true -%}
++        {% set ns.attributesHtml = ns.attributesHtml + " " + name | escape + '="' | safe + valueEscaped + '"' | safe -%}
++      {% endif -%}
++    {% endfor -%}
+   {% endif -%}
+ 
+   {{- ns.attributesHtml | safe -}}
+-- 
+2.43.0
+

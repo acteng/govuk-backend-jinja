@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Tue, 17 Nov 2026 15:44:10 +0000
+Subject: [PATCH] Attributes: Migrate safe string literals
+
+---
+ src/govuk_backend_jinja/templates/macros/attributes.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
+index ce15e69..4f5029d 100644
+--- a/src/govuk_backend_jinja/templates/macros/attributes.html
++++ b/src/govuk_backend_jinja/templates/macros/attributes.html
+@@ -102,7 +102,7 @@
+         {% set ns.attributesHtml = ns.attributesHtml + " " + name | escape %}
+       {#- Skip optional empty attributes or output ` name="value"` pair by default -#}
+       {% elif (options.optional is true and value not in [undefined, null, false]) or options.optional is not true %}
+-        {% set ns.attributesHtml = ns.attributesHtml + " " + name | escape + '="' + valueEscaped + '"' %}
++        {% set ns.attributesHtml = ns.attributesHtml + " " + name | escape + '="' | safe + valueEscaped + '"' | safe %}
+       {% endif %}
+     {% endfor %}
+   {% endif -%}
+-- 
+2.43.0
+

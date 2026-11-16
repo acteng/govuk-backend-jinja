@@ -49,3 +49,78 @@ To format the code:
 ```bash
 black .
 ```
+
+## Creating patches
+
+To create the patch files:
+
+```bash
+./create-patches.sh
+```
+
+This serialises the commits on the branch `patches` to patch files within the [patches](./patches) directory.
+
+## Recreate the patches
+
+To recreate the patches:
+
+1. Checkout the branch:
+
+   ```bash
+   git checkout patches
+   ```
+
+1. Rebase as necessary
+
+1. Push back the branch:
+
+   ```bash
+   git push --force-with-lease
+   ```
+
+1. Checkout main:
+
+   ```bash
+   git checkout main
+   ```
+
+1. [Create the patch files](#creating-patches)
+
+### Migrating templates
+
+Use the following rules when migrating templates from Nunjucks to Jinja:
+
+* Migrate imports:
+  * Path from relative to absolute
+  * Path from `*.njk` to `*.html`
+* Migrate boolean values: `param.bool` to `param.bool | lower`
+* Migrate string literals:
+  * Containing unsafe characters from `"&"` to `"&" | safe`
+* Migrate operators:
+  * `===` to `==`
+  * `!==` to `!=`
+  * `=== true` to `is true`
+  * `!== true` to `is not true`
+* Migrate dictionary keys: `key` to `"key"`
+* Migrate mapping iteration: `for key, value in mapping` to `for key, value in mapping.items()`
+* Migrate [scoped variable mutations](https://jinja.palletsprojects.com/en/stable/templates/#:~:text=Scoping%20Behavior):
+  ```nunjucks
+  {% set found = false %}
+  {% for item in items %}
+      {% if item.check_something() %}
+          {% set found = true %}
+      {% endif %}
+  {% endfor %}
+  Found item having something: {{ found }}
+  ```
+  to:
+  ```jinja
+  {% set ns = namespace() %}
+  {% set ns.found = false %}
+  {% for item in items %}
+      {% if item.check_something() %}
+          {% set ns.found = true %}
+      {% endif %}
+  {% endfor %}
+  Found item having something: {{ ns.found }}
+  ```
