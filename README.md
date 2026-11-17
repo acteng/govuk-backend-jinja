@@ -13,7 +13,7 @@ Port of GOV.UK Frontend Nunjucks templates to Jinja templates for Python.
 1. Generate the Jinja templates from upstream:
 
    ```bash
-   ./build.sh
+   make build-templates
    ```
 
 ## Running tests

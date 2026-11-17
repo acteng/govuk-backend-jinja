@@ -1,0 +1,17 @@
+templates_source = node_modules/govuk-frontend/dist/govuk
+templates_target = src/govuk_backend_jinja/templates
+patches = patches
+
+clean-templates:
+	rm -rf $(templates_target)
+
+reset-templates:
+	find $(templates_source) \
+		-name *.njk \
+		-printf 'mkdir -p $(templates_target)/$$(dirname %P); cp %p $(templates_target)/$$(dirname %P)/$$(basename %f .njk).html\n' \
+		| sh
+
+apply-patches:
+	git apply $(patches)/*.patch
+
+build-templates: clean-templates reset-templates apply-patches
