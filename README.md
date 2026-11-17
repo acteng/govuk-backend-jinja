@@ -64,10 +64,10 @@ This serialises the commits on the branch `patches` to patch files within the [p
 
 To recreate the patches:
 
-1. Checkout the branch:
+1. Apply the patches as commits to a new local branch `patches`:
 
    ```bash
-   git checkout patches
+   make create-patches-branch
    ```
 
 1. Rebase as necessary

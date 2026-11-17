@@ -1,6 +1,7 @@
 templates_source = node_modules/govuk-frontend/dist/govuk
 templates_target = src/govuk_backend_jinja/templates
 patches = patches
+patches_branch = patches
 
 clean-templates:
 	rm -rf $(templates_target)
@@ -15,3 +16,9 @@ apply-patches:
 	git apply $(patches)/*.patch
 
 build-templates: clean-templates reset-templates apply-patches
+
+create-patches-branch: reset-templates
+	git checkout -b $(patches_branch)
+	git add $(templates_target)
+	git commit -m "[create-patches-branch] Reset templates"
+	git am $(patches)/*.patch
