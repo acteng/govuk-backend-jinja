@@ -50,16 +50,6 @@ To format the code:
 black .
 ```
 
-## Creating patches
-
-To create the patch files:
-
-```bash
-./create-patches.sh
-```
-
-This serialises the commits on the branch `patches` to patch files within the [patches](./patches) directory.
-
 ## Recreate the patches
 
 To recreate the patches:
@@ -72,19 +62,11 @@ To recreate the patches:
 
 1. Rebase as necessary
 
-1. Push back the branch:
+1. Serialise the commits as patches on `main`:
 
    ```bash
-   git push --force-with-lease
+   make create-patches
    ```
-
-1. Checkout main:
-
-   ```bash
-   git checkout main
-   ```
-
-1. [Create the patch files](#creating-patches)
 
 ### Migrating templates
 
