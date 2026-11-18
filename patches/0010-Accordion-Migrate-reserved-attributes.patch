@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
 Date: Wed, 18 Nov 2026 11:56:02 +0000
-Subject: [PATCH] Accordion: Migrate dictionary keys
+Subject: [PATCH] Accordion: Migrate reserved attributes
 
 ---
  .../templates/components/accordion/template.html                | 2 +-
