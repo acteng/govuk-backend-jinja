@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Wed, 18 Nov 2026 14:16:15 +0000
+Subject: [PATCH] Breadcrumbs: Migrate imports
+
+---
+ .../templates/components/breadcrumbs/macro.html                 | 2 +-
+ .../templates/components/breadcrumbs/template.html              | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/breadcrumbs/macro.html b/src/govuk_backend_jinja/templates/components/breadcrumbs/macro.html
+index e215bea..bb4f7a1 100644
+--- a/src/govuk_backend_jinja/templates/components/breadcrumbs/macro.html
++++ b/src/govuk_backend_jinja/templates/components/breadcrumbs/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukBreadcrumbs(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/breadcrumbs/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/breadcrumbs/template.html b/src/govuk_backend_jinja/templates/components/breadcrumbs/template.html
+index b6d0942..e5127fe 100644
+--- a/src/govuk_backend_jinja/templates/components/breadcrumbs/template.html
++++ b/src/govuk_backend_jinja/templates/components/breadcrumbs/template.html
+@@ -1,4 +1,4 @@
+-{% from "../../macros/attributes.njk" import govukAttributes %}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
+ 
+ {#- Set classes for this component #}
+ {%- set classNames = "govuk-breadcrumbs" -%}
+-- 
+2.43.0
+
