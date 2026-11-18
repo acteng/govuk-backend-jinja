@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Wed, 18 Nov 2026 12:00:57 +0000
+Subject: [PATCH] Accordion: Migrate chained optional attributes
+
+---
+ .../templates/components/accordion/template.html                | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/accordion/template.html b/src/govuk_backend_jinja/templates/components/accordion/template.html
+index ae1fcf7..0685542 100644
+--- a/src/govuk_backend_jinja/templates/components/accordion/template.html
++++ b/src/govuk_backend_jinja/templates/components/accordion/template.html
+@@ -10,7 +10,7 @@
+           {{ item.heading.html | safe | trim | indent(8) if item.heading.html else item.heading.text }}
+         </span>
+       </h{{ headingLevel }}>
+-      {% if item.summary.html or item.summary.text %}
++      {% if item.summary and (item.summary.html or item.summary.text) %}
+       <div class="govuk-accordion__section-summary govuk-body" id="{{ params.id }}-summary-{{ index }}">
+         {{ item.summary.html | safe | trim | indent(8) if item.summary.html else item.summary.text }}
+       </div>
+-- 
+2.43.0
+

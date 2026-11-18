@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Wed, 18 Nov 2026 13:53:32 +0000
+Subject: [PATCH] Accordion: Strip whitespace
+
+---
+ .../components/accordion/template.html        | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/accordion/template.html b/src/govuk_backend_jinja/templates/components/accordion/template.html
+index 0685542..4891866 100644
+--- a/src/govuk_backend_jinja/templates/components/accordion/template.html
++++ b/src/govuk_backend_jinja/templates/components/accordion/template.html
+@@ -1,5 +1,5 @@
+-{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
+-{% from "govuk_backend_jinja/macros/i18n.html" import govukI18nAttributes %}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
++{% from "govuk_backend_jinja/macros/i18n.html" import govukI18nAttributes -%}
+ 
+ {%- macro _accordionItem(params, item, index) %}
+   {%- set headingLevel = params.headingLevel if params.headingLevel else 2 %}
+@@ -10,23 +10,23 @@
+           {{ item.heading.html | safe | trim | indent(8) if item.heading.html else item.heading.text }}
+         </span>
+       </h{{ headingLevel }}>
+-      {% if item.summary and (item.summary.html or item.summary.text) %}
++      {%- if item.summary and (item.summary.html or item.summary.text) %}
+       <div class="govuk-accordion__section-summary govuk-body" id="{{ params.id }}-summary-{{ index }}">
+         {{ item.summary.html | safe | trim | indent(8) if item.summary.html else item.summary.text }}
+       </div>
+-      {% endif %}
++      {%- endif %}
+     </div>
+     <div id="{{ params.id }}-content-{{ index }}" class="govuk-accordion__section-content">
+-    {% if item.content.html %}
++    {%- if item.content.html %}
+       {{ item.content.html | safe | trim | indent(6) }}
+-    {% elif item.content.text %}
++    {%- elif item.content.text %}
+       <p class="govuk-body">
+         {{ item.content.text | trim | indent(8) }}
+       </p>
+-    {% endif %}
++    {%- endif %}
+     </div>
+   </div>
+-{% endmacro -%}
++{%- endmacro -%}
+ 
+ <div class="govuk-accordion {%- if params.classes %} {{ params.classes }}{% endif %}" data-module="govuk-accordion" id="{{ params.id }}"
+   {{- govukI18nAttributes({
+@@ -61,7 +61,7 @@
+ 
+   {%- if params.rememberExpanded != undefined %} data-remember-expanded="{{ params.rememberExpanded | escape }}"{% endif %}
+   {{- govukAttributes(params.attributes) }}>
+-  {% for item in params["items"] %}
+-    {% if item %}{{ _accordionItem(params, item, loop.index) }}{% endif %}
++  {%- for item in params["items"] -%}
++    {% if item %}{{ _accordionItem(params, item, loop.index) }}{% endif -%}
+   {% endfor %}
+ </div>
+-- 
+2.43.0
+

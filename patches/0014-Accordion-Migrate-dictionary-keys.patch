@@ -1,0 +1,62 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Wed, 18 Nov 2026 14:00:44 +0000
+Subject: [PATCH] Accordion: Migrate dictionary keys
+
+---
+ .../components/accordion/template.html        | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/accordion/template.html b/src/govuk_backend_jinja/templates/components/accordion/template.html
+index 876832c..dbad4e4 100644
+--- a/src/govuk_backend_jinja/templates/components/accordion/template.html
++++ b/src/govuk_backend_jinja/templates/components/accordion/template.html
+@@ -30,33 +30,33 @@
+ 
+ <div class="govuk-accordion {%- if params.classes %} {{ params.classes }}{% endif %}" data-module="govuk-accordion" id="{{ params.id }}"
+   {{- govukI18nAttributes({
+-    key: 'hide-all-sections',
+-    message: params.hideAllSectionsText
++    "key": 'hide-all-sections',
++    "message": params.hideAllSectionsText
+   }) -}}
+ 
+   {{- govukI18nAttributes({
+-    key: 'hide-section',
+-    message: params.hideSectionText
++    "key": 'hide-section',
++    "message": params.hideSectionText
+   }) -}}
+ 
+   {{- govukI18nAttributes({
+-    key: 'hide-section-aria-label',
+-    message: params.hideSectionAriaLabelText
++    "key": 'hide-section-aria-label',
++    "message": params.hideSectionAriaLabelText
+   }) -}}
+ 
+   {{- govukI18nAttributes({
+-    key: 'show-all-sections',
+-    message: params.showAllSectionsText
++    "key": 'show-all-sections',
++    "message": params.showAllSectionsText
+   }) -}}
+ 
+   {{- govukI18nAttributes({
+-    key: 'show-section',
+-    message: params.showSectionText
++    "key": 'show-section',
++    "message": params.showSectionText
+   }) -}}
+ 
+   {{- govukI18nAttributes({
+-    key: 'show-section-aria-label',
+-    message: params.showSectionAriaLabelText
++    "key": 'show-section-aria-label',
++    "message": params.showSectionAriaLabelText
+   }) -}}
+ 
+   {%- if params.rememberExpanded != undefined %} data-remember-expanded="{{ params.rememberExpanded | lower | escape }}"{% endif %}
+-- 
+2.43.0
+

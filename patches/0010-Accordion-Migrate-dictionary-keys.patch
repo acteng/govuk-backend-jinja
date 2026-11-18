@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Wed, 18 Nov 2026 11:56:02 +0000
+Subject: [PATCH] Accordion: Migrate dictionary keys
+
+---
+ .../templates/components/accordion/template.html                | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/accordion/template.html b/src/govuk_backend_jinja/templates/components/accordion/template.html
+index 166e26b..ae1fcf7 100644
+--- a/src/govuk_backend_jinja/templates/components/accordion/template.html
++++ b/src/govuk_backend_jinja/templates/components/accordion/template.html
+@@ -61,7 +61,7 @@
+ 
+   {%- if params.rememberExpanded != undefined %} data-remember-expanded="{{ params.rememberExpanded | escape }}"{% endif %}
+   {{- govukAttributes(params.attributes) }}>
+-  {% for item in params.items %}
++  {% for item in params["items"] %}
+     {% if item %}{{ _accordionItem(params, item, loop.index) }}{% endif %}
+   {% endfor %}
+ </div>
+-- 
+2.43.0
+

@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Wed, 18 Nov 2026 11:43:26 +0000
+Subject: [PATCH] Accordion: Migrate imports
+
+---
+ .../templates/components/accordion/macro.html                 | 2 +-
+ .../templates/components/accordion/template.html              | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/accordion/macro.html b/src/govuk_backend_jinja/templates/components/accordion/macro.html
+index d232037..f548576 100644
+--- a/src/govuk_backend_jinja/templates/components/accordion/macro.html
++++ b/src/govuk_backend_jinja/templates/components/accordion/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukAccordion(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/accordion/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/accordion/template.html b/src/govuk_backend_jinja/templates/components/accordion/template.html
+index 53ecfba..b16d99b 100644
+--- a/src/govuk_backend_jinja/templates/components/accordion/template.html
++++ b/src/govuk_backend_jinja/templates/components/accordion/template.html
+@@ -1,5 +1,5 @@
+-{% from "../../macros/attributes.njk" import govukAttributes %}
+-{% from "../../macros/i18n.njk" import govukI18nAttributes %}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
++{% from "govuk_backend_jinja/macros/i18n.html" import govukI18nAttributes %}
+ 
+ {%- macro _accordionItem(params, item, index) %}
+   {%- set headingLevel = params.headingLevel if params.headingLevel else 2 %}
+-- 
+2.43.0
+
