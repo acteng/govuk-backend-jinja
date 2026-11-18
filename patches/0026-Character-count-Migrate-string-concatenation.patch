@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Wed, 18 Nov 2026 15:15:53 +0000
+Subject: [PATCH] Character count: Migrate string concatenation
+
+---
+ .../templates/components/character-count/template.html      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/character-count/template.html b/src/govuk_backend_jinja/templates/components/character-count/template.html
+index 0b462e9..409160e 100644
+--- a/src/govuk_backend_jinja/templates/components/character-count/template.html
++++ b/src/govuk_backend_jinja/templates/components/character-count/template.html
+@@ -18,7 +18,7 @@
+ {{ govukHint({
+   text: textareaDescriptionTextNoLimit,
+   id: id + '-info',
+-  classes: 'govuk-character-count__message' + (' ' + params.countMessage.classes if params.countMessage and params.countMessage.classes)
++  classes: 'govuk-character-count__message' ~ (' ' ~ params.countMessage.classes if params.countMessage and params.countMessage.classes)
+ }) | trim }}
+ {% if params.formGroup and params.formGroup.afterInput %}
+   {{- params.formGroup.afterInput.html | safe | trim if params.formGroup.afterInput.html else params.formGroup.afterInput.text }}
+@@ -101,14 +101,14 @@
+   spellcheck: params.spellcheck,
+   value: params.value,
+   formGroup: {
+-    classes: 'govuk-character-count' + (' ' + params.formGroup.classes if params.formGroup and params.formGroup.classes),
++    classes: 'govuk-character-count' ~ (' ' ~ params.formGroup.classes if params.formGroup and params.formGroup.classes),
+     attributes: attributesHtml,
+     beforeInput: params.formGroup.beforeInput if params.formGroup,
+     afterInput: {
+       html: countMessageHtml
+     }
+   },
+-  classes: 'govuk-js-character-count' + (' ' + params.classes if params.classes),
++  classes: 'govuk-js-character-count' ~ (' ' ~ params.classes if params.classes),
+   label: {
+     html: params.label.html,
+     text: params.label.text,
+-- 
+2.43.0
+

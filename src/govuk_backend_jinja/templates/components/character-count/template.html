@@ -1,7 +1,7 @@
-{% from "../../macros/attributes.njk" import govukAttributes %}
-{% from "../../macros/i18n.njk" import govukI18nAttributes %}
-{% from "../textarea/macro.njk" import govukTextarea %}
-{% from "../hint/macro.njk" import govukHint %}
+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
+{% from "govuk_backend_jinja/macros/i18n.html" import govukI18nAttributes %}
+{% from "govuk_backend_jinja/components/textarea/macro.html" import govukTextarea %}
+{% from "govuk_backend_jinja/components/hint/macro.html" import govukHint %}
 
 {#-
   If the limit is set in JavaScript, we won't be able to interpolate the message
@@ -16,11 +16,11 @@
 
 {%- set countMessageHtml %}
 {{ govukHint({
-  text: textareaDescriptionTextNoLimit,
-  id: id + '-info',
-  classes: 'govuk-character-count__message' + (' ' + params.countMessage.classes if params.countMessage.classes)
+  "text": textareaDescriptionTextNoLimit,
+  "id": id + '-info',
+  "classes": 'govuk-character-count__message' ~ (' ' ~ params.countMessage.classes if params.countMessage and params.countMessage.classes)
 }) | trim }}
-{% if params.formGroup.afterInput %}
+{% if params.formGroup and params.formGroup.afterInput %}
   {{- params.formGroup.afterInput.html | safe | trim if params.formGroup.afterInput.html else params.formGroup.afterInput.text }}
 {% endif -%}
 {% endset -%}
@@ -29,16 +29,16 @@
   {{- govukAttributes({
     "data-module": "govuk-character-count",
     "data-maxlength": {
-      value: params.maxlength,
-      optional: true
+      "value": params.maxlength,
+      "optional": true
     },
     "data-threshold": {
-      value: params.threshold,
-      optional: true
+      "value": params.threshold,
+      "optional": true
     },
     "data-maxwords": {
-      value: params.maxwords,
-      optional: true
+      "value": params.maxwords,
+      "optional": true
     }
   }) -}}
 
@@ -50,72 +50,74 @@
   #}
   {%- if hasNoLimit and params.textareaDescriptionText %}
     {{- govukI18nAttributes({
-      key: 'textarea-description',
-      messages: { other: params.textareaDescriptionText }
+      "key": 'textarea-description',
+      "messages": { "other": params.textareaDescriptionText }
     }) -}}
   {% endif -%}
 
   {{- govukI18nAttributes({
-    key: 'characters-under-limit',
-    messages: params.charactersUnderLimitText
+    "key": 'characters-under-limit',
+    "messages": params.charactersUnderLimitText
   }) -}}
 
   {{- govukI18nAttributes({
-    key: 'characters-at-limit',
-    message: params.charactersAtLimitText
+    "key": 'characters-at-limit',
+    "message": params.charactersAtLimitText
   }) -}}
 
   {{- govukI18nAttributes({
-    key: 'characters-over-limit',
-    messages: params.charactersOverLimitText
+    "key": 'characters-over-limit',
+    "messages": params.charactersOverLimitText
   }) -}}
 
   {{- govukI18nAttributes({
-    key: 'words-under-limit',
-    messages: params.wordsUnderLimitText
+    "key": 'words-under-limit',
+    "messages": params.wordsUnderLimitText
   }) -}}
 
   {{- govukI18nAttributes({
-    key: 'words-at-limit',
-    message: params.wordsAtLimitText
+    "key": 'words-at-limit',
+    "message": params.wordsAtLimitText
   }) -}}
 
   {{- govukI18nAttributes({
-    key: 'words-over-limit',
-    messages: params.wordsOverLimitText
+    "key": 'words-over-limit',
+    "messages": params.wordsOverLimitText
   }) -}}
 {% endset -%}
 
 {#- Append form group attributes onto attributes set above #}
+{% if params.formGroup %}
 {%- for name, value in params.formGroup.attributes %}
   {% set attributesHtml = attributesHtml + " " + name | escape + '="' + value | escape + '"' %}
 {% endfor -%}
+{% endif %}
 
 {{ govukTextarea({
-  id: id,
-  name: params.name,
-  describedBy: id + '-info',
-  rows: params.rows,
-  spellcheck: params.spellcheck,
-  value: params.value,
-  formGroup: {
-    classes: 'govuk-character-count' + (' ' + params.formGroup.classes if params.formGroup.classes),
-    attributes: attributesHtml,
-    beforeInput: params.formGroup.beforeInput,
-    afterInput: {
-      html: countMessageHtml
+  "id": id,
+  "name": params.name,
+  "describedBy": id + '-info',
+  "rows": params.rows,
+  "spellcheck": params.spellcheck,
+  "value": params.value,
+  "formGroup": {
+    "classes": 'govuk-character-count' ~ (' ' ~ params.formGroup.classes if params.formGroup and params.formGroup.classes),
+    "attributes": attributesHtml,
+    "beforeInput": params.formGroup.beforeInput if params.formGroup,
+    "afterInput": {
+      "html": countMessageHtml
     }
   },
-  classes: 'govuk-js-character-count' + (' ' + params.classes if params.classes),
-  label: {
-    html: params.label.html,
-    text: params.label.text,
-    classes: params.label.classes,
-    isPageHeading: params.label.isPageHeading,
-    attributes: params.label.attributes,
-    for: id
+  "classes": 'govuk-js-character-count' ~ (' ' ~ params.classes if params.classes),
+  "label": {
+    "html": params.label.html,
+    "text": params.label.text,
+    "classes": params.label.classes,
+    "isPageHeading": params.label.isPageHeading,
+    "attributes": params.label.attributes,
+    "for": id
   },
-  hint: params.hint,
-  errorMessage: params.errorMessage,
-  attributes: params.attributes
+  "hint": params.hint,
+  "errorMessage": params.errorMessage,
+  "attributes": params.attributes
 }) | trim }}

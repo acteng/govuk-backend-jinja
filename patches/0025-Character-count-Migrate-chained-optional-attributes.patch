@@ -1,0 +1,52 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Wed, 18 Nov 2026 14:56:21 +0000
+Subject: [PATCH] Character count: Migrate chained optional attributes
+
+---
+ .../templates/components/character-count/template.html | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/character-count/template.html b/src/govuk_backend_jinja/templates/components/character-count/template.html
+index 059a92d..0b462e9 100644
+--- a/src/govuk_backend_jinja/templates/components/character-count/template.html
++++ b/src/govuk_backend_jinja/templates/components/character-count/template.html
+@@ -18,9 +18,9 @@
+ {{ govukHint({
+   text: textareaDescriptionTextNoLimit,
+   id: id + '-info',
+-  classes: 'govuk-character-count__message' + (' ' + params.countMessage.classes if params.countMessage.classes)
++  classes: 'govuk-character-count__message' + (' ' + params.countMessage.classes if params.countMessage and params.countMessage.classes)
+ }) | trim }}
+-{% if params.formGroup.afterInput %}
++{% if params.formGroup and params.formGroup.afterInput %}
+   {{- params.formGroup.afterInput.html | safe | trim if params.formGroup.afterInput.html else params.formGroup.afterInput.text }}
+ {% endif -%}
+ {% endset -%}
+@@ -87,9 +87,11 @@
+ {% endset -%}
+ 
+ {#- Append form group attributes onto attributes set above #}
++{% if params.formGroup %}
+ {%- for name, value in params.formGroup.attributes %}
+   {% set attributesHtml = attributesHtml + " " + name | escape + '="' + value | escape + '"' %}
+ {% endfor -%}
++{% endif %}
+ 
+ {{ govukTextarea({
+   id: id,
+@@ -99,9 +101,9 @@
+   spellcheck: params.spellcheck,
+   value: params.value,
+   formGroup: {
+-    classes: 'govuk-character-count' + (' ' + params.formGroup.classes if params.formGroup.classes),
++    classes: 'govuk-character-count' + (' ' + params.formGroup.classes if params.formGroup and params.formGroup.classes),
+     attributes: attributesHtml,
+-    beforeInput: params.formGroup.beforeInput,
++    beforeInput: params.formGroup.beforeInput if params.formGroup,
+     afterInput: {
+       html: countMessageHtml
+     }
+-- 
+2.43.0
+
