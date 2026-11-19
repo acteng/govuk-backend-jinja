@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 14:53:49 +0000
+Subject: [PATCH] Fieldset: Migrate imports
+
+---
+ .../templates/components/fieldset/macro.html                    | 2 +-
+ .../templates/components/fieldset/template.html                 | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/fieldset/macro.html b/src/govuk_backend_jinja/templates/components/fieldset/macro.html
+index 6884421..38aca36 100644
+--- a/src/govuk_backend_jinja/templates/components/fieldset/macro.html
++++ b/src/govuk_backend_jinja/templates/components/fieldset/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukFieldset(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/fieldset/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/fieldset/template.html b/src/govuk_backend_jinja/templates/components/fieldset/template.html
+index 85faa40..6469623 100644
+--- a/src/govuk_backend_jinja/templates/components/fieldset/template.html
++++ b/src/govuk_backend_jinja/templates/components/fieldset/template.html
+@@ -1,4 +1,4 @@
+-{% from "../../macros/attributes.njk" import govukAttributes -%}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+ 
+ <fieldset class="govuk-fieldset
+   {%- if params.classes %} {{ params.classes }}{% endif %}"
+-- 
+2.43.0
+

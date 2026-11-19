@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 14:54:39 +0000
+Subject: [PATCH] Fieldset: Migrate control flows
+
+---
+ .../templates/components/fieldset/template.html                 | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/fieldset/template.html b/src/govuk_backend_jinja/templates/components/fieldset/template.html
+index 6469623..80641d3 100644
+--- a/src/govuk_backend_jinja/templates/components/fieldset/template.html
++++ b/src/govuk_backend_jinja/templates/components/fieldset/template.html
+@@ -18,7 +18,7 @@
+   {% endif %}
+ {% if caller %} {#- if statement allows usage of `call` to be optional -#}
+   {{ caller() }}
+-{% elseif params.html %}
++{% elif params.html %}
+   {{ params.html | safe }}
+ {% endif %}
+ </fieldset>
+-- 
+2.43.0
+
