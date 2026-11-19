@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 10:53:55 +0000
+Subject: [PATCH] Cookie banner: Migrate imports
+
+---
+ .../templates/components/cookie-banner/macro.html             | 2 +-
+ .../templates/components/cookie-banner/template.html          | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/cookie-banner/macro.html b/src/govuk_backend_jinja/templates/components/cookie-banner/macro.html
+index 8d614d0..310823c 100644
+--- a/src/govuk_backend_jinja/templates/components/cookie-banner/macro.html
++++ b/src/govuk_backend_jinja/templates/components/cookie-banner/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukCookieBanner(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/cookie-banner/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/cookie-banner/template.html b/src/govuk_backend_jinja/templates/components/cookie-banner/template.html
+index 7ba7889..0e1d4d5 100644
+--- a/src/govuk_backend_jinja/templates/components/cookie-banner/template.html
++++ b/src/govuk_backend_jinja/templates/components/cookie-banner/template.html
+@@ -1,5 +1,5 @@
+-{% from "../../macros/attributes.njk" import govukAttributes %}
+-{% from "../button/macro.njk" import govukButton -%}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
++{% from "govuk_backend_jinja/components/button/macro.html" import govukButton -%}
+ 
+ <div class="govuk-cookie-banner {%- if params.classes %} {{ params.classes }}{% endif %}" data-nosnippet role="region" aria-label="{{ params.ariaLabel | default("Cookie banner", true) }}"
+   {%- if params.hidden %} hidden{% endif %}
+-- 
+2.43.0
+

@@ -1,5 +1,5 @@
-{% from "../../macros/attributes.njk" import govukAttributes %}
-{% from "../button/macro.njk" import govukButton -%}
+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
+{% from "govuk_backend_jinja/components/button/macro.html" import govukButton -%}
 
 <div class="govuk-cookie-banner {%- if params.classes %} {{ params.classes }}{% endif %}" data-nosnippet role="region" aria-label="{{ params.ariaLabel | default("Cookie banner", true) }}"
   {%- if params.hidden %} hidden{% endif %}
