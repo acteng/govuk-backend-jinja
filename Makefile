@@ -21,7 +21,7 @@ build-templates: clean-templates reset-templates apply-patches
 patches-to-branch: reset-templates
 	git checkout -b $(patches_branch)
 	git add $(templates_target)
-	git commit -m "[create-patches-branch] Reset templates"
+	git commit -m "Reset templates"
 	git branch $(patches_base_branch)
 	git am $(patches)/*.patch
 
