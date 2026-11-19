@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 16:52:06 +0000
+Subject: [PATCH] Label: Migrate imports
+
+---
+ src/govuk_backend_jinja/templates/components/label/macro.html   | 2 +-
+ .../templates/components/label/template.html                    | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/label/macro.html b/src/govuk_backend_jinja/templates/components/label/macro.html
+index 91f2ed7..289695a 100644
+--- a/src/govuk_backend_jinja/templates/components/label/macro.html
++++ b/src/govuk_backend_jinja/templates/components/label/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukLabel(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/label/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/label/template.html b/src/govuk_backend_jinja/templates/components/label/template.html
+index 49a8985..cf5771e 100644
+--- a/src/govuk_backend_jinja/templates/components/label/template.html
++++ b/src/govuk_backend_jinja/templates/components/label/template.html
+@@ -1,4 +1,4 @@
+-{% from "../../macros/attributes.njk" import govukAttributes -%}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+ 
+ {% if params.html or params.text %}
+ {% set labelHtml %}
+-- 
+2.43.0
+
