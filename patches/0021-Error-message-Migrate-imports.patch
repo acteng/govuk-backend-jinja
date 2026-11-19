@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 11:46:03 +0000
+Subject: [PATCH] Error message: Migrate imports
+
+---
+ .../templates/components/error-message/macro.html               | 2 +-
+ .../templates/components/error-message/template.html            | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/error-message/macro.html b/src/govuk_backend_jinja/templates/components/error-message/macro.html
+index 053b23b..6523c03 100644
+--- a/src/govuk_backend_jinja/templates/components/error-message/macro.html
++++ b/src/govuk_backend_jinja/templates/components/error-message/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukErrorMessage(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/error-message/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/error-message/template.html b/src/govuk_backend_jinja/templates/components/error-message/template.html
+index 9503dfd..d4217d8 100644
+--- a/src/govuk_backend_jinja/templates/components/error-message/template.html
++++ b/src/govuk_backend_jinja/templates/components/error-message/template.html
+@@ -1,4 +1,4 @@
+-{% from "../../macros/attributes.njk" import govukAttributes -%}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+ 
+ {% set visuallyHiddenText = params.visuallyHiddenText | default("Error") -%}
+ {% set errorMessageText = params.html | safe | trim | indent(2) if params.html else params.text -%}
+-- 
+2.43.0
+

@@ -1,4 +1,4 @@
-{% from "../../macros/attributes.njk" import govukAttributes -%}
+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
 
 {% set visuallyHiddenText = params.visuallyHiddenText | default("Error") -%}
 {% set errorMessageText = params.html | safe | trim | indent(2) if params.html else params.text -%}
