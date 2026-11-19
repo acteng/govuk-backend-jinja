@@ -13,7 +13,7 @@ Port of GOV.UK Frontend Nunjucks templates to Jinja templates for Python.
 1. Generate the Jinja templates from upstream:
 
    ```bash
-   make build-templates
+   make templates
    ```
 
 ## Running tests
@@ -57,7 +57,7 @@ To recreate the patches:
 1. Apply the patches as commits to a new local branch `patches`:
 
    ```bash
-   make patches-to-branch
+   make branch
    ```
 
 1. Rebase as necessary
@@ -65,7 +65,7 @@ To recreate the patches:
 1. Serialise the commits as patches on `main`:
 
    ```bash
-   make branch-to-patches
+   make patches
    ```
 
 ### Migrating templates

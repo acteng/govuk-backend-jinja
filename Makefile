@@ -4,6 +4,8 @@ patches = patches
 patches_branch = patches
 patches_base_branch = patches-base
 
+.PHONY: patches
+
 clean-templates:
 	rm -rf $(templates_target)
 
@@ -16,16 +18,16 @@ reset-templates:
 apply-patches:
 	git apply $(patches)/*.patch
 
-build-templates: clean-templates reset-templates apply-patches
+templates: clean-templates reset-templates apply-patches
 
-patches-to-branch: reset-templates
+branch: reset-templates
 	git checkout -b $(patches_branch)
 	git add $(templates_target)
 	git commit -m "Reset templates"
 	git branch $(patches_base_branch)
 	git am $(patches)/*.patch
 
-branch-to-patches:
+patches:
 	git checkout -
 	rm -f $(patches)/*.patch
 	git format-patch \
