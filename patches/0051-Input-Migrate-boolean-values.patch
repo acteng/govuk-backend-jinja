@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 17:45:24 +0000
+Subject: [PATCH] Input: Migrate boolean values
+
+---
+ .../templates/components/input/template.html                    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/input/template.html b/src/govuk_backend_jinja/templates/components/input/template.html
+index aa211ea..37bb859 100644
+--- a/src/govuk_backend_jinja/templates/components/input/template.html
++++ b/src/govuk_backend_jinja/templates/components/input/template.html
+@@ -32,7 +32,7 @@
+       "name": params.name,
+       "type": params.type | default("text", true),
+       "spellcheck": {
+-        "value": params.spellcheck | string
++        "value": params.spellcheck | string | lower
+           if params.spellcheck is defined
+           else false,
+         "optional": true
+-- 
+2.43.0
+

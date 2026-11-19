@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 17:44:02 +0000
+Subject: [PATCH] Attributes: Migrate logic
+
+---
+ src/govuk_backend_jinja/templates/macros/attributes.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
+index 37cb656..4283869 100644
+--- a/src/govuk_backend_jinja/templates/macros/attributes.html
++++ b/src/govuk_backend_jinja/templates/macros/attributes.html
+@@ -101,7 +101,7 @@
+       {% if options.optional is true and value is true %}
+         {% set ns.attributesHtml = ns.attributesHtml + " " + name | escape %}
+       {#- Skip optional empty attributes or output ` name="value"` pair by default -#}
+-      {% elif (options.optional is true and value not in [undefined, null, false]) or options.optional is not true %}
++      {% elif (options.optional is true and value is defined and value is not false) or options.optional is not true %}
+         {% set ns.attributesHtml = ns.attributesHtml + " " + name | escape + '="' | safe + valueEscaped + '"' | safe %}
+       {% endif %}
+     {% endfor %}
+-- 
+2.43.0
+
