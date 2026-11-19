@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 16:38:11 +0000
+Subject: [PATCH] Header: Migrate imports
+
+---
+ .../templates/components/header/macro.html                    | 2 +-
+ .../templates/components/header/template.html                 | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/header/macro.html b/src/govuk_backend_jinja/templates/components/header/macro.html
+index d863b78..54ed60a 100644
+--- a/src/govuk_backend_jinja/templates/components/header/macro.html
++++ b/src/govuk_backend_jinja/templates/components/header/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukHeader(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/header/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/header/template.html b/src/govuk_backend_jinja/templates/components/header/template.html
+index 93d4ebe..429287b 100644
+--- a/src/govuk_backend_jinja/templates/components/header/template.html
++++ b/src/govuk_backend_jinja/templates/components/header/template.html
+@@ -1,5 +1,5 @@
+-{% from "../generic-header/macro.njk" import govukGenericHeader -%}
+-{% from "../../macros/logo.njk" import govukLogo -%}
++{% from "govuk_backend_jinja/components/generic-header/macro.html" import govukGenericHeader -%}
++{% from "govuk_backend_jinja/macros/logo.html" import govukLogo -%}
+ 
+ {% set logoContent %}
+   {{ govukLogo({
+-- 
+2.43.0
+

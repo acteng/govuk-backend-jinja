@@ -1,10 +1,10 @@
-{% from "../generic-header/macro.njk" import govukGenericHeader -%}
-{% from "../../macros/logo.njk" import govukLogo -%}
+{% from "govuk_backend_jinja/components/generic-header/macro.html" import govukGenericHeader -%}
+{% from "govuk_backend_jinja/macros/logo.html" import govukLogo -%}
 
 {% set logoContent %}
   {{ govukLogo({
-    classes: "govuk-header__logotype",
-    ariaLabelText: "GOV.UK"
+    "classes": "govuk-header__logotype",
+    "ariaLabelText": "GOV.UK"
   }) | trim | indent(8) }}
   {%- if (params.productName) %}
     <span class="govuk-header__product-name">
@@ -14,10 +14,10 @@
 {% endset %}
 
 {{ govukGenericHeader({
-  _namespace: 'govuk',
-  logoHtml: logoContent,
-  url: params.homepageUrl | default("//gov.uk", true),
-  containerClasses: params.containerClasses,
-  classes: params.classes,
-  attributes: params.attributes
+  "_namespace": 'govuk',
+  "logoHtml": logoContent,
+  "url": params.homepageUrl | default("//gov.uk", true),
+  "containerClasses": params.containerClasses,
+  "classes": params.classes,
+  "attributes": params.attributes
 }) }}
