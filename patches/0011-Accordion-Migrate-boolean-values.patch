@@ -8,7 +8,7 @@ Subject: [PATCH] Accordion: Migrate boolean values
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/accordion/template.html b/src/govuk_backend_jinja/templates/components/accordion/template.html
-index 4891866..876832c 100644
+index 0685542..80528f9 100644
 --- a/src/govuk_backend_jinja/templates/components/accordion/template.html
 +++ b/src/govuk_backend_jinja/templates/components/accordion/template.html
 @@ -59,7 +59,7 @@
@@ -18,8 +18,8 @@ index 4891866..876832c 100644
 -  {%- if params.rememberExpanded != undefined %} data-remember-expanded="{{ params.rememberExpanded | escape }}"{% endif %}
 +  {%- if params.rememberExpanded != undefined %} data-remember-expanded="{{ params.rememberExpanded | lower | escape }}"{% endif %}
    {{- govukAttributes(params.attributes) }}>
-   {%- for item in params["items"] -%}
-     {% if item %}{{ _accordionItem(params, item, loop.index) }}{% endif -%}
+   {% for item in params["items"] %}
+     {% if item %}{{ _accordionItem(params, item, loop.index) }}{% endif %}
 -- 
 2.43.0
 
