@@ -106,3 +106,5 @@ Use the following rules when migrating templates from Nunjucks to Jinja:
   {% endfor %}
   Found item having something: {{ ns.found }}
   ```
+* Migrate reserved attributes `for item in params.items` to `for item in params["items"]`
+* Migrate chained optional attributes `if item.summary.html` to `if item.summary and item.summary.html`
