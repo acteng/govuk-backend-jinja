@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 16:34:22 +0000
+Subject: [PATCH] Generic header: Migrate imports
+
+---
+ .../templates/components/generic-header/macro.html              | 2 +-
+ .../templates/components/generic-header/template.html           | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/generic-header/macro.html b/src/govuk_backend_jinja/templates/components/generic-header/macro.html
+index 7325d9f..46593ec 100644
+--- a/src/govuk_backend_jinja/templates/components/generic-header/macro.html
++++ b/src/govuk_backend_jinja/templates/components/generic-header/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukGenericHeader(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/generic-header/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/generic-header/template.html b/src/govuk_backend_jinja/templates/components/generic-header/template.html
+index 560180e..5747ca5 100644
+--- a/src/govuk_backend_jinja/templates/components/generic-header/template.html
++++ b/src/govuk_backend_jinja/templates/components/generic-header/template.html
+@@ -1,4 +1,4 @@
+-{% from "../../macros/attributes.njk" import govukAttributes -%}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+ {# _namespace is a private macro option which allows the generic header macro
+ to also be used by the 'main' header #}
+ {% set namespace = params._namespace | default("govuk-generic") %}
+-- 
+2.43.0
+
