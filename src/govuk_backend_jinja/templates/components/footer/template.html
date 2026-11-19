@@ -1,22 +1,22 @@
-{% from "../../macros/attributes.njk" import govukAttributes -%}
-{% from "../../macros/logo.njk" import govukLogo -%}
+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+{% from "govuk_backend_jinja/macros/logo.html" import govukLogo -%}
 
 <div class="govuk-footer {%- if params.classes %} {{ params.classes }}{% endif %}"
   {{- govukAttributes(params.attributes) }}>
   <div class="govuk-width-container {%- if params.containerClasses %} {{ params.containerClasses }}{% endif %}">
     {{- govukLogo({
-      classes: 'govuk-footer__crown',
-      useLogotype: false
+      "classes": 'govuk-footer__crown',
+      "useLogotype": false
     }) }}
     {% if params.navigation | length %}
       <div class="govuk-footer__navigation">
         {% for nav in params.navigation %}
           <div class="govuk-footer__section govuk-grid-column-{{ nav.width | default("full", true) }}">
             <h2 class="govuk-footer__heading govuk-heading-m">{{ nav.title }}</h2>
-            {% if nav.items | length %}
-              {% set listClasses = "govuk-footer__list--columns-" + nav.columns if nav.columns %}
+            {% if "items" in nav and nav["items"] | length %}
+              {% set listClasses = "govuk-footer__list--columns-" ~ nav.columns if nav.columns %}
               <ul class="govuk-footer__list {%- if listClasses %} {{ listClasses }}{% endif %}">
-                {% for item in nav.items %}
+                {% for item in nav["items"] %}
                   {% if item.href and item.text %}
                     <li class="govuk-footer__list-item">
                       <a class="govuk-footer__link" href="{{ item.href }}"
@@ -35,11 +35,11 @@
     {% endif %}
     <div class="govuk-footer__meta">
       <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
-        {% if params.meta %}
+        {% if params.meta is not undefined %}
         <h2 class="govuk-visually-hidden">{{ params.meta.visuallyHiddenTitle | default("Support links", true) }}</h2>
-        {% if params.meta.items | length %}
+        {% if "items" in params.meta and params.meta["items"] | length %}
         <ul class="govuk-footer__inline-list">
-        {% for item in params.meta.items %}
+        {% for item in params.meta["items"] %}
           <li class="govuk-footer__inline-list-item">
             <a class="govuk-footer__link" href="{{ item.href }}"
               {{- govukAttributes(item.attributes) }}>
@@ -55,10 +55,10 @@
         </div>
         {% endif %}
         {% endif %}
-        {% if params.contentLicence !== null %}
+        {% if params.contentLicence is not none %}
           {# The SVG needs `focusable="false"` so that Internet Explorer does not
             treat it as an interactive element - without this it will be
-            'focusable' when using the keyboard to navigate. -#}
+            'focusable' when using the keyboard to navigate. #}
           <svg
             aria-hidden="true"
             focusable="false"
@@ -74,7 +74,7 @@
             />
           </svg>
           <span class="govuk-footer__licence-description">
-          {% if params.contentLicence.html or params.contentLicence.text %}
+          {% if params.contentLicence and (params.contentLicence.html or params.contentLicence.text) %}
             {{ params.contentLicence.html | safe | trim | indent(12) if params.contentLicence.html else params.contentLicence.text }}
           {% else %}
             All content is available under the
@@ -92,7 +92,7 @@
           class="govuk-footer__link govuk-footer__copyright-logo"
           href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/"
         >
-        {% if params.copyright.html or params.copyright.text %}
+        {% if params.copyright and (params.copyright.html or params.copyright.text) %}
           {{ params.copyright.html | safe | trim | indent(10) if params.copyright.html else params.copyright.text }}
         {% else %}
           © Crown copyright

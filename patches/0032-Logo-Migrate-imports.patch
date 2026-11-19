@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 15:00:30 +0000
+Subject: [PATCH] Logo: Migrate imports
+
+---
+ src/govuk_backend_jinja/templates/macros/logo.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/macros/logo.html b/src/govuk_backend_jinja/templates/macros/logo.html
+index b1fb5ec..cbfe034 100644
+--- a/src/govuk_backend_jinja/templates/macros/logo.html
++++ b/src/govuk_backend_jinja/templates/macros/logo.html
+@@ -2,7 +2,7 @@
+ external use and may receive undocumented breaking changes in non-breaking
+ releases of Frontend. #}
+ 
+-{% from "./attributes.njk" import govukAttributes %}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
+ 
+ {% macro govukLogo(params) %}
+   {#- Default options #}
+-- 
+2.43.0
+

@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 15:58:45 +0000
+Subject: [PATCH] Footer: Migrate logic
+
+---
+ .../templates/components/footer/template.html                   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
+index 879f720..86c821b 100644
+--- a/src/govuk_backend_jinja/templates/components/footer/template.html
++++ b/src/govuk_backend_jinja/templates/components/footer/template.html
+@@ -35,7 +35,7 @@
+     {% endif %}
+     <div class="govuk-footer__meta">
+       <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+-        {% if params.meta %}
++        {% if params.meta is not undefined %}
+         <h2 class="govuk-visually-hidden">{{ params.meta.visuallyHiddenTitle | default("Support links", true) }}</h2>
+         {% if "items" in params.meta and params.meta["items"] | length %}
+         <ul class="govuk-footer__inline-list">
+-- 
+2.43.0
+
