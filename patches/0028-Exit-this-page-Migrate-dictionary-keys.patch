@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 12:12:10 +0000
+Subject: [PATCH] Exit this page: Migrate dictionary keys
+
+---
+ .../components/exit-this-page/template.html          | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/exit-this-page/template.html b/src/govuk_backend_jinja/templates/components/exit-this-page/template.html
+index d8d0880..c422c3b 100644
+--- a/src/govuk_backend_jinja/templates/components/exit-this-page/template.html
++++ b/src/govuk_backend_jinja/templates/components/exit-this-page/template.html
+@@ -14,12 +14,12 @@
+   {%- if params.pressOneMoreTimeText %} data-i18n.press-one-more-time="{{ params.pressOneMoreTimeText | escape }}"{% endif %}
+ >
+   {{ govukButton({
+-    html: params.html if (params.html or params.text) else defaultHtml,
+-    text: params.text,
+-    classes: "govuk-button--warning govuk-exit-this-page__button govuk-js-exit-this-page-button",
+-    href: params.redirectUrl | default("https://www.bbc.co.uk/weather", true),
+-    attributes: {
+-      rel: "nofollow noreferrer"
++    "html": params.html if (params.html or params.text) else defaultHtml,
++    "text": params.text,
++    "classes": "govuk-button--warning govuk-exit-this-page__button govuk-js-exit-this-page-button",
++    "href": params.redirectUrl | default("https://www.bbc.co.uk/weather", true),
++    "attributes": {
++      "rel": "nofollow noreferrer"
+     }
+   }) | trim | indent(2) }}
+ </div>
+-- 
+2.43.0
+

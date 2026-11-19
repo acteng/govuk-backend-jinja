@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 12:11:21 +0000
+Subject: [PATCH] Exit this page: Migrate imports
+
+---
+ .../templates/components/exit-this-page/macro.html            | 2 +-
+ .../templates/components/exit-this-page/template.html         | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/exit-this-page/macro.html b/src/govuk_backend_jinja/templates/components/exit-this-page/macro.html
+index cbcca08..2d198ab 100644
+--- a/src/govuk_backend_jinja/templates/components/exit-this-page/macro.html
++++ b/src/govuk_backend_jinja/templates/components/exit-this-page/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukExitThisPage(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/exit-this-page/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/exit-this-page/template.html b/src/govuk_backend_jinja/templates/components/exit-this-page/template.html
+index 3ca2aa7..d8d0880 100644
+--- a/src/govuk_backend_jinja/templates/components/exit-this-page/template.html
++++ b/src/govuk_backend_jinja/templates/components/exit-this-page/template.html
+@@ -1,5 +1,5 @@
+-{% from "../../macros/attributes.njk" import govukAttributes %}
+-{% from "../button/macro.njk" import govukButton %}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
++{% from "govuk_backend_jinja/components/button/macro.html" import govukButton %}
+ 
+ {%- set defaultHtml %}
+   <span class="govuk-visually-hidden">Emergency</span> Exit this page
+-- 
+2.43.0
+

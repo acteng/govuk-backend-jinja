@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 12:20:39 +0000
+Subject: [PATCH] Attributes: Migrate boolean values
+
+---
+ src/govuk_backend_jinja/templates/macros/attributes.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
+index 565b40d..37cb656 100644
+--- a/src/govuk_backend_jinja/templates/macros/attributes.html
++++ b/src/govuk_backend_jinja/templates/macros/attributes.html
+@@ -75,7 +75,7 @@
+     {% for name, item in attributes.items() %}
+       {#- Set default attribute options -#}
+       {% set options = item if item is mapping and item is not escaped else {
+-        "value": item,
++        "value": item | lower if item is boolean else item,
+         "optional": false
+       } %}
+ 
+-- 
+2.43.0
+

@@ -75,7 +75,7 @@
     {% for name, item in attributes.items() %}
       {#- Set default attribute options -#}
       {% set options = item if item is mapping and item is not escaped else {
-        "value": item,
+        "value": item | lower if item is boolean else item,
         "optional": false
       } %}
 
