@@ -1,0 +1,68 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 17:46:48 +0000
+Subject: [PATCH] Select: Migrate dictionary keys
+
+---
+ .../templates/components/select/template.html | 34 +++++++++----------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/select/template.html b/src/govuk_backend_jinja/templates/components/select/template.html
+index 6f81f7b..d2f0138 100644
+--- a/src/govuk_backend_jinja/templates/components/select/template.html
++++ b/src/govuk_backend_jinja/templates/components/select/template.html
+@@ -11,34 +11,34 @@
+ <div class="govuk-form-group {%- if params.errorMessage %} govuk-form-group--error{% endif %} {%- if params.formGroup and params.formGroup.classes %} {{ params.formGroup.classes }}{% endif %}"
+   {{- govukAttributes(params.formGroup.attributes) if params.formGroup }}>
+   {{ govukLabel({
+-    html: params.label.html,
+-    text: params.label.text,
+-    classes: params.label.classes,
+-    isPageHeading: params.label.isPageHeading,
+-    attributes: params.label.attributes,
+-    for: id
++    "html": params.label.html,
++    "text": params.label.text,
++    "classes": params.label.classes,
++    "isPageHeading": params.label.isPageHeading,
++    "attributes": params.label.attributes,
++    "for": id
+   }) | trim | indent(2) }}
+ {% if params.hint %}
+   {% set hintId = id + '-hint' %}
+   {% set describedBy = describedBy + ' ' + hintId if describedBy else hintId %}
+   {{ govukHint({
+-    id: hintId,
+-    classes: params.hint.classes,
+-    attributes: params.hint.attributes,
+-    html: params.hint.html,
+-    text: params.hint.text
++    "id": hintId,
++    "classes": params.hint.classes,
++    "attributes": params.hint.attributes,
++    "html": params.hint.html,
++    "text": params.hint.text
+   }) | trim | indent(2) }}
+ {% endif %}
+ {% if params.errorMessage %}
+   {% set errorId = id + '-error' %}
+   {% set describedBy = describedBy + ' ' + errorId if describedBy else errorId %}
+   {{ govukErrorMessage({
+-    id: errorId,
+-    classes: params.errorMessage.classes,
+-    attributes: params.errorMessage.attributes,
+-    html: params.errorMessage.html,
+-    text: params.errorMessage.text,
+-    visuallyHiddenText: params.errorMessage.visuallyHiddenText
++    "id": errorId,
++    "classes": params.errorMessage.classes,
++    "attributes": params.errorMessage.attributes,
++    "html": params.errorMessage.html,
++    "text": params.errorMessage.text,
++    "visuallyHiddenText": params.errorMessage.visuallyHiddenText
+   }) | trim | indent(2) }}
+ {% endif %}
+ {% if params.formGroup and params.formGroup.beforeInput %}
+-- 
+2.43.0
+
