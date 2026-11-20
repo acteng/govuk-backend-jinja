@@ -8,7 +8,7 @@ Subject: [PATCH] Attributes: Migrate logic
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
-index 37cb656..4283869 100644
+index 37cb656..ac892a9 100644
 --- a/src/govuk_backend_jinja/templates/macros/attributes.html
 +++ b/src/govuk_backend_jinja/templates/macros/attributes.html
 @@ -101,7 +101,7 @@
@@ -16,7 +16,7 @@ index 37cb656..4283869 100644
          {% set ns.attributesHtml = ns.attributesHtml + " " + name | escape %}
        {#- Skip optional empty attributes or output ` name="value"` pair by default -#}
 -      {% elif (options.optional is true and value not in [undefined, null, false]) or options.optional is not true %}
-+      {% elif (options.optional is true and value is defined and value is not false) or options.optional is not true %}
++      {% elif (options.optional is true and value is defined and value is not none and value is not false) or options.optional is not true %}
          {% set ns.attributesHtml = ns.attributesHtml + " " + name | escape + '="' | safe + valueEscaped + '"' | safe %}
        {% endif %}
      {% endfor %}
