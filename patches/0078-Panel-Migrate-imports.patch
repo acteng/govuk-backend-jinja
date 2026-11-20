@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 15:22:07 +0000
+Subject: [PATCH] Panel: Migrate imports
+
+---
+ src/govuk_backend_jinja/templates/components/panel/macro.html   | 2 +-
+ .../templates/components/panel/template.html                    | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/panel/macro.html b/src/govuk_backend_jinja/templates/components/panel/macro.html
+index 66da0a6..6987c33 100644
+--- a/src/govuk_backend_jinja/templates/components/panel/macro.html
++++ b/src/govuk_backend_jinja/templates/components/panel/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukPanel(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/panel/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/panel/template.html b/src/govuk_backend_jinja/templates/components/panel/template.html
+index e068052..9353b73 100644
+--- a/src/govuk_backend_jinja/templates/components/panel/template.html
++++ b/src/govuk_backend_jinja/templates/components/panel/template.html
+@@ -1,4 +1,4 @@
+-{% from "../../macros/attributes.njk" import govukAttributes -%}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+ 
+ {% set headingLevel = params.headingLevel if params.headingLevel else 1 -%}
+ 
+-- 
+2.43.0
+
