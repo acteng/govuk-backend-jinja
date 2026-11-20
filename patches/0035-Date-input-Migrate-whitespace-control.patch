@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 14:21:43 +0000
+Subject: [PATCH] Date input: Migrate whitespace control
+
+---
+ .../templates/components/date-input/template.html               | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/date-input/template.html b/src/govuk_backend_jinja/templates/components/date-input/template.html
+index 2a10d44..6683e78 100644
+--- a/src/govuk_backend_jinja/templates/components/date-input/template.html
++++ b/src/govuk_backend_jinja/templates/components/date-input/template.html
+@@ -92,7 +92,7 @@
+   {# We override the fieldset's role to 'group' because otherwise JAWS does not
+     announce the description for a fieldset comprised of text inputs, but
+     adding the role to the fieldset always makes the output overly verbose for
+-    radio buttons or checkboxes. -#}
++    radio buttons or checkboxes. #}
+   {{ govukFieldset({
+     "describedBy": ns.describedBy,
+     "classes": params.fieldset.classes,
+-- 
+2.43.0
+

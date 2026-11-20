@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 13:58:53 +0000
+Subject: [PATCH] Date input: Migrate reserved attributes
+
+---
+ .../templates/components/date-input/template.html             | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/date-input/template.html b/src/govuk_backend_jinja/templates/components/date-input/template.html
+index dada374..27a3766 100644
+--- a/src/govuk_backend_jinja/templates/components/date-input/template.html
++++ b/src/govuk_backend_jinja/templates/components/date-input/template.html
+@@ -11,8 +11,8 @@
+ {#- fieldset is false by default -#}
+ {% set hasFieldset = true if params.fieldset else false %}
+ 
+-{%- if params.items | length %}
+-  {% set dateInputItems = params.items %}
++{%- if "items" in params and params["items"] | length %}
++  {% set dateInputItems = params["items"] %}
+ {% else %}
+   {% set dateInputItems = [
+     {
+-- 
+2.43.0
+

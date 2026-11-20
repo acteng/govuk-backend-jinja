@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 13:57:22 +0000
+Subject: [PATCH] Date input: Migrate imports
+
+---
+ .../templates/components/date-input/macro.html         |  2 +-
+ .../templates/components/date-input/template.html      | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/date-input/macro.html b/src/govuk_backend_jinja/templates/components/date-input/macro.html
+index 732cdc6..ff59af7 100644
+--- a/src/govuk_backend_jinja/templates/components/date-input/macro.html
++++ b/src/govuk_backend_jinja/templates/components/date-input/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukDateInput(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/date-input/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/date-input/template.html b/src/govuk_backend_jinja/templates/components/date-input/template.html
+index a7aeca1..dada374 100644
+--- a/src/govuk_backend_jinja/templates/components/date-input/template.html
++++ b/src/govuk_backend_jinja/templates/components/date-input/template.html
+@@ -1,8 +1,8 @@
+-{% from "../../macros/attributes.njk" import govukAttributes %}
+-{% from "../error-message/macro.njk" import govukErrorMessage %}
+-{% from "../fieldset/macro.njk" import govukFieldset %}
+-{% from "../hint/macro.njk" import govukHint %}
+-{% from "../input/macro.njk" import govukInput %}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
++{% from "govuk_backend_jinja/components/error-message/macro.html" import govukErrorMessage %}
++{% from "govuk_backend_jinja/components/fieldset/macro.html" import govukFieldset %}
++{% from "govuk_backend_jinja/components/hint/macro.html" import govukHint %}
++{% from "govuk_backend_jinja/components/input/macro.html" import govukInput %}
+ 
+ {#- a record of other elements that we need to associate with the input using
+   aria-describedby – for example hints or error messages -#}
+-- 
+2.43.0
+

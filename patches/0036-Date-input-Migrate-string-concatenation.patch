@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 14:32:23 +0000
+Subject: [PATCH] Date input: Migrate string concatenation
+
+---
+ .../templates/components/date-input/template.html               | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/date-input/template.html b/src/govuk_backend_jinja/templates/components/date-input/template.html
+index 6683e78..3a3ea13 100644
+--- a/src/govuk_backend_jinja/templates/components/date-input/template.html
++++ b/src/govuk_backend_jinja/templates/components/date-input/template.html
+@@ -70,7 +70,7 @@
+           "classes": "govuk-date-input__label"
+         },
+         "id": item.id if item.id else (params.id + "-" + item.name),
+-        "classes": "govuk-date-input__input " + (item.classes if item.classes),
++        "classes": "govuk-date-input__input " ~ (item.classes if item.classes),
+         "name": (params.namePrefix + "-" + item.name) if params.namePrefix else item.name,
+         "value": item.value,
+         "type": "text",
+-- 
+2.43.0
+

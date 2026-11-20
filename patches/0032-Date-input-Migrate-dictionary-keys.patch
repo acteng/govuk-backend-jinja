@@ -1,0 +1,125 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 14:04:51 +0000
+Subject: [PATCH] Date input: Migrate dictionary keys
+
+---
+ .../components/date-input/template.html       | 70 +++++++++----------
+ 1 file changed, 35 insertions(+), 35 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/date-input/template.html b/src/govuk_backend_jinja/templates/components/date-input/template.html
+index 27a3766..09794d5 100644
+--- a/src/govuk_backend_jinja/templates/components/date-input/template.html
++++ b/src/govuk_backend_jinja/templates/components/date-input/template.html
+@@ -16,16 +16,16 @@
+ {% else %}
+   {% set dateInputItems = [
+     {
+-      name: "day",
+-      classes: "govuk-input--width-2"
++      "name": "day",
++      "classes": "govuk-input--width-2"
+     },
+     {
+-      name: "month",
+-      classes: "govuk-input--width-2"
++      "name": "month",
++      "classes": "govuk-input--width-2"
+     },
+     {
+-      name: "year",
+-      classes: "govuk-input--width-4"
++      "name": "year",
++      "classes": "govuk-input--width-4"
+     }
+   ] %}
+ {% endif %}
+@@ -36,23 +36,23 @@
+   {% set hintId = params.id + "-hint" %}
+   {% set describedBy = describedBy + " " + hintId if describedBy else hintId %}
+   {{ govukHint({
+-    id: hintId,
+-    classes: params.hint.classes,
+-    attributes: params.hint.attributes,
+-    html: params.hint.html,
+-    text: params.hint.text
++    "id": hintId,
++    "classes": params.hint.classes,
++    "attributes": params.hint.attributes,
++    "html": params.hint.html,
++    "text": params.hint.text
+   }) | trim | indent(2) }}
+ {% endif %}
+ {% if params.errorMessage %}
+   {% set errorId = params.id + "-error" %}
+   {% set describedBy = describedBy + " " + errorId if describedBy else errorId %}
+   {{ govukErrorMessage({
+-    id: errorId,
+-    classes: params.errorMessage.classes,
+-    attributes: params.errorMessage.attributes,
+-    html: params.errorMessage.html,
+-    text: params.errorMessage.text,
+-    visuallyHiddenText: params.errorMessage.visuallyHiddenText
++    "id": errorId,
++    "classes": params.errorMessage.classes,
++    "attributes": params.errorMessage.attributes,
++    "html": params.errorMessage.html,
++    "text": params.errorMessage.text,
++    "visuallyHiddenText": params.errorMessage.visuallyHiddenText
+   }) | trim | indent(2) }}
+ {% endif %}
+   <div class="govuk-date-input {%- if params.classes %} {{ params.classes }}{% endif %}"
+@@ -64,19 +64,19 @@
+     {% for item in dateInputItems %}
+     <div class="govuk-date-input__item">
+       {{ govukInput({
+-        label: {
+-          text: item.label if item.label else item.name | capitalize,
+-          classes: "govuk-date-input__label"
++        "label": {
++          "text": item.label if item.label else item.name | capitalize,
++          "classes": "govuk-date-input__label"
+         },
+-        id: item.id if item.id else (params.id + "-" + item.name),
+-        classes: "govuk-date-input__input " + (item.classes if item.classes),
+-        name: (params.namePrefix + "-" + item.name) if params.namePrefix else item.name,
+-        value: item.value,
+-        type: "text",
+-        inputmode: item.inputmode if item.inputmode else "numeric",
+-        autocomplete: item.autocomplete,
+-        pattern: item.pattern,
+-        attributes: item.attributes
++        "id": item.id if item.id else (params.id + "-" + item.name),
++        "classes": "govuk-date-input__input " + (item.classes if item.classes),
++        "name": (params.namePrefix + "-" + item.name) if params.namePrefix else item.name,
++        "value": item.value,
++        "type": "text",
++        "inputmode": item.inputmode if item.inputmode else "numeric",
++        "autocomplete": item.autocomplete,
++        "pattern": item.pattern,
++        "attributes": item.attributes
+       }) | trim | indent(6) }}
+     </div>
+     {% endfor %}
+@@ -93,12 +93,12 @@
+     adding the role to the fieldset always makes the output overly verbose for
+     radio buttons or checkboxes. -#}
+   {{ govukFieldset({
+-    describedBy: describedBy,
+-    classes: params.fieldset.classes,
+-    role: 'group',
+-    attributes: params.fieldset.attributes,
+-    legend: params.fieldset.legend,
+-    html: innerHtml | trim
++    "describedBy": describedBy,
++    "classes": params.fieldset.classes,
++    "role": 'group',
++    "attributes": params.fieldset.attributes,
++    "legend": params.fieldset.legend,
++    "html": innerHtml | trim
+   }) | trim | indent(2) }}
+ {% else %}
+   {{ innerHtml | safe | trim }}
+-- 
+2.43.0
+
