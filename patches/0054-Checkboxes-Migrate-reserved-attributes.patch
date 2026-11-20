@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 17:59:46 +0000
+Subject: [PATCH] Checkboxes: Migrate reserved attributes
+
+---
+ .../templates/components/checkboxes/template.html             | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/checkboxes/template.html b/src/govuk_backend_jinja/templates/components/checkboxes/template.html
+index 53ef20d..399f26a 100644
+--- a/src/govuk_backend_jinja/templates/components/checkboxes/template.html
++++ b/src/govuk_backend_jinja/templates/components/checkboxes/template.html
+@@ -27,7 +27,7 @@
+   {%- if item.divider %}
+     <div class="govuk-checkboxes__divider">{{ item.divider }}</div>
+   {% else %}
+-    {% set isChecked = item.checked | default((item.value in params.values and item.checked != false) if params.values else false, true) %}
++    {% set isChecked = item.checked | default((item.value in params["values"] and item.checked != false) if "values" in params else false, true) %}
+     {% set hasHint = true if item.hint and (item.hint.text or item.hint.html) %}
+     {% set itemHintId = itemId + "-item-hint" if hasHint else "" %}
+     {% set itemDescribedBy = describedBy if not hasFieldset else "" %}
+@@ -95,7 +95,7 @@
+     {% if params.formGroup and params.formGroup.beforeInputs %}
+     {{ params.formGroup.beforeInputs.html | safe | trim | indent(4) if params.formGroup.beforeInputs.html else params.formGroup.beforeInputs.text }}
+     {% endif %}
+-    {% for item in params.items %}
++    {% for item in params["items"] %}
+       {% if item %}
+         {{- _checkboxItem(params, item, loop.index) -}}
+       {% endif %}
+-- 
+2.43.0
+

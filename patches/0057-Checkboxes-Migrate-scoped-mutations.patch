@@ -1,0 +1,65 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 11:19:59 +0000
+Subject: [PATCH] Checkboxes: Migrate scoped mutations
+
+---
+ .../templates/components/checkboxes/template.html   | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/checkboxes/template.html b/src/govuk_backend_jinja/templates/components/checkboxes/template.html
+index a27385b..ba344a0 100644
+--- a/src/govuk_backend_jinja/templates/components/checkboxes/template.html
++++ b/src/govuk_backend_jinja/templates/components/checkboxes/template.html
+@@ -10,9 +10,10 @@
+ 
+ {#- a record of other elements that we need to associate with the input using
+   aria-describedby – for example hints or error messages -#}
+-{% set describedBy = params.describedBy if params.describedBy else "" %}
++{% set ns = namespace() %}
++{% set ns.describedBy = params.describedBy if params.describedBy else "" %}
+ {% if params.fieldset and params.fieldset.describedBy %}
+-  {% set describedBy = params.fieldset.describedBy %}
++  {% set ns.describedBy = params.fieldset.describedBy %}
+ {% endif %}
+ 
+ {#- fieldset is false by default -#}
+@@ -30,7 +31,7 @@
+     {% set isChecked = item.checked | default((item.value in params["values"] and item.checked != false) if "values" in params else false, true) %}
+     {% set hasHint = true if item.hint and (item.hint.text or item.hint.html) %}
+     {% set itemHintId = itemId + "-item-hint" if hasHint else "" %}
+-    {% set itemDescribedBy = describedBy if not hasFieldset else "" %}
++    {% set itemDescribedBy = ns.describedBy if not hasFieldset else "" %}
+     {% set itemDescribedBy = (itemDescribedBy + " " + itemHintId) | trim %}
+     <div class="govuk-checkboxes__item">
+       <input class="govuk-checkboxes__input" id="{{ itemId }}" name="{{ itemName }}" type="checkbox" value="{{ item.value }}"
+@@ -69,7 +70,7 @@
+ {% set innerHtml %}
+ {% if params.hint %}
+   {% set hintId = idPrefix + '-hint' %}
+-  {% set describedBy = describedBy + ' ' + hintId if describedBy else hintId %}
++  {% set ns.describedBy = ns.describedBy + ' ' + hintId if ns.describedBy else hintId %}
+   {{ govukHint({
+     "id": hintId,
+     "classes": params.hint.classes,
+@@ -80,7 +81,7 @@
+ {% endif %}
+ {% if params.errorMessage %}
+   {% set errorId = idPrefix + '-error' %}
+-  {% set describedBy = describedBy + ' ' + errorId if describedBy else errorId %}
++  {% set ns.describedBy = ns.describedBy + ' ' + errorId if ns.describedBy else errorId %}
+   {{ govukErrorMessage({
+     "id": errorId,
+     "classes": params.errorMessage.classes,
+@@ -110,7 +111,7 @@
+   {{- govukAttributes(params.formGroup.attributes) if params.formGroup }}>
+ {% if hasFieldset %}
+   {{ govukFieldset({
+-    "describedBy": describedBy,
++    "describedBy": ns.describedBy,
+     "classes": params.fieldset.classes,
+     "attributes": params.fieldset.attributes,
+     "legend": params.fieldset.legend,
+-- 
+2.43.0
+
