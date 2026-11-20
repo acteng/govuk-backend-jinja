@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 14:53:21 +0000
+Subject: [PATCH] I18n: Migrate dictionary iteration
+
+---
+ src/govuk_backend_jinja/templates/macros/i18n.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/macros/i18n.html b/src/govuk_backend_jinja/templates/macros/i18n.html
+index bf7c697..955a340 100644
+--- a/src/govuk_backend_jinja/templates/macros/i18n.html
++++ b/src/govuk_backend_jinja/templates/macros/i18n.html
+@@ -16,6 +16,6 @@
+ #}
+ {% macro govukI18nAttributes(params) %}
+   {%- if params.messages -%}
+-    {% for pluralRule, message in params.messages %} data-i18n.{{ params.key }}.{{ pluralRule }}="{{ message | escape }}"{% endfor %}
++    {% for pluralRule, message in params.messages.items() %} data-i18n.{{ params.key }}.{{ pluralRule }}="{{ message | escape }}"{% endfor %}
+   {% elif params.message %} data-i18n.{{ params.key }}="{{ params.message | escape }}"{% endif -%}
+ {% endmacro %}
+-- 
+2.43.0
+

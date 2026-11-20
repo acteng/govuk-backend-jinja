@@ -16,6 +16,6 @@
 #}
 {% macro govukI18nAttributes(params) %}
   {%- if params.messages -%}
-    {% for pluralRule, message in params.messages %} data-i18n.{{ params.key }}.{{ pluralRule }}="{{ message | escape }}"{% endfor %}
+    {% for pluralRule, message in params.messages.items() %} data-i18n.{{ params.key }}.{{ pluralRule }}="{{ message | escape }}"{% endfor %}
   {% elif params.message %} data-i18n.{{ params.key }}="{{ params.message | escape }}"{% endif -%}
 {% endmacro %}

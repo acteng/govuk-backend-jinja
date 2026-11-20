@@ -1,0 +1,109 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 14:41:47 +0000
+Subject: [PATCH] File upload: Migrate dictionary keys
+
+---
+ .../components/file-upload/template.html      | 58 +++++++++----------
+ 1 file changed, 29 insertions(+), 29 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/file-upload/template.html b/src/govuk_backend_jinja/templates/components/file-upload/template.html
+index bf310bb..410801d 100644
+--- a/src/govuk_backend_jinja/templates/components/file-upload/template.html
++++ b/src/govuk_backend_jinja/templates/components/file-upload/template.html
+@@ -12,34 +12,34 @@
+ <div class="govuk-form-group {%- if params.errorMessage %} govuk-form-group--error{% endif %} {%- if params.formGroup and params.formGroup.classes %} {{ params.formGroup.classes }}{% endif %}"
+   {{- govukAttributes(params.formGroup.attributes) if params.formGroup }}>
+   {{ govukLabel({
+-    html: params.label.html,
+-    text: params.label.text,
+-    classes: params.label.classes,
+-    isPageHeading: params.label.isPageHeading,
+-    attributes: params.label.attributes,
+-    for: id
++    "html": params.label.html,
++    "text": params.label.text,
++    "classes": params.label.classes,
++    "isPageHeading": params.label.isPageHeading,
++    "attributes": params.label.attributes,
++    "for": id
+   }) | trim | indent(2) }}
+ {% if params.hint %}
+   {% set hintId = id + '-hint' %}
+   {% set describedBy = describedBy + ' ' + hintId if describedBy else hintId %}
+   {{ govukHint({
+-    id: hintId,
+-    classes: params.hint.classes,
+-    attributes: params.hint.attributes,
+-    html: params.hint.html,
+-    text: params.hint.text
++    "id": hintId,
++    "classes": params.hint.classes,
++    "attributes": params.hint.attributes,
++    "html": params.hint.html,
++    "text": params.hint.text
+   }) | trim | indent(2) }}
+ {% endif %}
+ {% if params.errorMessage %}
+   {% set errorId = id + '-error' %}
+   {% set describedBy = describedBy + ' ' + errorId if describedBy else errorId %}
+   {{ govukErrorMessage({
+-    id: errorId,
+-    classes: params.errorMessage.classes,
+-    attributes: params.errorMessage.attributes,
+-    html: params.errorMessage.html,
+-    text: params.errorMessage.text,
+-    visuallyHiddenText: params.errorMessage.visuallyHiddenText
++    "id": errorId,
++    "classes": params.errorMessage.classes,
++    "attributes": params.errorMessage.attributes,
++    "html": params.errorMessage.html,
++    "text": params.errorMessage.text,
++    "visuallyHiddenText": params.errorMessage.visuallyHiddenText
+   }) | trim | indent(2) }}
+ {% endif %}
+ {% if params.formGroup and params.formGroup.beforeInput %}
+@@ -50,28 +50,28 @@
+     class="govuk-file-upload-wrapper {%- if params.wrapperClasses %} {{ params.wrapperClasses }}{% endif %}"
+     data-module="govuk-file-upload"
+     {{- govukI18nAttributes({
+-      key: 'choose-files-button',
+-      message: params.chooseFilesButtonText
++      "key": 'choose-files-button',
++      "message": params.chooseFilesButtonText
+     }) -}}
+     {{- govukI18nAttributes({
+-      key: 'no-file-chosen',
+-      message: params.noFileChosenText
++      "key": 'no-file-chosen',
++      "message": params.noFileChosenText
+     }) -}}
+     {{- govukI18nAttributes({
+-      key: 'multiple-files-chosen',
+-      messages: params.multipleFilesChosenText
++      "key": 'multiple-files-chosen',
++      "messages": params.multipleFilesChosenText
+     }) -}}
+     {{- govukI18nAttributes({
+-      key: 'drop-instruction',
+-      message: params.dropInstructionText
++      "key": 'drop-instruction',
++      "message": params.dropInstructionText
+     }) -}}
+     {{- govukI18nAttributes({
+-      key: 'entered-drop-zone',
+-      message: params.enteredDropZoneText
++      "key": 'entered-drop-zone',
++      "message": params.enteredDropZoneText
+     }) -}}
+     {{- govukI18nAttributes({
+-      key: 'left-drop-zone',
+-      message: params.leftDropZoneText
++      "key": 'left-drop-zone',
++      "message": params.leftDropZoneText
+     }) -}}
+     {{- govukAttributes(params.wrapperAttributes) }}
+   >
+-- 
+2.43.0
+
