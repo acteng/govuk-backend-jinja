@@ -42,9 +42,9 @@
 
 {#- Append form group attributes onto attributes set above #}
 {% if params.formGroup %}
-  {%- for name, value in params.formGroup.attributes %}
-    {% set attributesHtml = attributesHtml + " " + name | escape + '="' + value | escape + '"' %}
-  {% endfor -%}
+{%- for name, value in params.formGroup.attributes %}
+  {% set attributesHtml = attributesHtml + " " + name | escape + '="' + value | escape + '"' %}
+{% endfor -%}
 {% endif %}
 
 {%- set buttonHtml %}
