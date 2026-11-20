@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 18:18:41 +0000
+Subject: [PATCH] Service navigation: Migrate filters
+
+---
+ .../templates/components/service-navigation/template.html     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/service-navigation/template.html b/src/govuk_backend_jinja/templates/components/service-navigation/template.html
+index dfe1fe0..7a61329 100644
+--- a/src/govuk_backend_jinja/templates/components/service-navigation/template.html
++++ b/src/govuk_backend_jinja/templates/components/service-navigation/template.html
+@@ -32,8 +32,8 @@ data-module="govuk-service-navigation"
+       {% endif %}
+ 
+       {# Navigation #}
+-      {% set navigationItems = params.navigation | default([]) | select("truthy") %}
+-      {% set collapseNavigationOnMobile = params.collapseNavigationOnMobile | default(navigationItems.length > 1) %}
++      {% set navigationItems = params.navigation | default([]) | select | list %}
++      {% set collapseNavigationOnMobile = params.collapseNavigationOnMobile | default(navigationItems | length > 1) %}
+       {% if navigationItems | length or (params.slots and (params.slots.navigationStart or params.slots.navigationEnd)) %}
+         <nav aria-label="{{ params.navigationLabel | default(menuButtonText, true) }}" class="govuk-service-navigation__wrapper {%- if params.navigationClasses %} {{ params.navigationClasses }}{% endif %}">
+           {% if collapseNavigationOnMobile %}
+-- 
+2.43.0
+

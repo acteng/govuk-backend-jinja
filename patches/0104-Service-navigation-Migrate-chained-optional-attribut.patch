@@ -1,0 +1,69 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 18:01:36 +0000
+Subject: [PATCH] Service navigation: Migrate chained optional attributes
+
+---
+ .../components/service-navigation/template.html      | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/service-navigation/template.html b/src/govuk_backend_jinja/templates/components/service-navigation/template.html
+index cd463d4..dfe1fe0 100644
+--- a/src/govuk_backend_jinja/templates/components/service-navigation/template.html
++++ b/src/govuk_backend_jinja/templates/components/service-navigation/template.html
+@@ -13,7 +13,7 @@ data-module="govuk-service-navigation"
+   <div class="govuk-width-container">
+ 
+     {# Slot: start #}
+-    {%- if params.slots.start %}{{ params.slots.start | safe }}{% endif -%}
++    {%- if params.slots and params.slots.start %}{{ params.slots.start | safe }}{% endif -%}
+ 
+     <div class="govuk-service-navigation__container">
+       {# Service name #}
+@@ -34,7 +34,7 @@ data-module="govuk-service-navigation"
+       {# Navigation #}
+       {% set navigationItems = params.navigation | default([]) | select("truthy") %}
+       {% set collapseNavigationOnMobile = params.collapseNavigationOnMobile | default(navigationItems.length > 1) %}
+-      {% if navigationItems | length or params.slots.navigationStart or params.slots.navigationEnd %}
++      {% if navigationItems | length or (params.slots and (params.slots.navigationStart or params.slots.navigationEnd)) %}
+         <nav aria-label="{{ params.navigationLabel | default(menuButtonText, true) }}" class="govuk-service-navigation__wrapper {%- if params.navigationClasses %} {{ params.navigationClasses }}{% endif %}">
+           {% if collapseNavigationOnMobile %}
+           <button type="button" class="govuk-service-navigation__toggle govuk-js-service-navigation-toggle" aria-controls="{{ navigationId }}" {%- if params.menuButtonLabel and params.menuButtonLabel != menuButtonText %} aria-label="{{ params.menuButtonLabel }}"{% endif %} hidden aria-hidden="true">
+@@ -45,7 +45,7 @@ data-module="govuk-service-navigation"
+           <ul class="govuk-service-navigation__list" id="{{ navigationId }}" >
+ 
+             {# Slot: navigationStart #}
+-            {%- if params.slots.navigationStart %}{{ params.slots.navigationStart | safe }}{% endif -%}
++            {%- if params.slots and params.slots.navigationStart %}{{ params.slots.navigationStart | safe }}{% endif -%}
+ 
+             {% for item in navigationItems %}
+               {% set linkInnerContent %}
+@@ -80,14 +80,14 @@ data-module="govuk-service-navigation"
+             {% endfor %}
+ 
+             {# Slot: navigationEnd #}
+-            {%- if params.slots.navigationEnd %}{{ params.slots.navigationEnd | safe }}{% endif -%}
++            {%- if params.slots and params.slots.navigationEnd %}{{ params.slots.navigationEnd | safe }}{% endif -%}
+           </ul>
+         </nav>
+       {% endif %}
+     </div>
+ 
+     {# Slot: end #}
+-    {%- if params.slots.end %}{{ params.slots.end | safe }}{% endif -%}
++    {%- if params.slots and params.slots.end %}{{ params.slots.end | safe }}{% endif -%}
+ 
+   </div>
+ {% endset -%}
+@@ -95,7 +95,7 @@ data-module="govuk-service-navigation"
+ {# If a service name is included, we use a <section> element with an
+   aria-label to create a containing landmark region. Otherwise, the <nav> in
+   the innerContent can do the job just fine by itself. #}
+-{% if params.serviceName or params.slots.start or params.slots.end %}
++{% if params.serviceName or (params.slots and (params.slots.start or params.slots.end)) %}
+   <section aria-label="{{ params.ariaLabel | default("Service information") }}" {{ commonAttributes | safe }}>
+     {{ innerContent | safe }}
+   </section>
+-- 
+2.43.0
+
