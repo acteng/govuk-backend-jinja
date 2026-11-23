@@ -47,7 +47,7 @@ Port of GOV.UK Frontend Nunjucks templates to Jinja templates for Python.
 To format the code:
 
 ```bash
-black .
+make format
 ```
 
 ## Recreate the patches

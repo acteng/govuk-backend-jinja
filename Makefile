@@ -1,3 +1,5 @@
+bin = .venv/bin
+packages = src tests
 templates_source = node_modules/govuk-frontend/dist/govuk
 templates_target = src/govuk_backend_jinja/templates
 patches = patches
@@ -5,6 +7,11 @@ patches_branch = patches
 patches_base_branch = patches-base
 
 .PHONY: patches
+
+black:
+	$(bin)/black $(packages)
+
+format: black
 
 clean-templates:
 	rm -rf $(templates_target)
