@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Mon, 23 Nov 2026 13:48:52 +0000
+Subject: [PATCH] Tabs: Migrate reserved attributes
+
+---
+ .../templates/components/tabs/template.html                 | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/tabs/template.html b/src/govuk_backend_jinja/templates/components/tabs/template.html
+index 826a810..49779f6 100644
+--- a/src/govuk_backend_jinja/templates/components/tabs/template.html
++++ b/src/govuk_backend_jinja/templates/components/tabs/template.html
+@@ -31,15 +31,15 @@
+   <h2 class="govuk-tabs__title">
+     {{ params.title | default ("Contents") }}
+   </h2>
+-{% if params.items | length %}
++{% if params["items"] | length %}
+   <ul class="govuk-tabs__list">
+-    {% for item in params.items %}
++    {% for item in params["items"] %}
+       {% if item %}
+         {{- _tabListItem(params, item, loop.index) | trim | indent(4, true) }}
+       {% endif %}
+     {% endfor %}
+   </ul>
+-  {% for item in params.items %}
++  {% for item in params["items"] %}
+     {% if item %}
+       {{- _tabPanel(params, item, loop.index) | trim | indent(2, true) }}
+     {% endif %}
+-- 
+2.43.0
+

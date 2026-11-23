@@ -1,7 +1,7 @@
-{% from "../../macros/attributes.njk" import govukAttributes %}
+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
 
 {%- macro _tabListItem(params, item, index) %}
-{% set tabPanelId = item.id if item.id else idPrefix + "-" + index -%}
+{% set tabPanelId = item.id if item.id else idPrefix + "-" ~ index -%}
 <li class="govuk-tabs__list-item {%- if index == 1 %} govuk-tabs__list-item--selected{% endif %}">
   <a class="govuk-tabs__tab" href="#{{ tabPanelId }}"
     {{- govukAttributes(item.attributes) }}>
@@ -11,7 +11,7 @@
 {% endmacro -%}
 
 {%- macro _tabPanel(params, item, index) %}
-{% set tabPanelId = item.id if item.id else idPrefix + "-" + index -%}
+{% set tabPanelId = item.id if item.id else idPrefix + "-" ~ index -%}
 <div class="govuk-tabs__panel {%- if index > 1 %} govuk-tabs__panel--hidden{% endif %}" id="{{ tabPanelId }}"
   {{- govukAttributes(item.panel.attributes) }}>
 {% if item.panel.html %}
@@ -31,15 +31,15 @@
   <h2 class="govuk-tabs__title">
     {{ params.title | default ("Contents") }}
   </h2>
-{% if params.items | length %}
+{% if "items" in params and params["items"] | length %}
   <ul class="govuk-tabs__list">
-    {% for item in params.items %}
+    {% for item in params["items"] %}
       {% if item %}
         {{- _tabListItem(params, item, loop.index) | trim | indent(4, true) }}
       {% endif %}
     {% endfor %}
   </ul>
-  {% for item in params.items %}
+  {% for item in params["items"] %}
     {% if item %}
       {{- _tabPanel(params, item, loop.index) | trim | indent(2, true) }}
     {% endif %}
