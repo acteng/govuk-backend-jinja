@@ -1,7 +1,8 @@
 import json
+from collections.abc import Generator
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Generator
+from typing import Any
 
 import pytest
 from jinja2 import Environment, PackageLoader, PrefixLoader, Template
@@ -48,7 +49,7 @@ def pytest_generate_tests(metafunc: Metafunc) -> None:
     metafunc.parametrize("component,example,options,html", params)
 
 
-def _load_frontend_fixtures() -> Generator[FrontendFixture, None, None]:
+def _load_frontend_fixtures() -> Generator[FrontendFixture]:
     dist_path = Path("node_modules/govuk-frontend/dist")
 
     for fixture_path in sorted(dist_path.glob("govuk/components/*/fixtures.json")):
