@@ -40,6 +40,8 @@ fix: ruff-fix
 test:
 	$(bin)/pytest
 
+verify: format-check lint test
+
 clean-templates:
 	rm -rf $(templates_target)
 

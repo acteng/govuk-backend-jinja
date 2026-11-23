@@ -64,6 +64,14 @@ To fix lint issues:
 make fix
 ```
 
+## Verifying code
+
+To check formatting, lint the code, and run the tests:
+
+```bash
+make verify
+```
+
 ## Recreate the patches
 
 To recreate the patches:
