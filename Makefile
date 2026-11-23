@@ -11,12 +11,18 @@ patches_base_branch = patches-base
 black-check:
 	$(bin)/black --check $(packages)
 
-format-check: black-check
+isort-check:
+	$(bin)/isort --check-only $(packages)
+
+format-check: black-check isort-check
 
 black:
 	$(bin)/black $(packages)
 
-format: black
+isort:
+	$(bin)/isort $(packages)
+
+format: black isort
 
 clean-templates:
 	rm -rf $(templates_target)
