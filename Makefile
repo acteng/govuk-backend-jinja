@@ -8,6 +8,11 @@ patches_base_branch = patches-base
 
 .PHONY: patches
 
+black-check:
+	$(bin)/black --check $(packages)
+
+format-check: black-check
+
 black:
 	$(bin)/black $(packages)
 
