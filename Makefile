@@ -37,6 +37,9 @@ ruff-fix:
 
 fix: ruff-fix
 
+test:
+	$(bin)/pytest
+
 clean-templates:
 	rm -rf $(templates_target)
 

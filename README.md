@@ -39,7 +39,7 @@ Port of GOV.UK Frontend Nunjucks templates to Jinja templates for Python.
 1. Run tests:
 
    ```bash
-   pytest
+   make test
    ```
 
 ## Formatting code
