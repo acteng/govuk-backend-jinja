@@ -24,6 +24,11 @@ isort:
 
 format: black isort
 
+mypy:
+	$(bin)/mypy $(packages)
+
+lint: mypy
+
 clean-templates:
 	rm -rf $(templates_target)
 

@@ -50,6 +50,14 @@ To format the code:
 make format
 ```
 
+## Linting code
+
+To lint the code:
+
+```bash
+make lint
+```
+
 ## Recreate the patches
 
 To recreate the patches:
