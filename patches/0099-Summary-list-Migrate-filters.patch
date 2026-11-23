@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Mon, 23 Nov 2026 13:07:43 +0000
+Subject: [PATCH] Summary list: Migrate filters
+
+---
+ .../templates/components/summary-list/template.html       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/summary-list/template.html b/src/govuk_backend_jinja/templates/components/summary-list/template.html
+index 9657bad..da1c1c0 100644
+--- a/src/govuk_backend_jinja/templates/components/summary-list/template.html
++++ b/src/govuk_backend_jinja/templates/components/summary-list/template.html
+@@ -24,8 +24,8 @@
+       {{ params.title.html | safe | trim | indent(6) if params.title.html else params.title.text }}
+     </h{{ headingLevel }}>
+   {% endif %}
+-  {% if params.actions and params.actions["items"].length %}
+-    {% if params.actions["items"].length == 1 %}
++  {% if params.actions and params.actions["items"] | length %}
++    {% if params.actions["items"] | length == 1 %}
+     <div class="govuk-summary-card__actions {%- if params.actions.classes %} {{ params.actions.classes }}{% endif %}">
+       {{ _actionLink(params.actions["items"][0], params.title) | trim | indent(4) }}
+     </div>
+@@ -64,9 +64,9 @@
+     <dd class="govuk-summary-list__value {%- if row.value.classes %} {{ row.value.classes }}{% endif %}">
+       {{ row.value.html | safe | trim | indent(6) if row.value.html else row.value.text }}
+     </dd>
+-    {% if row.actions and row.actions["items"].length %}
++    {% if row.actions and row.actions["items"] | length %}
+     <dd class="govuk-summary-list__actions {%- if row.actions.classes %} {{ row.actions.classes }}{% endif %}">
+-      {% if row.actions["items"].length == 1 %}
++      {% if row.actions["items"] | length == 1 %}
+         {{- _actionLink(row.actions["items"][0], params.card.title if params.card) | trim | indent(6, true) }}
+       {% else %}
+       <ul class="govuk-summary-list__actions-list">
+-- 
+2.43.0
+

@@ -1,0 +1,69 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Mon, 23 Nov 2026 13:01:28 +0000
+Subject: [PATCH] Summary list: Migrate chained optional attributes
+
+---
+ .../components/summary-list/template.html          | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/summary-list/template.html b/src/govuk_backend_jinja/templates/components/summary-list/template.html
+index d788869..f101674 100644
+--- a/src/govuk_backend_jinja/templates/components/summary-list/template.html
++++ b/src/govuk_backend_jinja/templates/components/summary-list/template.html
+@@ -14,7 +14,7 @@
+ {% endmacro -%}
+ 
+ {%- macro _summaryCard(params) %}
+-{%- set headingLevel = params.title.headingLevel if params.title.headingLevel else 2 -%}
++{%- set headingLevel = params.title.headingLevel if params.title and params.title.headingLevel else 2 -%}
+ 
+ <div class="govuk-summary-card {%- if params.classes %} {{ params.classes }}{% endif %}"
+   {{- govukAttributes(params.attributes) }}>
+@@ -24,7 +24,7 @@
+       {{ params.title.html | safe | trim | indent(6) if params.title.html else params.title.text }}
+     </h{{ headingLevel }}>
+   {% endif %}
+-  {% if params.actions.items.length %}
++  {% if params.actions and params.actions.items.length %}
+     {% if params.actions.items.length == 1 %}
+     <div class="govuk-summary-card__actions {%- if params.actions.classes %} {{ params.actions.classes }}{% endif %}">
+       {{ _actionLink(params.actions.items[0], params.title) | trim | indent(4) }}
+@@ -50,29 +50,29 @@
+ {#- Determine if we need 2 or 3 columns #}
+ {%- set anyRowHasActions = false %}
+ {% for row in params.rows %}
+-  {% set anyRowHasActions = true if row.actions.items | length else anyRowHasActions %}
++  {% set anyRowHasActions = true if row.actions and row.actions.items | length else anyRowHasActions %}
+ {% endfor -%}
+ 
+ {%- set summaryList -%}
+ <dl class="govuk-summary-list {%- if params.classes %} {{ params.classes }}{% endif %}" {{- govukAttributes(params.attributes) }}>
+ {% for row in params.rows %}
+   {% if row %}
+-  <div class="govuk-summary-list__row {%- if anyRowHasActions and not row.actions.items %} govuk-summary-list__row--no-actions{% endif %} {%- if row.classes %} {{ row.classes }}{% endif %}">
++  <div class="govuk-summary-list__row {%- if anyRowHasActions and not (row.actions and row.actions.items) %} govuk-summary-list__row--no-actions{% endif %} {%- if row.classes %} {{ row.classes }}{% endif %}">
+     <dt class="govuk-summary-list__key {%- if row.key.classes %} {{ row.key.classes }}{% endif %}">
+       {{ row.key.html | safe | trim | indent(6) if row.key.html else row.key.text }}
+     </dt>
+     <dd class="govuk-summary-list__value {%- if row.value.classes %} {{ row.value.classes }}{% endif %}">
+       {{ row.value.html | safe | trim | indent(6) if row.value.html else row.value.text }}
+     </dd>
+-    {% if row.actions.items.length %}
++    {% if row.actions and row.actions.items.length %}
+     <dd class="govuk-summary-list__actions {%- if row.actions.classes %} {{ row.actions.classes }}{% endif %}">
+       {% if row.actions.items.length == 1 %}
+-        {{- _actionLink(row.actions.items[0], params.card.title) | trim | indent(6, true) }}
++        {{- _actionLink(row.actions.items[0], params.card.title if params.card) | trim | indent(6, true) }}
+       {% else %}
+       <ul class="govuk-summary-list__actions-list">
+         {% for action in row.actions.items %}
+         <li class="govuk-summary-list__actions-list-item">
+-          {{ _actionLink(action, params.card.title) | trim | indent(8) }}
++          {{ _actionLink(action, params.card.title if params.card) | trim | indent(8) }}
+         </li>
+         {% endfor %}
+       </ul>
+-- 
+2.43.0
+

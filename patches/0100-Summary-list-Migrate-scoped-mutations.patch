@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Mon, 23 Nov 2026 13:24:10 +0000
+Subject: [PATCH] Summary list: Migrate scoped mutations
+
+---
+ .../templates/components/summary-list/template.html        | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/summary-list/template.html b/src/govuk_backend_jinja/templates/components/summary-list/template.html
+index da1c1c0..c04045d 100644
+--- a/src/govuk_backend_jinja/templates/components/summary-list/template.html
++++ b/src/govuk_backend_jinja/templates/components/summary-list/template.html
+@@ -48,16 +48,17 @@
+ {% endmacro -%}
+ 
+ {#- Determine if we need 2 or 3 columns #}
+-{%- set anyRowHasActions = false %}
++{% set ns = namespace() %}
++{%- set ns.anyRowHasActions = false %}
+ {% for row in params.rows %}
+-  {% set anyRowHasActions = true if row.actions and row.actions["items"] | length else anyRowHasActions %}
++  {% set ns.anyRowHasActions = true if row.actions and row.actions["items"] | length else ns.anyRowHasActions %}
+ {% endfor -%}
+ 
+ {%- set summaryList -%}
+ <dl class="govuk-summary-list {%- if params.classes %} {{ params.classes }}{% endif %}" {{- govukAttributes(params.attributes) }}>
+ {% for row in params.rows %}
+   {% if row %}
+-  <div class="govuk-summary-list__row {%- if anyRowHasActions and not (row.actions and "items" in row.actions) %} govuk-summary-list__row--no-actions{% endif %} {%- if row.classes %} {{ row.classes }}{% endif %}">
++  <div class="govuk-summary-list__row {%- if ns.anyRowHasActions and not (row.actions and "items" in row.actions) %} govuk-summary-list__row--no-actions{% endif %} {%- if row.classes %} {{ row.classes }}{% endif %}">
+     <dt class="govuk-summary-list__key {%- if row.key.classes %} {{ row.key.classes }}{% endif %}">
+       {{ row.key.html | safe | trim | indent(6) if row.key.html else row.key.text }}
+     </dt>
+-- 
+2.43.0
+
