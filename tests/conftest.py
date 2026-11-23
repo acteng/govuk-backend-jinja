@@ -40,7 +40,7 @@ def pytest_generate_tests(metafunc: Metafunc) -> None:
             fixture.component,
             fixture.example,
             fixture.options,
-            fixture.html,
+            _migrate_html(fixture.html),
             id=f"{fixture.component}-{fixture.example}",
         )
         for fixture in _load_frontend_fixtures()
@@ -60,6 +60,16 @@ def _load_frontend_fixtures() -> Generator[FrontendFixture, None, None]:
                 yield FrontendFixture(
                     component=component, example=fixture["name"], options=fixture["options"], html=fixture["html"]
                 )
+
+
+def _migrate_html(html: str) -> str:
+    """
+    Migrate fixture expected HTML for escaping differences between Nunjucks and Jinja.
+
+    Nunjucks escapes double quotes as `&quot;`: https://github.com/mozilla/nunjucks/blob/v3.2.4/nunjucks/src/lib.js#L8
+    Jinja escapes double quotes as `&#34;`: https://github.com/pallets/markupsafe/blob/3.0.4/src/markupsafe/_native.py#L7
+    """
+    return html.replace("&quot;", "&#34;")
 
 
 def _to_pascal_case(string: str) -> str:
