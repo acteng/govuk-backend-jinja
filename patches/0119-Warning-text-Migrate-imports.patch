@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Mon, 23 Nov 2026 16:00:38 +0000
+Subject: [PATCH] Warning text: Migrate imports
+
+---
+ .../templates/components/warning-text/macro.html                | 2 +-
+ .../templates/components/warning-text/template.html             | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/warning-text/macro.html b/src/govuk_backend_jinja/templates/components/warning-text/macro.html
+index 8672d1b..79fd315 100644
+--- a/src/govuk_backend_jinja/templates/components/warning-text/macro.html
++++ b/src/govuk_backend_jinja/templates/components/warning-text/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukWarningText(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/warning-text/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/warning-text/template.html b/src/govuk_backend_jinja/templates/components/warning-text/template.html
+index 08eefca..8b16e6d 100644
+--- a/src/govuk_backend_jinja/templates/components/warning-text/template.html
++++ b/src/govuk_backend_jinja/templates/components/warning-text/template.html
+@@ -1,4 +1,4 @@
+-{% from "../../macros/attributes.njk" import govukAttributes -%}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+ 
+ <div class="govuk-warning-text {%- if params.classes %} {{ params.classes }}{% endif %}"
+   {{- govukAttributes(params.attributes) }}>
+-- 
+2.43.0
+
