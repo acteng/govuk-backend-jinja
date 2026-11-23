@@ -27,7 +27,15 @@ format: black isort
 mypy:
 	$(bin)/mypy $(packages)
 
-lint: mypy
+ruff:
+	$(bin)/ruff check $(packages)
+
+lint: mypy ruff
+
+ruff-fix:
+	$(bin)/ruff check --fix $(packages)
+
+fix: ruff-fix
 
 clean-templates:
 	rm -rf $(templates_target)

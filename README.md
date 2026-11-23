@@ -58,6 +58,12 @@ To lint the code:
 make lint
 ```
 
+To fix lint issues:
+
+```bash
+make fix
+```
+
 ## Recreate the patches
 
 To recreate the patches:
