@@ -1,11 +1,11 @@
-{% from "../../macros/attributes.njk" import govukAttributes %}
-{% from "../tag/macro.njk" import govukTag %}
+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
+{% from "govuk_backend_jinja/components/tag/macro.html" import govukTag %}
 
 {%- set idPrefix = params.idPrefix if params.idPrefix else "task-list" -%}
 
 {%- macro _taskListItem(params, item, index) %}
-  {%- set hintId = idPrefix + "-" + index + "-hint" %}
-  {%- set statusId = idPrefix + "-" + index + "-status" %}
+  {%- set hintId = idPrefix + "-" ~ index + "-hint" %}
+  {%- set statusId = idPrefix + "-" ~ index + "-status" %}
   <li class="govuk-task-list__item {%- if item.href %} govuk-task-list__item--with-link{% endif %}{%- if item.classes %} {{ item.classes }}{% endif %}">
     <div class="govuk-task-list__name-and-hint">
     {% if item.href %}
@@ -35,7 +35,7 @@
 
 <ul class="govuk-task-list {%- if params.classes %} {{ params.classes }}{% endif %}"
   {{- govukAttributes(params.attributes) }}>
-  {% for item in params.items %}
+  {% for item in params["items"] %}
     {{- _taskListItem(params, item, loop.index) if item }}
   {% endfor %}
 </ul>

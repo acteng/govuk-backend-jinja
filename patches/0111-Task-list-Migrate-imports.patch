@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Mon, 23 Nov 2026 15:40:29 +0000
+Subject: [PATCH] Task list: Migrate imports
+
+---
+ .../templates/components/task-list/macro.html                 | 2 +-
+ .../templates/components/task-list/template.html              | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/task-list/macro.html b/src/govuk_backend_jinja/templates/components/task-list/macro.html
+index abf049a..883741b 100644
+--- a/src/govuk_backend_jinja/templates/components/task-list/macro.html
++++ b/src/govuk_backend_jinja/templates/components/task-list/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukTaskList(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/task-list/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/task-list/template.html b/src/govuk_backend_jinja/templates/components/task-list/template.html
+index 19c2841..3ae0705 100644
+--- a/src/govuk_backend_jinja/templates/components/task-list/template.html
++++ b/src/govuk_backend_jinja/templates/components/task-list/template.html
+@@ -1,5 +1,5 @@
+-{% from "../../macros/attributes.njk" import govukAttributes %}
+-{% from "../tag/macro.njk" import govukTag %}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
++{% from "govuk_backend_jinja/components/tag/macro.html" import govukTag %}
+ 
+ {%- set idPrefix = params.idPrefix if params.idPrefix else "task-list" -%}
+ 
+-- 
+2.43.0
+
