@@ -48,7 +48,17 @@ Operators differ between Nunjucks and Jinja:
 | `!== null`      | `is not none`  |
 | `!== undefined` | `is defined`   |
 
-* Migrate dictionary keys: `key` to `"key"`
+## Dictionary keys
+
+Dictionaries in Nunjucks can use unquoted keys whereas in Jinja they must be string literals:
+
+```diff
+ {{ govukButton({
+-  text: params.text,
++  "text": params.text,
+ }) }}
+```
+
 * Migrate mapping iteration: `for key, value in mapping` to `for key, value in mapping.items()`
 * Migrate [scoped variable mutations](https://jinja.palletsprojects.com/en/stable/templates/#:~:text=Scoping%20Behavior):
   ```nunjucks
