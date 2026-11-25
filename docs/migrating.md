@@ -1,10 +1,17 @@
 # Migrating templates
 
-Use the following rules when migrating templates from Nunjucks to Jinja:
+Use the following rules when migrating templates from Nunjucks to Jinja.
 
-* Migrate imports:
-  * Path from relative to absolute
-  * Path from `*.njk` to `*.html`
+## Imports
+
+Nunjucks imports can be relative to a template file but Jinja imports must be relative to the loader root. The file
+extension also changes from `*.njk` to `*.html`:
+
+```diff
+-{%- include "./template.njk" -%}
++{%- include "govuk_backend_jinja/components/button/template.html" -%}
+```
+
 * Migrate boolean values: `param.bool` to `param.bool | lower`
 * Migrate string literals:
   * Containing unsafe characters from `"&"` to `"&" | safe`
