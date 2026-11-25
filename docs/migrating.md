@@ -31,11 +31,17 @@ Nunjucks doesn't escape string literals but Jinja does. Mark string literals con
 +{% set attributesHtml = attributesHtml + " " + name | escape + '="' | safe + valueEscaped + '"' | safe %}
 ```
 
-* Migrate operators:
-  * `===` to `==`
-  * `!==` to `!=`
-  * `=== true` to `is true`
-  * `!== true` to `is not true`
+## Operators
+
+Operators differ between Nunjucks and Jinja:
+
+| Nunjucks   | Jinja         |
+|------------|---------------|
+| `===`      | `==`          |
+| `!==`      | `!=`          |
+| `=== true` | `is true`     |
+| `!== true` | `is not true` |
+
 * Migrate dictionary keys: `key` to `"key"`
 * Migrate mapping iteration: `for key, value in mapping` to `for key, value in mapping.items()`
 * Migrate [scoped variable mutations](https://jinja.palletsprojects.com/en/stable/templates/#:~:text=Scoping%20Behavior):
