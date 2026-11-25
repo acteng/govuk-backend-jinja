@@ -68,26 +68,35 @@ Iterating over a mapping differs between Nunjucks and Jinja:
 +{% for key, value in mapping.items() %}
 ```
 
-* Migrate [scoped variable mutations](https://jinja.palletsprojects.com/en/stable/templates/#:~:text=Scoping%20Behavior):
-  ```nunjucks
-  {% set found = false %}
-  {% for item in items %}
-      {% if item.check_something() %}
-          {% set found = true %}
-      {% endif %}
-  {% endfor %}
-  Found item having something: {{ found }}
-  ```
-  to:
-  ```jinja
-  {% set ns = namespace() %}
-  {% set ns.found = false %}
-  {% for item in items %}
-      {% if item.check_something() %}
-          {% set ns.found = true %}
-      {% endif %}
-  {% endfor %}
-  Found item having something: {{ ns.found }}
-  ```
+## Scoped variable mutations
+
+Nunjucks allows variables to be mutated within blocks but
+[Jinja does not](https://jinja.palletsprojects.com/en/stable/templates/#:~:text=Scoping%20Behavior). Use
+[namespaces](https://jinja.palletsprojects.com/en/stable/templates/#jinja-globals.namespace) to propagate changes to an
+outer scope. Nunjucks:
+
+```nunjucks
+{% set found = false %}
+{% for item in items %}
+    {% if item.check_something() %}
+        {% set found = true %}
+    {% endif %}
+{% endfor %}
+Found item having something: {{ found }}
+```
+
+Jinja:
+
+```jinja
+{% set ns = namespace() %}
+{% set ns.found = false %}
+{% for item in items %}
+    {% if item.check_something() %}
+        {% set ns.found = true %}
+    {% endif %}
+{% endfor %}
+Found item having something: {{ ns.found }}
+```
+
 * Migrate reserved attributes `for item in params.items` to `for item in params["items"]`
 * Migrate chained optional attributes `if item.summary.html` to `if item.summary and item.summary.html`
