@@ -35,12 +35,18 @@ Nunjucks doesn't escape string literals but Jinja does. Mark string literals con
 
 Operators differ between Nunjucks and Jinja:
 
-| Nunjucks   | Jinja         |
-|------------|---------------|
-| `===`      | `==`          |
-| `!==`      | `!=`          |
-| `=== true` | `is true`     |
-| `!== true` | `is not true` |
+| Nunjucks        | Jinja          |
+|-----------------|----------------|
+| `===`           | `==`           |
+| `=== true`      | `is true`      |
+| `=== false`     | `is false`     |
+| `=== null`      | `is none`      |
+| `=== undefined` | `is undefined` |
+| `!==`           | `!=`           |
+| `!== true`      | `is not true`  |
+| `!== false`     | `is not false` |
+| `!== null`      | `is not none`  |
+| `!== undefined` | `is defined`   |
 
 * Migrate dictionary keys: `key` to `"key"`
 * Migrate mapping iteration: `for key, value in mapping` to `for key, value in mapping.items()`
