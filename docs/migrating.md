@@ -12,7 +12,16 @@ extension also changes from `*.njk` to `*.html`:
 +{%- include "govuk_backend_jinja/components/button/template.html" -%}
 ```
 
-* Migrate boolean values: `param.bool` to `param.bool | lower`
+## Boolean values
+
+Nunjucks outputs boolean values as `true` and `false` whereas Jinja outputs them as `True` and `False`. Boolean
+expressions should be lower-cased to match:
+
+```diff
+-spellcheck="{{ params.spellcheck }}"
++spellcheck="{{ params.spellcheck | lower }}"
+```
+
 * Migrate string literals:
   * Containing unsafe characters from `"&"` to `"&" | safe`
 * Migrate operators:
