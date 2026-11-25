@@ -59,7 +59,15 @@ Dictionaries in Nunjucks can use unquoted keys whereas in Jinja they must be str
  }) }}
 ```
 
-* Migrate mapping iteration: `for key, value in mapping` to `for key, value in mapping.items()`
+## Mapping iteration
+
+Iterating over a mapping differs between Nunjucks and Jinja:
+
+```diff
+-{% for key, value in mapping %}
++{% for key, value in mapping.items() %}
+```
+
 * Migrate [scoped variable mutations](https://jinja.palletsprojects.com/en/stable/templates/#:~:text=Scoping%20Behavior):
   ```nunjucks
   {% set found = false %}
