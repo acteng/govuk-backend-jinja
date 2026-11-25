@@ -22,8 +22,15 @@ expressions should be lower-cased to match:
 +spellcheck="{{ params.spellcheck | lower }}"
 ```
 
-* Migrate string literals:
-  * Containing unsafe characters from `"&"` to `"&" | safe`
+## String literals
+
+Nunjucks doesn't escape string literals but Jinja does. Mark string literals containing unsafe characters as safe:
+
+```diff
+-{% set attributesHtml = attributesHtml + " " + name | escape + '="' + valueEscaped + '"' %}
++{% set attributesHtml = attributesHtml + " " + name | escape + '="' | safe + valueEscaped + '"' | safe %}
+```
+
 * Migrate operators:
   * `===` to `==`
   * `!==` to `!=`
