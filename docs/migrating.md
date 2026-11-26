@@ -75,29 +75,18 @@ Nunjucks allows variables to be mutated within blocks but
 [namespaces](https://jinja.palletsprojects.com/en/stable/templates/#jinja-globals.namespace) to propagate changes to an
 outer scope.
 
-### Nunjucks
-
-```nunjucks
-{% set found = false %}
-{% for item in items %}
-    {% if item.check_something() %}
-        {% set found = true %}
-    {% endif %}
-{% endfor %}
-Found item having something: {{ found }}
-```
-
-### Jinja
-
-```jinja
-{% set ns = namespace() %}
-{% set ns.found = false %}
-{% for item in items %}
-    {% if item.check_something() %}
-        {% set ns.found = true %}
-    {% endif %}
-{% endfor %}
-Found item having something: {{ ns.found }}
+```diff
+-{% set found = false %}
++{% set ns = namespace() %}
++{% set ns.found = false %}
+ {% for item in items %}
+     {% if item.check_something() %}
+-        {% set found = true %}
++        {% set ns.found = true %}
+     {% endif %}
+ {% endfor %}
+-Found item having something: {{ found }}
++Found item having something: {{ ns.found }}
 ```
 
 ## Reserved attributes
