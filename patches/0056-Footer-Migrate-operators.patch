@@ -1,14 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
-Date: Thu, 19 Nov 2026 15:58:45 +0000
-Subject: [PATCH] Footer: Migrate logic
+Date: Thu, 19 Nov 2026 15:06:26 +0000
+Subject: [PATCH] Footer: Migrate operators
 
 ---
- .../templates/components/footer/template.html                   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../templates/components/footer/template.html                 | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
-index 879f720..1b86aa8 100644
+index a4bb345..5971a3e 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/template.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/template.html
 @@ -35,7 +35,7 @@
@@ -18,8 +18,17 @@ index 879f720..1b86aa8 100644
 -        {% if params.meta %}
 +        {% if params.meta is defined %}
          <h2 class="govuk-visually-hidden">{{ params.meta.visuallyHiddenTitle | default("Support links", true) }}</h2>
-         {% if "items" in params.meta and params.meta["items"] | length %}
+         {% if params.meta.items | length %}
          <ul class="govuk-footer__inline-list">
+@@ -55,7 +55,7 @@
+         </div>
+         {% endif %}
+         {% endif %}
+-        {% if params.contentLicence !== null %}
++        {% if params.contentLicence is not none %}
+           {# The SVG needs `focusable="false"` so that Internet Explorer does not
+             treat it as an interactive element - without this it will be
+             'focusable' when using the keyboard to navigate. -#}
 -- 
 2.43.0
 

@@ -8,7 +8,7 @@ Subject: [PATCH] Footer: Migrate chained optional attributes
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
-index f408164..39e2b89 100644
+index 5971a3e..03dcbda 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/template.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/template.html
 @@ -74,7 +74,7 @@

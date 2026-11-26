@@ -8,7 +8,7 @@ Subject: [PATCH] Footer: Migrate reserved attributes
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
-index b87fa20..6bf54cf 100644
+index ef16943..9f7820b 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/template.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/template.html
 @@ -13,10 +13,10 @@
@@ -26,7 +26,7 @@ index b87fa20..6bf54cf 100644
                        <a class="govuk-footer__link" href="{{ item.href }}"
 @@ -37,9 +37,9 @@
        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
-         {% if params.meta %}
+         {% if params.meta is defined %}
          <h2 class="govuk-visually-hidden">{{ params.meta.visuallyHiddenTitle | default("Support links", true) }}</h2>
 -        {% if params.meta.items | length %}
 +        {% if "items" in params.meta and params.meta["items"] | length %}

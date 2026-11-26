@@ -8,7 +8,7 @@ Subject: [PATCH] Footer: Migrate string concatenation
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
-index 6bf54cf..879f720 100644
+index 9f7820b..1b86aa8 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/template.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/template.html
 @@ -14,7 +14,7 @@

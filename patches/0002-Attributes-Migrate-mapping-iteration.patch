@@ -8,7 +8,7 @@ Subject: [PATCH] Attributes: Migrate mapping iteration
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
-index a92b860..4ec6307 100644
+index 18326f5..4c0cc04 100644
 --- a/src/govuk_backend_jinja/templates/macros/attributes.html
 +++ b/src/govuk_backend_jinja/templates/macros/attributes.html
 @@ -71,7 +71,7 @@
