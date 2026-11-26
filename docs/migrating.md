@@ -111,4 +111,12 @@ accessed using a subscript rather than as an attribute, otherwise that would yie
 
 See [how attributes and subscriptions behave in Jinja](https://jinja.palletsprojects.com/en/stable/templates/#notes-on-subscriptions).
 
-* Migrate chained optional attributes `if item.summary.html` to `if item.summary and item.summary.html`
+## Chained optional attributes
+
+Nunjucks allows attribute access on `undefined` or `null` objects, whereas Jinja does not. Accessing an attribute on a
+possibly `undefined` or `none` object in Jinja must be guarded with a test:
+
+```diff
+-{% if item.summary.html %}
++{% if item.summary and item.summary.html %}
+```
