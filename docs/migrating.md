@@ -75,7 +75,7 @@ Nunjucks allows variables to be mutated within blocks but
 [namespaces](https://jinja.palletsprojects.com/en/stable/templates/#jinja-globals.namespace) to propagate changes to an
 outer scope.
 
-Nunjucks:
+### Nunjucks
 
 ```nunjucks
 {% set found = false %}
@@ -87,7 +87,7 @@ Nunjucks:
 Found item having something: {{ found }}
 ```
 
-Jinja:
+### Jinja
 
 ```jinja
 {% set ns = namespace() %}
