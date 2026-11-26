@@ -8,7 +8,7 @@ Subject: [PATCH] Attributes: Migrate operators
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
-index 5fdaf38..18326f5 100644
+index 5fdaf38..e08e164 100644
 --- a/src/govuk_backend_jinja/templates/macros/attributes.html
 +++ b/src/govuk_backend_jinja/templates/macros/attributes.html
 @@ -97,10 +97,10 @@
@@ -20,7 +20,7 @@ index 5fdaf38..18326f5 100644
          {% set attributesHtml = attributesHtml + " " + name | escape %}
        {#- Skip optional empty attributes or output ` name="value"` pair by default -#}
 -      {% elif (options.optional === true and value not in [undefined, null, false]) or options.optional !== true %}
-+      {% elif (options.optional is true and value is defined and value is not none and value is not false) or options.optional is not true %}
++      {% elif (options.optional is true and value not in [undefined, none] and value is not false) or options.optional is not true %}
          {% set attributesHtml = attributesHtml + " " + name | escape + '="' + valueEscaped + '"' %}
        {% endif %}
      {% endfor %}

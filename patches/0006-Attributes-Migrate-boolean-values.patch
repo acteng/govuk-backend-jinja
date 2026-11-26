@@ -8,7 +8,7 @@ Subject: [PATCH] Attributes: Migrate boolean values
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
-index 26fede0..ac892a9 100644
+index 230a6eb..e3fee21 100644
 --- a/src/govuk_backend_jinja/templates/macros/attributes.html
 +++ b/src/govuk_backend_jinja/templates/macros/attributes.html
 @@ -75,7 +75,7 @@
