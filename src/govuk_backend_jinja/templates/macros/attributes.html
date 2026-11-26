@@ -80,8 +80,8 @@
       } %}
 
       {#- Remove values when not provided -#}
-      {%- if options.value in [undefined, null] %}
-        {% set value = null %}
+      {%- if options.value in [undefined, none] %}
+        {% set value = none %}
         {% set valueEscaped = "" %}
 
       {#- Extract unescaped value when `safe` filtered -#}

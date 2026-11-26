@@ -8,7 +8,7 @@ Subject: [PATCH] Attributes: Migrate dictionary keys
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
-index a168c68..230a6eb 100644
+index 1f0eeab..bcaf8c7 100644
 --- a/src/govuk_backend_jinja/templates/macros/attributes.html
 +++ b/src/govuk_backend_jinja/templates/macros/attributes.html
 @@ -75,8 +75,8 @@

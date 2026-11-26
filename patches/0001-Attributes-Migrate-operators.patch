@@ -4,13 +4,24 @@ Date: Mon, 16 Nov 2026 17:46:41 +0000
 Subject: [PATCH] Attributes: Migrate operators
 
 ---
- src/govuk_backend_jinja/templates/macros/attributes.html | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ src/govuk_backend_jinja/templates/macros/attributes.html | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
-index 5fdaf38..e08e164 100644
+index 5fdaf38..3da8e3f 100644
 --- a/src/govuk_backend_jinja/templates/macros/attributes.html
 +++ b/src/govuk_backend_jinja/templates/macros/attributes.html
+@@ -79,8 +79,8 @@
+       } %}
+ 
+       {#- Remove values when not provided -#}
+-      {%- if options.value in [undefined, null] %}
+-        {% set value = null %}
++      {%- if options.value in [undefined, none] %}
++        {% set value = none %}
+         {% set valueEscaped = "" %}
+ 
+       {#- Extract unescaped value when `safe` filtered -#}
 @@ -97,10 +97,10 @@
        {% endif %}
  
