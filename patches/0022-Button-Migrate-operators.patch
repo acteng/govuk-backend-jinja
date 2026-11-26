@@ -8,7 +8,7 @@ Subject: [PATCH] Button: Migrate operators
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/button/template.html b/src/govuk_backend_jinja/templates/components/button/template.html
-index 400d2e4..0623910 100644
+index 400d2e4..d3fb133 100644
 --- a/src/govuk_backend_jinja/templates/components/button/template.html
 +++ b/src/govuk_backend_jinja/templates/components/button/template.html
 @@ -37,7 +37,7 @@
@@ -16,7 +16,7 @@ index 400d2e4..0623910 100644
    {%- if params.name %} name="{{ params.name }}"{% endif %}
    {%- if params.disabled %} disabled aria-disabled="true"{% endif %}
 -  {%- if params.preventDoubleClick !== undefined %} data-prevent-double-click="{{ params.preventDoubleClick }}"{% endif %}
-+  {%- if params.preventDoubleClick != undefined %} data-prevent-double-click="{{ params.preventDoubleClick }}"{% endif %}
++  {%- if params.preventDoubleClick is defined %} data-prevent-double-click="{{ params.preventDoubleClick }}"{% endif %}
    {{- commonAttributes | safe }}>
    {{ params.html | safe | trim | indent(2) if params.html else params.text }}
    {{- _startIcon() | safe if params.isStartButton }}

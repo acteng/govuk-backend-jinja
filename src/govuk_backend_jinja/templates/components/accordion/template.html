@@ -59,7 +59,7 @@
     "message": params.showSectionAriaLabelText
   }) -}}
 
-  {%- if params.rememberExpanded != undefined %} data-remember-expanded="{{ params.rememberExpanded | lower | escape }}"{% endif %}
+  {%- if params.rememberExpanded is defined %} data-remember-expanded="{{ params.rememberExpanded | lower | escape }}"{% endif %}
   {{- govukAttributes(params.attributes) }}>
   {% for item in params["items"] %}
     {% if item %}{{ _accordionItem(params, item, loop.index) }}{% endif %}

@@ -8,12 +8,12 @@ Subject: [PATCH] Error summary: Migrate whitespace control
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/error-summary/template.html b/src/govuk_backend_jinja/templates/components/error-summary/template.html
-index c2e4f31..ed7d479 100644
+index fff83c2..c66760f 100644
 --- a/src/govuk_backend_jinja/templates/components/error-summary/template.html
 +++ b/src/govuk_backend_jinja/templates/components/error-summary/template.html
 @@ -4,7 +4,7 @@
    {%- if params.classes %} {{ params.classes }}{% endif %}"
-   {%- if params.disableAutoFocus != undefined %} data-disable-auto-focus="{{ params.disableAutoFocus }}"{% endif %}
+   {%- if params.disableAutoFocus is defined %} data-disable-auto-focus="{{ params.disableAutoFocus }}"{% endif %}
    {{- govukAttributes(params.attributes) }} data-module="govuk-error-summary">
 -  {#- Keep the role="alert" in a seperate child container to prevent a race condition between
 +  {# Keep the role="alert" in a seperate child container to prevent a race condition between

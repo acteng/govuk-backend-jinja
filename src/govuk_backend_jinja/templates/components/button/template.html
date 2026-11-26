@@ -37,7 +37,7 @@
   {%- if params.value %} value="{{ params.value }}"{% endif %}
   {%- if params.name %} name="{{ params.name }}"{% endif %}
   {%- if params.disabled %} disabled aria-disabled="true"{% endif %}
-  {%- if params.preventDoubleClick != undefined %} data-prevent-double-click="{{ params.preventDoubleClick | lower }}"{% endif %}
+  {%- if params.preventDoubleClick is defined %} data-prevent-double-click="{{ params.preventDoubleClick | lower }}"{% endif %}
   {{- commonAttributes | safe }}>
   {{ params.html | safe | trim | indent(2) if params.html else params.text }}
   {{- _startIcon() | safe if params.isStartButton }}
