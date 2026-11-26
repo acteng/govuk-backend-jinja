@@ -73,7 +73,9 @@ Iterating over a mapping differs between Nunjucks and Jinja:
 Nunjucks allows variables to be mutated within blocks but
 [Jinja does not](https://jinja.palletsprojects.com/en/stable/templates/#:~:text=Scoping%20Behavior). Use
 [namespaces](https://jinja.palletsprojects.com/en/stable/templates/#jinja-globals.namespace) to propagate changes to an
-outer scope. Nunjucks:
+outer scope.
+
+Nunjucks:
 
 ```nunjucks
 {% set found = false %}
