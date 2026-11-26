@@ -98,5 +98,17 @@ Jinja:
 Found item having something: {{ ns.found }}
 ```
 
-* Migrate reserved attributes `for item in params.items` to `for item in params["items"]`
+## Reserved attributes
+
+Some attributes that can be used in Nunjucks are reserved in Jinja. For example, a dictionary in Jinja has the method
+[`items()`](https://docs.python.org/3/builtins/stdtypes.html#dict.items), so the value of a key named `items` must be
+accessed using a subscript rather than as an attribute, otherwise that would yield the method itself:
+
+```diff
+-{% for item in params.items %}
++{% for item in params["items"] %}
+```
+
+See [how attributes and subscriptions behave in Jinja](https://jinja.palletsprojects.com/en/stable/templates/#notes-on-subscriptions).
+
 * Migrate chained optional attributes `if item.summary.html` to `if item.summary and item.summary.html`
