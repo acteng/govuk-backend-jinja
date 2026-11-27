@@ -136,6 +136,13 @@ accessed using a subscript rather than as an attribute, otherwise that would yie
 +{% for item in params["items"] %}
 ```
 
+Checking for the presence of a reserved attribute must also avoid resolving to the method too:
+
+```diff
+-{% if params.items %}
++{% if "values" in items %}
+```
+
 See [how attributes and subscriptions behave in Jinja](https://jinja.palletsprojects.com/en/stable/templates/#notes-on-subscriptions).
 
 ## Chained optional attributes
