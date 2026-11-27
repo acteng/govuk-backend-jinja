@@ -8,7 +8,7 @@ Subject: [PATCH] Character count: Migrate dictionary keys
  1 file changed, 46 insertions(+), 46 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/character-count/template.html b/src/govuk_backend_jinja/templates/components/character-count/template.html
-index 409160e..aff1bb9 100644
+index 409160ed..aff1bb9c 100644
 --- a/src/govuk_backend_jinja/templates/components/character-count/template.html
 +++ b/src/govuk_backend_jinja/templates/components/character-count/template.html
 @@ -16,9 +16,9 @@

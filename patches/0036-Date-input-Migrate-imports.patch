@@ -9,7 +9,7 @@ Subject: [PATCH] Date input: Migrate imports
  2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/date-input/macro.html b/src/govuk_backend_jinja/templates/components/date-input/macro.html
-index 732cdc6..ff59af7 100644
+index 732cdc67..ff59af7d 100644
 --- a/src/govuk_backend_jinja/templates/components/date-input/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/date-input/macro.html
 @@ -1,3 +1,3 @@
@@ -18,7 +18,7 @@ index 732cdc6..ff59af7 100644
 +  {%- include "govuk_backend_jinja/components/date-input/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/date-input/template.html b/src/govuk_backend_jinja/templates/components/date-input/template.html
-index a7aeca1..dada374 100644
+index a7aeca17..dada3747 100644
 --- a/src/govuk_backend_jinja/templates/components/date-input/template.html
 +++ b/src/govuk_backend_jinja/templates/components/date-input/template.html
 @@ -1,8 +1,8 @@

@@ -8,7 +8,7 @@ Subject: [PATCH] Logo: Migrate whitespace control
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/macros/logo.html b/src/govuk_backend_jinja/templates/macros/logo.html
-index cbfe034..83b8551 100644
+index cbfe0342..83b85512 100644
 --- a/src/govuk_backend_jinja/templates/macros/logo.html
 +++ b/src/govuk_backend_jinja/templates/macros/logo.html
 @@ -31,14 +31,14 @@ releases of Frontend. #}

@@ -4,22 +4,13 @@ Date: Fri, 27 Nov 2026 11:23:49 +0000
 Subject: [PATCH] Footer: Migrate operators
 
 ---
- .../templates/components/footer/template.html                 | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../templates/components/footer/template.html                   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
-index 818ce53..5971a3e 100644
+index 818ce539..f4081645 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/template.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/template.html
-@@ -35,7 +35,7 @@
-     {% endif %}
-     <div class="govuk-footer__meta">
-       <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
--        {% if params.meta %}
-+        {% if params.meta is defined %}
-         <h2 class="govuk-visually-hidden">{{ params.meta.visuallyHiddenTitle | default("Support links", true) }}</h2>
-         {% if params.meta.items | length %}
-         <ul class="govuk-footer__inline-list">
 @@ -55,7 +55,7 @@
          </div>
          {% endif %}

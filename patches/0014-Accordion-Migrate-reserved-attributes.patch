@@ -8,7 +8,7 @@ Subject: [PATCH] Accordion: Migrate reserved attributes
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/accordion/template.html b/src/govuk_backend_jinja/templates/components/accordion/template.html
-index 4a785ca..a8993df 100644
+index 4a785ca6..a8993df3 100644
 --- a/src/govuk_backend_jinja/templates/components/accordion/template.html
 +++ b/src/govuk_backend_jinja/templates/components/accordion/template.html
 @@ -61,7 +61,7 @@

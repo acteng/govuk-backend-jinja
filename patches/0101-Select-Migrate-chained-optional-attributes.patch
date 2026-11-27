@@ -1,0 +1,45 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 17:42:09 +0000
+Subject: [PATCH] Select: Migrate chained optional attributes
+
+---
+ .../templates/components/select/template.html             | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/select/template.html b/src/govuk_backend_jinja/templates/components/select/template.html
+index 937cf59e..f3b9c74c 100644
+--- a/src/govuk_backend_jinja/templates/components/select/template.html
++++ b/src/govuk_backend_jinja/templates/components/select/template.html
+@@ -8,8 +8,8 @@
+ {% set describedBy = params.describedBy if params.describedBy else "" %}
+ {%- set id = params.id if params.id else params.name -%}
+ 
+-<div class="govuk-form-group {%- if params.errorMessage %} govuk-form-group--error{% endif %} {%- if params.formGroup.classes %} {{ params.formGroup.classes }}{% endif %}"
+-  {{- govukAttributes(params.formGroup.attributes) }}>
++<div class="govuk-form-group {%- if params.errorMessage %} govuk-form-group--error{% endif %} {%- if params.formGroup and params.formGroup.classes %} {{ params.formGroup.classes }}{% endif %}"
++  {{- govukAttributes(params.formGroup.attributes) if params.formGroup }}>
+   {{ govukLabel({
+     html: params.label.html,
+     text: params.label.text,
+@@ -41,7 +41,7 @@
+     visuallyHiddenText: params.errorMessage.visuallyHiddenText
+   }) | trim | indent(2) }}
+ {% endif %}
+-{% if params.formGroup.beforeInput %}
++{% if params.formGroup and params.formGroup.beforeInput %}
+   {{ params.formGroup.beforeInput.html | safe | trim | indent(2) if params.formGroup.beforeInput.html else params.formGroup.beforeInput.text }}
+ {% endif %}
+   <select class="govuk-select
+@@ -62,7 +62,7 @@
+     {% endif %}
+   {% endfor %}
+   </select>
+-{% if params.formGroup.afterInput %}
++{% if params.formGroup and params.formGroup.afterInput %}
+   {{ params.formGroup.afterInput.html | safe | trim | indent(2) if params.formGroup.afterInput.html else params.formGroup.afterInput.text }}
+ {% endif %}
+ </div>
+-- 
+2.43.0
+

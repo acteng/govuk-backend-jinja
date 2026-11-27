@@ -8,7 +8,7 @@ Subject: [PATCH] Error summary: Migrate boolean values
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/error-summary/template.html b/src/govuk_backend_jinja/templates/components/error-summary/template.html
-index c66760f..44d992d 100644
+index c66760fd..44d992d6 100644
 --- a/src/govuk_backend_jinja/templates/components/error-summary/template.html
 +++ b/src/govuk_backend_jinja/templates/components/error-summary/template.html
 @@ -2,7 +2,7 @@

@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 17:04:01 +0000
+Subject: [PATCH] Input: Migrate optional chained attributes
+
+---
+ .../templates/components/input/template.html         | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/input/template.html b/src/govuk_backend_jinja/templates/components/input/template.html
+index e1cbc674..393144c2 100644
+--- a/src/govuk_backend_jinja/templates/components/input/template.html
++++ b/src/govuk_backend_jinja/templates/components/input/template.html
+@@ -21,8 +21,8 @@
+ 
+ {%- set hasPrefix = true if params.prefix and (params.prefix.text or params.prefix.html) else false %}
+ {%- set hasSuffix = true if params.suffix and (params.suffix.text or params.suffix.html) else false %}
+-{%- set hasBeforeInput = true if params.formGroup.beforeInput and (params.formGroup.beforeInput.text or params.formGroup.beforeInput.html) else false %}
+-{%- set hasAfterInput = true if params.formGroup.afterInput and (params.formGroup.afterInput.text or params.formGroup.afterInput.html) else false %}
++{%- set hasBeforeInput = true if params.formGroup and params.formGroup.beforeInput and (params.formGroup.beforeInput.text or params.formGroup.beforeInput.html) else false %}
++{%- set hasAfterInput = true if params.formGroup and params.formGroup.afterInput and (params.formGroup.afterInput.text or params.formGroup.afterInput.html) else false %}
+ 
+ {%- macro _inputElement(params) -%}
+   <input
+@@ -76,8 +76,8 @@
+   </div>
+ {%- endmacro -%}
+ 
+-<div class="govuk-form-group {%- if params.errorMessage %} govuk-form-group--error{% endif %} {%- if params.formGroup.classes %} {{ params.formGroup.classes }}{% endif %}"
+-  {{- govukAttributes(params.formGroup.attributes) }}>
++<div class="govuk-form-group {%- if params.errorMessage %} govuk-form-group--error{% endif %} {%- if params.formGroup and params.formGroup.classes %} {{ params.formGroup.classes }}{% endif %}"
++  {{- govukAttributes(params.formGroup.attributes) if params.formGroup }}>
+   {{ govukLabel({
+     html: params.label.html,
+     text: params.label.text,
+@@ -111,8 +111,8 @@
+ {% endif %}
+ 
+ {%- if hasPrefix or hasSuffix or hasBeforeInput or hasAfterInput %}
+-  <div class="govuk-input__wrapper {%- if params.inputWrapper.classes %} {{ params.inputWrapper.classes }}{% endif %}"
+-    {{- govukAttributes(params.inputWrapper.attributes) }}>
++  <div class="govuk-input__wrapper {%- if params.inputWrapper and params.inputWrapper.classes %} {{ params.inputWrapper.classes }}{% endif %}"
++    {{- govukAttributes(params.inputWrapper.attributes) if params.inputWrapper }}>
+     {% if hasBeforeInput %}
+       {{- params.formGroup.beforeInput.html | safe | trim | indent(4, true) if params.formGroup.beforeInput.html else params.formGroup.beforeInput.text }}
+     {% endif %}
+-- 
+2.43.0
+

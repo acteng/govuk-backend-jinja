@@ -8,7 +8,7 @@ Subject: [PATCH] I18n: Migrate mapping iteration
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/macros/i18n.html b/src/govuk_backend_jinja/templates/macros/i18n.html
-index bf7c697..955a340 100644
+index bf7c6974..955a3408 100644
 --- a/src/govuk_backend_jinja/templates/macros/i18n.html
 +++ b/src/govuk_backend_jinja/templates/macros/i18n.html
 @@ -16,6 +16,6 @@

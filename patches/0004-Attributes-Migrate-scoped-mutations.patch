@@ -8,7 +8,7 @@ Subject: [PATCH] Attributes: Migrate scoped mutations
  1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
-index 7837d80..04646cf 100644
+index 7837d805..04646cf7 100644
 --- a/src/govuk_backend_jinja/templates/macros/attributes.html
 +++ b/src/govuk_backend_jinja/templates/macros/attributes.html
 @@ -63,11 +63,12 @@

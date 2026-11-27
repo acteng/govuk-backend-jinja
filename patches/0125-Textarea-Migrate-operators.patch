@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Mon, 23 Nov 2026 15:50:27 +0000
+Subject: [PATCH] Textarea: Migrate operators
+
+---
+ .../templates/components/textarea/template.html                 | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/textarea/template.html b/src/govuk_backend_jinja/templates/components/textarea/template.html
+index 8cee64b3..9ba33450 100644
+--- a/src/govuk_backend_jinja/templates/components/textarea/template.html
++++ b/src/govuk_backend_jinja/templates/components/textarea/template.html
+@@ -45,7 +45,7 @@
+   {{ params.formGroup.beforeInput.html | safe | trim | indent(2) if params.formGroup.beforeInput.html else params.formGroup.beforeInput.text }}
+ {% endif %}
+   <textarea class="govuk-textarea {%- if params.errorMessage %} govuk-textarea--error{% endif %} {%- if params.classes %} {{ params.classes }}{% endif %}" id="{{ id }}" name="{{ params.name }}" rows="{{ params.rows | default(5, true) }}"
+-  {%- if (params.spellcheck === false) or (params.spellcheck === true) %} spellcheck="{{ params.spellcheck }}"{% endif %}
++  {%- if (params.spellcheck is false) or (params.spellcheck is true) %} spellcheck="{{ params.spellcheck }}"{% endif %}
+   {%- if params.disabled %} disabled{% endif %}
+   {%- if describedBy %} aria-describedby="{{ describedBy }}"{% endif %}
+   {%- if params.autocomplete %} autocomplete="{{ params.autocomplete }}"{% endif %}
+-- 
+2.43.0
+

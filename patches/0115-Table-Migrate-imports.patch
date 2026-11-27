@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Mon, 23 Nov 2026 13:43:42 +0000
+Subject: [PATCH] Table: Migrate imports
+
+---
+ src/govuk_backend_jinja/templates/components/table/macro.html   | 2 +-
+ .../templates/components/table/template.html                    | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/table/macro.html b/src/govuk_backend_jinja/templates/components/table/macro.html
+index 66c12578..5018003b 100644
+--- a/src/govuk_backend_jinja/templates/components/table/macro.html
++++ b/src/govuk_backend_jinja/templates/components/table/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukTable(params) %}
+-  {%- include "./template.njk" -%}
++  {%- include "govuk_backend_jinja/components/table/template.html" -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/table/template.html b/src/govuk_backend_jinja/templates/components/table/template.html
+index eaa3ea63..7107d349 100644
+--- a/src/govuk_backend_jinja/templates/components/table/template.html
++++ b/src/govuk_backend_jinja/templates/components/table/template.html
+@@ -1,4 +1,4 @@
+-{% from "../../macros/attributes.njk" import govukAttributes -%}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+ 
+ <table class="govuk-table
+   {%- if params.classes %} {{ params.classes }}{% endif %}"
+-- 
+2.43.0
+

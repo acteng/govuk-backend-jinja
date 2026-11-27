@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Fri, 27 Nov 2026 11:28:03 +0000
+Subject: [PATCH] Pagination: Migrate reserved attributes
+
+---
+ .../templates/components/pagination/template.html           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/pagination/template.html b/src/govuk_backend_jinja/templates/components/pagination/template.html
+index a3297172..44940bb8 100644
+--- a/src/govuk_backend_jinja/templates/components/pagination/template.html
++++ b/src/govuk_backend_jinja/templates/components/pagination/template.html
+@@ -1,6 +1,6 @@
+ {% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+ 
+-{% set blockLevel = not params.items and (params.next or params.previous) -%}
++{% set blockLevel = "items" not in params and (params.next or params.previous) -%}
+ 
+ {%- set arrowPrevious -%}
+   <svg class="govuk-pagination__icon govuk-pagination__icon--prev" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+@@ -65,9 +65,9 @@
+     {% endcall %}
+   {%- endif %}
+ 
+-  {%- if params.items %}
++  {%- if "items" in params %}
+   <ul class="govuk-pagination__list">
+-  {% for item in params.items %}
++  {% for item in params["items"] %}
+     {% if item is not none and (item | length) > 0 %}
+       {{ _pageItem(item) | indent(2) }}
+     {% endif %}
+-- 
+2.43.0
+

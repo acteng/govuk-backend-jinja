@@ -8,7 +8,7 @@ Subject: [PATCH] Accordion: Migrate dictionary keys
  1 file changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/accordion/template.html b/src/govuk_backend_jinja/templates/components/accordion/template.html
-index 36e17c1..bd8e1b8 100644
+index 36e17c12..bd8e1b80 100644
 --- a/src/govuk_backend_jinja/templates/components/accordion/template.html
 +++ b/src/govuk_backend_jinja/templates/components/accordion/template.html
 @@ -30,33 +30,33 @@

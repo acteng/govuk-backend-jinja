@@ -9,7 +9,7 @@ Subject: [PATCH] Checkboxes: Migrate imports
  2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/checkboxes/macro.html b/src/govuk_backend_jinja/templates/components/checkboxes/macro.html
-index e023534..45b8d41 100644
+index e023534a..45b8d41c 100644
 --- a/src/govuk_backend_jinja/templates/components/checkboxes/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/checkboxes/macro.html
 @@ -1,3 +1,3 @@
@@ -18,7 +18,7 @@ index e023534..45b8d41 100644
 +  {%- include "govuk_backend_jinja/components/checkboxes/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/checkboxes/template.html b/src/govuk_backend_jinja/templates/components/checkboxes/template.html
-index a4c0e09..46dec23 100644
+index a4c0e093..46dec23b 100644
 --- a/src/govuk_backend_jinja/templates/components/checkboxes/template.html
 +++ b/src/govuk_backend_jinja/templates/components/checkboxes/template.html
 @@ -1,8 +1,8 @@

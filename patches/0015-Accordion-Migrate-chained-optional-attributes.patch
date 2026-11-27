@@ -8,7 +8,7 @@ Subject: [PATCH] Accordion: Migrate chained optional attributes
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/accordion/template.html b/src/govuk_backend_jinja/templates/components/accordion/template.html
-index a8993df..165e303 100644
+index a8993df3..165e3033 100644
 --- a/src/govuk_backend_jinja/templates/components/accordion/template.html
 +++ b/src/govuk_backend_jinja/templates/components/accordion/template.html
 @@ -10,7 +10,7 @@

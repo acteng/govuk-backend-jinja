@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 16:10:34 +0000
+Subject: [PATCH] Radios: Migrate scoped mutations
+
+---
+ .../templates/components/radios/template.html            | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/radios/template.html b/src/govuk_backend_jinja/templates/components/radios/template.html
+index d9c1d904..9daf223f 100644
+--- a/src/govuk_backend_jinja/templates/components/radios/template.html
++++ b/src/govuk_backend_jinja/templates/components/radios/template.html
+@@ -10,7 +10,8 @@
+ 
+ {#- a record of other elements that we need to associate with the input using
+   aria-describedby – for example hints or error messages -#}
+-{% set describedBy = params.fieldset.describedBy if params.fieldset and params.fieldset.describedBy else "" %}
++{% set ns = namespace() %}
++{% set ns.describedBy = params.fieldset.describedBy if params.fieldset and params.fieldset.describedBy else "" %}
+ 
+ {#- fieldset is false by default -#}
+ {% set hasFieldset = true if params.fieldset else false %}
+@@ -62,7 +63,7 @@
+ {% set innerHtml %}
+ {% if params.hint %}
+   {% set hintId = idPrefix + '-hint' %}
+-  {% set describedBy = describedBy + ' ' + hintId if describedBy else hintId %}
++  {% set ns.describedBy = ns.describedBy + ' ' + hintId if ns.describedBy else hintId %}
+   {{ govukHint({
+     "id": hintId,
+     "classes": params.hint.classes,
+@@ -73,7 +74,7 @@
+ {% endif %}
+ {% if params.errorMessage %}
+   {% set errorId = idPrefix + '-error' %}
+-  {% set describedBy = describedBy + ' ' + errorId if describedBy else errorId %}
++  {% set ns.describedBy = ns.describedBy + ' ' + errorId if ns.describedBy else errorId %}
+   {{ govukErrorMessage({
+     "id": errorId,
+     "classes": params.errorMessage.classes,
+@@ -103,7 +104,7 @@
+   {{- govukAttributes(params.formGroup.attributes) if params.formGroup }}>
+ {% if hasFieldset %}
+   {{ govukFieldset({
+-    "describedBy": describedBy,
++    "describedBy": ns.describedBy,
+     "classes": params.fieldset.classes,
+     "attributes": params.fieldset.attributes,
+     "legend": params.fieldset.legend,
+-- 
+2.43.0
+

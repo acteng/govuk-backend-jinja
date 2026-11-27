@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 16:48:01 +0000
+Subject: [PATCH] Inset text: Migrate imports
+
+---
+ .../templates/components/inset-text/macro.html                  | 2 +-
+ .../templates/components/inset-text/template.html               | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/inset-text/macro.html b/src/govuk_backend_jinja/templates/components/inset-text/macro.html
+index 935c8a69..1f717ee3 100644
+--- a/src/govuk_backend_jinja/templates/components/inset-text/macro.html
++++ b/src/govuk_backend_jinja/templates/components/inset-text/macro.html
+@@ -1,3 +1,3 @@
+ {% macro govukInsetText(params) %}
+-  {%- include './template.njk' -%}
++  {%- include 'govuk_backend_jinja/components/inset-text/template.html' -%}
+ {% endmacro %}
+diff --git a/src/govuk_backend_jinja/templates/components/inset-text/template.html b/src/govuk_backend_jinja/templates/components/inset-text/template.html
+index aeccd07e..1316be40 100644
+--- a/src/govuk_backend_jinja/templates/components/inset-text/template.html
++++ b/src/govuk_backend_jinja/templates/components/inset-text/template.html
+@@ -1,4 +1,4 @@
+-{% from "../../macros/attributes.njk" import govukAttributes -%}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+ 
+ <div {%- if params.id %} id="{{ params.id }}"{% endif %} class="govuk-inset-text {%- if params.classes %} {{ params.classes }}{% endif %}"
+   {{- govukAttributes(params.attributes) }}>
+-- 
+2.43.0
+

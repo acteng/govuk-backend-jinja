@@ -9,7 +9,7 @@ Subject: [PATCH] Accordion: Migrate imports
  2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/accordion/macro.html b/src/govuk_backend_jinja/templates/components/accordion/macro.html
-index d232037..f548576 100644
+index d2320375..f5485762 100644
 --- a/src/govuk_backend_jinja/templates/components/accordion/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/accordion/macro.html
 @@ -1,3 +1,3 @@
@@ -18,7 +18,7 @@ index d232037..f548576 100644
 +  {%- include "govuk_backend_jinja/components/accordion/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/accordion/template.html b/src/govuk_backend_jinja/templates/components/accordion/template.html
-index 53ecfba..b16d99b 100644
+index 53ecfbac..b16d99bd 100644
 --- a/src/govuk_backend_jinja/templates/components/accordion/template.html
 +++ b/src/govuk_backend_jinja/templates/components/accordion/template.html
 @@ -1,5 +1,5 @@

@@ -8,7 +8,7 @@ Subject: [PATCH] Error summary: Migrate operators
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/error-summary/template.html b/src/govuk_backend_jinja/templates/components/error-summary/template.html
-index 9aa8935..fff83c2 100644
+index 9aa89354..fff83c20 100644
 --- a/src/govuk_backend_jinja/templates/components/error-summary/template.html
 +++ b/src/govuk_backend_jinja/templates/components/error-summary/template.html
 @@ -2,7 +2,7 @@

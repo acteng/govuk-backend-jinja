@@ -8,7 +8,7 @@ Subject: [PATCH] I18n: Migrate control flows
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/macros/i18n.html b/src/govuk_backend_jinja/templates/macros/i18n.html
-index f24a3cb..bf7c697 100644
+index f24a3cb3..bf7c6974 100644
 --- a/src/govuk_backend_jinja/templates/macros/i18n.html
 +++ b/src/govuk_backend_jinja/templates/macros/i18n.html
 @@ -17,5 +17,5 @@

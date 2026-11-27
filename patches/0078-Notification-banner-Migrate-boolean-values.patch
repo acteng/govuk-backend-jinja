@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 11:55:01 +0000
+Subject: [PATCH] Notification banner: Migrate boolean values
+
+---
+ .../templates/components/notification-banner/template.html      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/notification-banner/template.html b/src/govuk_backend_jinja/templates/components/notification-banner/template.html
+index 31a2a679..a2d866d1 100644
+--- a/src/govuk_backend_jinja/templates/components/notification-banner/template.html
++++ b/src/govuk_backend_jinja/templates/components/notification-banner/template.html
+@@ -29,7 +29,7 @@
+ {%- endif -%}
+ 
+ <div class="govuk-notification-banner {%- if typeClass %} {{ typeClass }}{% endif %}{% if params.classes %} {{ params.classes }}{% endif %}" role="{{ role }}" aria-labelledby="{{ params.titleId | default("govuk-notification-banner-title", true) }}" data-module="govuk-notification-banner"
+-  {%- if params.disableAutoFocus is defined %} data-disable-auto-focus="{{ params.disableAutoFocus }}"{% endif %}
++  {%- if params.disableAutoFocus is defined %} data-disable-auto-focus="{{ params.disableAutoFocus | lower }}"{% endif %}
+   {{- govukAttributes(params.attributes) }}>
+   <div class="govuk-notification-banner__header">
+     <h{{ params.titleHeadingLevel | default(2, true) }} class="govuk-notification-banner__title" id="{{ params.titleId | default("govuk-notification-banner-title", true) }}">
+-- 
+2.43.0
+

@@ -9,7 +9,7 @@ Subject: [PATCH] Footer: Migrate imports
  2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/footer/macro.html b/src/govuk_backend_jinja/templates/components/footer/macro.html
-index 22e5868..1c234de 100644
+index 22e58680..1c234deb 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/macro.html
 @@ -1,3 +1,3 @@
@@ -18,7 +18,7 @@ index 22e5868..1c234de 100644
 +  {%- include "govuk_backend_jinja/components/footer/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
-index 9b68e88..a4bb345 100644
+index 9b68e888..a4bb3452 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/template.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/template.html
 @@ -1,5 +1,5 @@

@@ -8,7 +8,7 @@ Subject: [PATCH] Checkboxes: Migrate scoped mutations
  1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/checkboxes/template.html b/src/govuk_backend_jinja/templates/components/checkboxes/template.html
-index a27385b..ba344a0 100644
+index a27385be..ba344a08 100644
 --- a/src/govuk_backend_jinja/templates/components/checkboxes/template.html
 +++ b/src/govuk_backend_jinja/templates/components/checkboxes/template.html
 @@ -10,9 +10,10 @@

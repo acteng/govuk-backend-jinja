@@ -1,0 +1,140 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 17:08:19 +0000
+Subject: [PATCH] Input: Migrate dictionary keys
+
+---
+ .../templates/components/input/template.html  | 90 +++++++++----------
+ 1 file changed, 45 insertions(+), 45 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/input/template.html b/src/govuk_backend_jinja/templates/components/input/template.html
+index 393144c2..aa211ea3 100644
+--- a/src/govuk_backend_jinja/templates/components/input/template.html
++++ b/src/govuk_backend_jinja/templates/components/input/template.html
+@@ -27,43 +27,43 @@
+ {%- macro _inputElement(params) -%}
+   <input
+     {{- govukAttributes({
+-      class: classNames,
+-      id: id,
+-      name: params.name,
+-      type: params.type | default("text", true),
+-      spellcheck: {
+-        value: params.spellcheck | string
+-          if [true, false].includes(params.spellcheck)
++      "class": classNames,
++      "id": id,
++      "name": params.name,
++      "type": params.type | default("text", true),
++      "spellcheck": {
++        "value": params.spellcheck | string
++          if params.spellcheck is defined
+           else false,
+-        optional: true
++        "optional": true
+       },
+-      value: {
+-        value: params.value,
+-        optional: true
++      "value": {
++        "value": params.value,
++        "optional": true
+       },
+-      disabled: {
+-        value: params.disabled,
+-        optional: true
++      "disabled": {
++        "value": params.disabled,
++        "optional": true
+       },
+       "aria-describedby": {
+-        value: describedBy,
+-        optional: true
++        "value": describedBy,
++        "optional": true
+       },
+-      autocomplete: {
+-        value: params.autocomplete,
+-        optional: true
++      "autocomplete": {
++        "value": params.autocomplete,
++        "optional": true
+       },
+-      autocapitalize: {
+-        value: params.autocapitalize,
+-        optional: true
++      "autocapitalize": {
++        "value": params.autocapitalize,
++        "optional": true
+       },
+-      pattern: {
+-        value: params.pattern,
+-        optional: true
++      "pattern": {
++        "value": params.pattern,
++        "optional": true
+       },
+-      inputmode: {
+-        value: params.inputmode,
+-        optional: true
++      "inputmode": {
++        "value": params.inputmode,
++        "optional": true
+       }
+     }) -}}
+ 
+@@ -79,34 +79,34 @@
+ <div class="govuk-form-group {%- if params.errorMessage %} govuk-form-group--error{% endif %} {%- if params.formGroup and params.formGroup.classes %} {{ params.formGroup.classes }}{% endif %}"
+   {{- govukAttributes(params.formGroup.attributes) if params.formGroup }}>
+   {{ govukLabel({
+-    html: params.label.html,
+-    text: params.label.text,
+-    classes: params.label.classes,
+-    isPageHeading: params.label.isPageHeading,
+-    attributes: params.label.attributes,
+-    for: id
++    "html": params.label.html,
++    "text": params.label.text,
++    "classes": params.label.classes,
++    "isPageHeading": params.label.isPageHeading,
++    "attributes": params.label.attributes,
++    "for": id
+   }) | trim | indent(2) }}
+ {% if params.hint %}
+   {% set hintId = id + '-hint' %}
+   {% set describedBy = describedBy + ' ' + hintId if describedBy else hintId %}
+   {{ govukHint({
+-    id: hintId,
+-    classes: params.hint.classes,
+-    attributes: params.hint.attributes,
+-    html: params.hint.html,
+-    text: params.hint.text
++    "id": hintId,
++    "classes": params.hint.classes,
++    "attributes": params.hint.attributes,
++    "html": params.hint.html,
++    "text": params.hint.text
+   }) | trim | indent(2) }}
+ {% endif %}
+ {% if params.errorMessage %}
+   {% set errorId = id + '-error' %}
+   {% set describedBy = describedBy + ' ' + errorId if describedBy else errorId %}
+   {{ govukErrorMessage({
+-    id: errorId,
+-    classes: params.errorMessage.classes,
+-    attributes: params.errorMessage.attributes,
+-    html: params.errorMessage.html,
+-    text: params.errorMessage.text,
+-    visuallyHiddenText: params.errorMessage.visuallyHiddenText
++    "id": errorId,
++    "classes": params.errorMessage.classes,
++    "attributes": params.errorMessage.attributes,
++    "html": params.errorMessage.html,
++    "text": params.errorMessage.text,
++    "visuallyHiddenText": params.errorMessage.visuallyHiddenText
+   }) | trim | indent(2) }}
+ {% endif %}
+ 
+-- 
+2.43.0
+

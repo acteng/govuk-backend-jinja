@@ -8,7 +8,7 @@ Subject: [PATCH] Checkboxes: Migrate dictionary keys
  1 file changed, 26 insertions(+), 26 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/checkboxes/template.html b/src/govuk_backend_jinja/templates/components/checkboxes/template.html
-index 678c4d9..a27385b 100644
+index 678c4d92..a27385be 100644
 --- a/src/govuk_backend_jinja/templates/components/checkboxes/template.html
 +++ b/src/govuk_backend_jinja/templates/components/checkboxes/template.html
 @@ -41,19 +41,19 @@

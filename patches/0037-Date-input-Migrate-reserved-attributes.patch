@@ -8,7 +8,7 @@ Subject: [PATCH] Date input: Migrate reserved attributes
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/date-input/template.html b/src/govuk_backend_jinja/templates/components/date-input/template.html
-index dada374..27a3766 100644
+index dada3747..27a3766b 100644
 --- a/src/govuk_backend_jinja/templates/components/date-input/template.html
 +++ b/src/govuk_backend_jinja/templates/components/date-input/template.html
 @@ -11,8 +11,8 @@

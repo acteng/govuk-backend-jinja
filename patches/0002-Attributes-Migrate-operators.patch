@@ -8,7 +8,7 @@ Subject: [PATCH] Attributes: Migrate operators
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
-index bacf2c6..3da8e3f 100644
+index bacf2c69..3da8e3fb 100644
 --- a/src/govuk_backend_jinja/templates/macros/attributes.html
 +++ b/src/govuk_backend_jinja/templates/macros/attributes.html
 @@ -97,10 +97,10 @@

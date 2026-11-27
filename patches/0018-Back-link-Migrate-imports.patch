@@ -9,7 +9,7 @@ Subject: [PATCH] Back link: Migrate imports
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/back-link/macro.html b/src/govuk_backend_jinja/templates/components/back-link/macro.html
-index efcdad2..f59a291 100644
+index efcdad27..f59a291b 100644
 --- a/src/govuk_backend_jinja/templates/components/back-link/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/back-link/macro.html
 @@ -1,3 +1,3 @@
@@ -18,7 +18,7 @@ index efcdad2..f59a291 100644
 +  {%- include "govuk_backend_jinja/components/back-link/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/back-link/template.html b/src/govuk_backend_jinja/templates/components/back-link/template.html
-index 7690314..f7b0884 100644
+index 76903147..f7b08845 100644
 --- a/src/govuk_backend_jinja/templates/components/back-link/template.html
 +++ b/src/govuk_backend_jinja/templates/components/back-link/template.html
 @@ -1,4 +1,4 @@

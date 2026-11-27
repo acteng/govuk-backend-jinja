@@ -1,0 +1,69 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Mon, 23 Nov 2026 13:04:18 +0000
+Subject: [PATCH] Summary list: Migrate reserved attributes
+
+---
+ .../components/summary-list/template.html     | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/summary-list/template.html b/src/govuk_backend_jinja/templates/components/summary-list/template.html
+index f1016749..9657bad8 100644
+--- a/src/govuk_backend_jinja/templates/components/summary-list/template.html
++++ b/src/govuk_backend_jinja/templates/components/summary-list/template.html
+@@ -24,14 +24,14 @@
+       {{ params.title.html | safe | trim | indent(6) if params.title.html else params.title.text }}
+     </h{{ headingLevel }}>
+   {% endif %}
+-  {% if params.actions and params.actions.items.length %}
+-    {% if params.actions.items.length == 1 %}
++  {% if params.actions and params.actions["items"].length %}
++    {% if params.actions["items"].length == 1 %}
+     <div class="govuk-summary-card__actions {%- if params.actions.classes %} {{ params.actions.classes }}{% endif %}">
+-      {{ _actionLink(params.actions.items[0], params.title) | trim | indent(4) }}
++      {{ _actionLink(params.actions["items"][0], params.title) | trim | indent(4) }}
+     </div>
+     {% else %}
+     <ul class="govuk-summary-card__actions {%- if params.actions.classes %} {{ params.actions.classes }}{% endif %}">
+-      {% for action in params.actions.items %}
++      {% for action in params.actions["items"] %}
+       <li class="govuk-summary-card__action">
+         {{ _actionLink(action, params.title) | trim | indent(8) }}
+       </li>
+@@ -50,27 +50,27 @@
+ {#- Determine if we need 2 or 3 columns #}
+ {%- set anyRowHasActions = false %}
+ {% for row in params.rows %}
+-  {% set anyRowHasActions = true if row.actions and row.actions.items | length else anyRowHasActions %}
++  {% set anyRowHasActions = true if row.actions and row.actions["items"] | length else anyRowHasActions %}
+ {% endfor -%}
+ 
+ {%- set summaryList -%}
+ <dl class="govuk-summary-list {%- if params.classes %} {{ params.classes }}{% endif %}" {{- govukAttributes(params.attributes) }}>
+ {% for row in params.rows %}
+   {% if row %}
+-  <div class="govuk-summary-list__row {%- if anyRowHasActions and not (row.actions and row.actions.items) %} govuk-summary-list__row--no-actions{% endif %} {%- if row.classes %} {{ row.classes }}{% endif %}">
++  <div class="govuk-summary-list__row {%- if anyRowHasActions and not (row.actions and "items" in row.actions) %} govuk-summary-list__row--no-actions{% endif %} {%- if row.classes %} {{ row.classes }}{% endif %}">
+     <dt class="govuk-summary-list__key {%- if row.key.classes %} {{ row.key.classes }}{% endif %}">
+       {{ row.key.html | safe | trim | indent(6) if row.key.html else row.key.text }}
+     </dt>
+     <dd class="govuk-summary-list__value {%- if row.value.classes %} {{ row.value.classes }}{% endif %}">
+       {{ row.value.html | safe | trim | indent(6) if row.value.html else row.value.text }}
+     </dd>
+-    {% if row.actions and row.actions.items.length %}
++    {% if row.actions and row.actions["items"].length %}
+     <dd class="govuk-summary-list__actions {%- if row.actions.classes %} {{ row.actions.classes }}{% endif %}">
+-      {% if row.actions.items.length == 1 %}
+-        {{- _actionLink(row.actions.items[0], params.card.title if params.card) | trim | indent(6, true) }}
++      {% if row.actions["items"].length == 1 %}
++        {{- _actionLink(row.actions["items"][0], params.card.title if params.card) | trim | indent(6, true) }}
+       {% else %}
+       <ul class="govuk-summary-list__actions-list">
+-        {% for action in row.actions.items %}
++        {% for action in row.actions["items"] %}
+         <li class="govuk-summary-list__actions-list-item">
+           {{ _actionLink(action, params.card.title if params.card) | trim | indent(8) }}
+         </li>
+-- 
+2.43.0
+

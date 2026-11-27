@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alex Coleman <alex.coleman@activetravelengland.gov.uk>
+Date: Fri, 20 Nov 2026 11:54:04 +0000
+Subject: [PATCH] Notification banner: Migrate whitespace control
+
+---
+ .../templates/components/notification-banner/template.html      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/notification-banner/template.html b/src/govuk_backend_jinja/templates/components/notification-banner/template.html
+index b07a0eb0..31a2a679 100644
+--- a/src/govuk_backend_jinja/templates/components/notification-banner/template.html
++++ b/src/govuk_backend_jinja/templates/components/notification-banner/template.html
+@@ -40,7 +40,7 @@
+   {% if caller or params.html %}
+     {{ caller() if caller else params.html | safe | trim | indent(4) }}
+   {% elif params.text %}
+-    {# Set default style for single line content -#}
++    {# Set default style for single line content #}
+     <p class="govuk-notification-banner__heading">
+       {{ params.text | trim | indent(6) }}
+     </p>
+-- 
+2.43.0
+

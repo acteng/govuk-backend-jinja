@@ -77,6 +77,14 @@ This is also required for optional values as they may evaluate to `none`.
 
 ## Control flows
 
+Nunjucks considers the empty dictionary `{}` to be truthy as it is an object, whereas Jinja considers it to be falsey
+because it is empty. Narrow the condition when used in an `if` statement: 
+
+```diff
+-{% if params.meta %}
++{% if params.meta is defined %}
+```
+
 Nunjucks supports `elseif` as an alias for `elif`, whereas Jinja does not:
 
 ```diff

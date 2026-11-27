@@ -9,7 +9,7 @@ Subject: [PATCH] Details: Migrate imports
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/details/macro.html b/src/govuk_backend_jinja/templates/components/details/macro.html
-index e539699..4a40615 100644
+index e5396998..4a40615f 100644
 --- a/src/govuk_backend_jinja/templates/components/details/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/details/macro.html
 @@ -1,3 +1,3 @@
@@ -18,7 +18,7 @@ index e539699..4a40615 100644
 +  {%- include "govuk_backend_jinja/components/details/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/details/template.html b/src/govuk_backend_jinja/templates/components/details/template.html
-index 6f80541..5ab7fd2 100644
+index 6f80541e..5ab7fd24 100644
 --- a/src/govuk_backend_jinja/templates/components/details/template.html
 +++ b/src/govuk_backend_jinja/templates/components/details/template.html
 @@ -1,4 +1,4 @@

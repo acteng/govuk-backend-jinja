@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Thu, 19 Nov 2026 16:38:38 +0000
+Subject: [PATCH] Header: Migrate dictionary keys
+
+---
+ .../templates/components/header/template.html    | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/header/template.html b/src/govuk_backend_jinja/templates/components/header/template.html
+index 429287b8..a81968d8 100644
+--- a/src/govuk_backend_jinja/templates/components/header/template.html
++++ b/src/govuk_backend_jinja/templates/components/header/template.html
+@@ -3,8 +3,8 @@
+ 
+ {% set logoContent %}
+   {{ govukLogo({
+-    classes: "govuk-header__logotype",
+-    ariaLabelText: "GOV.UK"
++    "classes": "govuk-header__logotype",
++    "ariaLabelText": "GOV.UK"
+   }) | trim | indent(8) }}
+   {%- if (params.productName) %}
+     <span class="govuk-header__product-name">
+@@ -14,10 +14,10 @@
+ {% endset %}
+ 
+ {{ govukGenericHeader({
+-  _namespace: 'govuk',
+-  logoHtml: logoContent,
+-  url: params.homepageUrl | default("//gov.uk", true),
+-  containerClasses: params.containerClasses,
+-  classes: params.classes,
+-  attributes: params.attributes
++  "_namespace": 'govuk',
++  "logoHtml": logoContent,
++  "url": params.homepageUrl | default("//gov.uk", true),
++  "containerClasses": params.containerClasses,
++  "classes": params.classes,
++  "attributes": params.attributes
+ }) }}
+-- 
+2.43.0
+
