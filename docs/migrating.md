@@ -55,7 +55,8 @@ Operators differ between Nunjucks and Jinja:
 | `!== false`   | `is not false` |
 | `is not null` | `is not none`  |
 
-Be careful when the `in` operator is used in conjunction with integers and booleans, since in Python `0 == False` and `1 == True`:
+Be careful when the `in` operator is used in conjunction with integers and booleans, since in Python `0 == False` and
+`1 == True`:
 
 ```diff
 -{% if value in [undefined, none, false] %}
