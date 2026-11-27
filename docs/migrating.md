@@ -63,6 +63,18 @@ Be careful when the `in` operator is used in conjunction with integers and boole
 +{% if value in [undefined, none] or value is false %}
 ```
 
+## String concatenation
+
+Nunjucks allows strings to be concatenated with other types when using the `+` operator, whereas Jinja only allows
+strings to be concatenated with other strings. To concatenate a string with other types in Jinja, use the `~` operator:
+
+```diff
+-{%- set hintId = idPrefix + "-" + index + "-hint" %}
++{%- set hintId = idPrefix + "-" ~ index + "-hint" %}
+```
+
+This is also required for optional values as they may evaluate to `none`.
+
 ## Control flows
 
 Nunjucks supports `elseif` as an alias for `elif`, whereas Jinja does not:
