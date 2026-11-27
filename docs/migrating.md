@@ -57,6 +57,13 @@ Operators differ between Nunjucks and Jinja:
 | `!== null`      | `is not none`  |
 | `!== undefined` | `is defined`   |
 
+Be careful when the `in` operator is used in conjunction with integers and booleans, since in Python `0 == False` and `1 == True`:
+
+```diff
+-{% if value in [undefined, none, false] %}
++{% if value in [undefined, none] or value is false %}
+```
+
 ## Dictionary keys
 
 Dictionaries in Nunjucks can use unquoted keys whereas in Jinja they must be string literals:
