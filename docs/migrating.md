@@ -62,6 +62,15 @@ Be careful when the `in` operator is used in conjunction with integers and boole
 +{% if value in [undefined, none] or value is false %}
 ```
 
+## Control flows
+
+Nunjucks supports `elseif` as an alias for `elif`, whereas Jinja does not:
+
+```diff
+-{% elseif params.message %}
++{% elif params.message %}
+```
+
 ## Dictionary keys
 
 Dictionaries in Nunjucks can use unquoted keys whereas in Jinja they must be string literals:
