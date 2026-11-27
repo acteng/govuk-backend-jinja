@@ -12,6 +12,15 @@ extension also changes from `*.njk` to `*.html`:
 +{%- include "govuk_backend_jinja/components/button/template.html" -%}
 ```
 
+## Null types
+
+Nunjucks uses `null` for defined variables without a value, whereas Jinja uses `none`:
+
+```diff
+-{% set value = null %}
++{% set value = none %}
+```
+
 ## Boolean values
 
 Nunjucks outputs boolean values as `true` and `false` whereas Jinja outputs them as `True` and `False`. Boolean

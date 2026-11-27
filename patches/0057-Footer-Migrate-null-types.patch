@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Fri, 27 Nov 2026 11:23:03 +0000
+Subject: [PATCH] Footer: Migrate null types
+
+---
+ .../templates/components/footer/template.html                   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
+index a4bb345..818ce53 100644
+--- a/src/govuk_backend_jinja/templates/components/footer/template.html
++++ b/src/govuk_backend_jinja/templates/components/footer/template.html
+@@ -55,7 +55,7 @@
+         </div>
+         {% endif %}
+         {% endif %}
+-        {% if params.contentLicence !== null %}
++        {% if params.contentLicence !== none %}
+           {# The SVG needs `focusable="false"` so that Internet Explorer does not
+             treat it as an interactive element - without this it will be
+             'focusable' when using the keyboard to navigate. -#}
+-- 
+2.43.0
+

@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Fri, 27 Nov 2026 11:19:18 +0000
+Subject: [PATCH] Attributes: Migrate null types
+
+---
+ src/govuk_backend_jinja/templates/macros/attributes.html | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/macros/attributes.html b/src/govuk_backend_jinja/templates/macros/attributes.html
+index 5fdaf38..bacf2c6 100644
+--- a/src/govuk_backend_jinja/templates/macros/attributes.html
++++ b/src/govuk_backend_jinja/templates/macros/attributes.html
+@@ -79,8 +79,8 @@
+       } %}
+ 
+       {#- Remove values when not provided -#}
+-      {%- if options.value in [undefined, null] %}
+-        {% set value = null %}
++      {%- if options.value in [undefined, none] %}
++        {% set value = none %}
+         {% set valueEscaped = "" %}
+ 
+       {#- Extract unescaped value when `safe` filtered -#}
+@@ -100,7 +100,7 @@
+       {% if options.optional === true and value === true %}
+         {% set attributesHtml = attributesHtml + " " + name | escape %}
+       {#- Skip optional empty attributes or output ` name="value"` pair by default -#}
+-      {% elif (options.optional === true and value not in [undefined, null, false]) or options.optional !== true %}
++      {% elif (options.optional === true and value not in [undefined, none, false]) or options.optional !== true %}
+         {% set attributesHtml = attributesHtml + " " + name | escape + '="' + valueEscaped + '"' %}
+       {% endif %}
+     {% endfor %}
+-- 
+2.43.0
+

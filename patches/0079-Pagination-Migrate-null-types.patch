@@ -1,20 +1,20 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
 Date: Fri, 20 Nov 2026 12:03:29 +0000
-Subject: [PATCH] Pagination: Migrate operators
+Subject: [PATCH] Pagination: Migrate null types
 
 ---
  .../templates/components/pagination/template.html               | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/pagination/template.html b/src/govuk_backend_jinja/templates/components/pagination/template.html
-index 09cc792..44940bb 100644
+index 401b11b..a329717 100644
 --- a/src/govuk_backend_jinja/templates/components/pagination/template.html
 +++ b/src/govuk_backend_jinja/templates/components/pagination/template.html
 @@ -68,7 +68,7 @@
-   {%- if "items" in params %}
+   {%- if params.items %}
    <ul class="govuk-pagination__list">
-   {% for item in params["items"] %}
+   {% for item in params.items %}
 -    {% if item is not null and (item | length) > 0 %}
 +    {% if item is not none and (item | length) > 0 %}
        {{ _pageItem(item) | indent(2) }}
