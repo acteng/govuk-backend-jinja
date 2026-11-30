@@ -4,11 +4,11 @@ Date: Thu, 19 Nov 2026 17:08:19 +0000
 Subject: [PATCH] Input: Migrate dictionary keys
 
 ---
- .../templates/components/input/template.html  | 90 +++++++++----------
- 1 file changed, 45 insertions(+), 45 deletions(-)
+ .../templates/components/input/template.html  | 88 +++++++++----------
+ 1 file changed, 44 insertions(+), 44 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/input/template.html b/src/govuk_backend_jinja/templates/components/input/template.html
-index 393144c2..aa211ea3 100644
+index 952b057b..c9292413 100644
 --- a/src/govuk_backend_jinja/templates/components/input/template.html
 +++ b/src/govuk_backend_jinja/templates/components/input/template.html
 @@ -27,43 +27,43 @@
@@ -21,14 +21,13 @@ index 393144c2..aa211ea3 100644
 -      type: params.type | default("text", true),
 -      spellcheck: {
 -        value: params.spellcheck | string
--          if [true, false].includes(params.spellcheck)
 +      "class": classNames,
 +      "id": id,
 +      "name": params.name,
 +      "type": params.type | default("text", true),
 +      "spellcheck": {
 +        "value": params.spellcheck | string
-+          if params.spellcheck is defined
+           if params.spellcheck in [true, false]
            else false,
 -        optional: true
 +        "optional": true

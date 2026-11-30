@@ -8,7 +8,7 @@ Subject: [PATCH] Input: Migrate boolean values
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/input/template.html b/src/govuk_backend_jinja/templates/components/input/template.html
-index aa211ea3..37bb859f 100644
+index c9292413..29d9a0c6 100644
 --- a/src/govuk_backend_jinja/templates/components/input/template.html
 +++ b/src/govuk_backend_jinja/templates/components/input/template.html
 @@ -32,7 +32,7 @@
@@ -17,7 +17,7 @@ index aa211ea3..37bb859f 100644
        "spellcheck": {
 -        "value": params.spellcheck | string
 +        "value": params.spellcheck | string | lower
-           if params.spellcheck is defined
+           if params.spellcheck in [true, false]
            else false,
          "optional": true
 -- 

@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Mon, 30 Nov 2026 18:12:22 +0000
+Subject: [PATCH] Input: Migrate operators
+
+---
+ .../templates/components/input/template.html                    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/input/template.html b/src/govuk_backend_jinja/templates/components/input/template.html
+index 393144c2..952b057b 100644
+--- a/src/govuk_backend_jinja/templates/components/input/template.html
++++ b/src/govuk_backend_jinja/templates/components/input/template.html
+@@ -33,7 +33,7 @@
+       type: params.type | default("text", true),
+       spellcheck: {
+         value: params.spellcheck | string
+-          if [true, false].includes(params.spellcheck)
++          if params.spellcheck in [true, false]
+           else false,
+         optional: true
+       },
+-- 
+2.43.0
+
