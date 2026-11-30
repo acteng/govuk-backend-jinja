@@ -44,16 +44,17 @@ Nunjucks doesn't escape string literals but Jinja does. Mark string literals con
 
 Operators differ between Nunjucks and Jinja:
 
-| Nunjucks      | Jinja          |
-|---------------|----------------|
-| `===`         | `==`           |
-| `=== true`    | `is true`      |
-| `=== false`   | `is false`     |
-| `is null`     | `is none`      |
-| `!==`         | `!=`           |
-| `!== true`    | `is not true`  |
-| `!== false`   | `is not false` |
-| `is not null` | `is not none`  |
+| Nunjucks         | Jinja          |
+|------------------|----------------|
+| `===`            | `==`           |
+| `=== true`       | `is true`      |
+| `=== false`      | `is false`     |
+| `is null`        | `is none`      |
+| `!==`            | `!=`           |
+| `!== true`       | `is not true`  |
+| `!== false`      | `is not false` |
+| `is not null`    | `is not none`  |
+| `[].includes(x)` | `x in []`      |
 
 Be careful when the `in` operator is used in conjunction with integers and booleans, since in Python `0 == False` and
 `1 == True`:
