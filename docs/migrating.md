@@ -163,3 +163,33 @@ possibly `undefined` or `none` object in Jinja must be guarded with a test:
 -{% if item.summary.html %}
 +{% if item.summary and item.summary.html %}
 ```
+
+## Filters
+
+### length
+
+The length of an array in Nunjucks can be obtained with `arr.length` but this fails in Jinja. Use the `length` filter in
+both Nunjucks and Jinja instead:
+
+```diff
+-{% if params.actions["items"].length == 1 %}
++{% if params.actions["items"] | length == 1 %}
+```
+
+### select
+
+The `select` filter with no test specified defaults to evaluating each object as boolean in both Nunjucks and Jinja. If
+an explicit test of `truthy` is specified then remove it to use the default, as Jinja does not support this test:
+
+```diff
+-{% set navigationItems = params.navigation | select("truthy") %}
++{% set navigationItems = params.navigation | select %}
+```
+
+In Nunjucks the `select` filter returns an array, whereas in Jinja it returns an iterator. This means that a subsequent
+`length` filter will fail in Jinja since iterators do not define a length. Insert a `list` filter instead:
+
+```diff
+-{% set navigationItemsCount = params.navigation | select | length %}
++{% set navigationItemsCount = params.navigation | select | list | length %}
+```
