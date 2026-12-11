@@ -1,0 +1,18 @@
+{
+  "name": "page-template",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "generate-fixtures": "node generate-fixtures.mjs",
+    "build": "npm run generate-fixtures"
+  },
+  "dependencies": {
+    "govuk-frontend": "~6.3.0",
+    "js-yaml": "^4.2.0",
+    "nunjucks": "^3.2.4"
+  }
+}
