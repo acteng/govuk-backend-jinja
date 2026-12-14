@@ -23,8 +23,8 @@ def env_fixture() -> Environment:
     return Environment(loader=loader, autoescape=True, trim_blocks=True, lstrip_blocks=True)
 
 
-@pytest.fixture(name="template")
-def template_fixture(env: Environment, component: str) -> Template:
+@pytest.fixture(name="component_template")
+def component_template_fixture(env: Environment, component: str) -> Template:
     macro = _to_pascal_case(component)
 
     source = f"""
