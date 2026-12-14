@@ -10,7 +10,7 @@ from pytest import Metafunc
 
 
 @dataclass(frozen=True)
-class FrontendFixture:
+class FrontendComponentFixture:
     component: str
     example: str
     options: dict[str, Any]
@@ -49,7 +49,7 @@ def pytest_generate_tests(metafunc: Metafunc) -> None:
     metafunc.parametrize("component,example,options,html", params)
 
 
-def _load_frontend_component_fixtures() -> Generator[FrontendFixture]:
+def _load_frontend_component_fixtures() -> Generator[FrontendComponentFixture]:
     dist_path = Path("node_modules/govuk-frontend/dist")
 
     for fixture_path in sorted(dist_path.glob("govuk/components/*/fixtures.json")):
@@ -58,7 +58,7 @@ def _load_frontend_component_fixtures() -> Generator[FrontendFixture]:
             component = fixtures["component"]
 
             for fixture in fixtures["fixtures"]:
-                yield FrontendFixture(
+                yield FrontendComponentFixture(
                     component=component, example=fixture["name"], options=fixture["options"], html=fixture["html"]
                 )
 
