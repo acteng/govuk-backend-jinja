@@ -13,6 +13,14 @@ class FrontendComponentFixture:
     html: str
 
 
+@dataclass(frozen=True)
+class FrontendTemplateFixture:
+    template: str
+    example: str
+    options: dict[str, Any]
+    html: str
+
+
 def load_frontend_component_fixtures() -> Generator[FrontendComponentFixture]:
     dist_path = Path("node_modules/govuk-frontend/dist")
 
@@ -24,6 +32,20 @@ def load_frontend_component_fixtures() -> Generator[FrontendComponentFixture]:
             for fixture in fixtures["fixtures"]:
                 yield FrontendComponentFixture(
                     component=component, example=fixture["name"], options=fixture["options"], html=fixture["html"]
+                )
+
+
+def load_frontend_template_fixtures() -> Generator[FrontendTemplateFixture]:
+    dist_path = Path("tests/page-template")
+
+    for fixture_path in sorted(dist_path.glob("fixtures.json")):
+        with fixture_path.open("r") as fixture_file:
+            fixtures = json.load(fixture_file)
+            template = fixtures["template"]
+
+            for fixture in fixtures["fixtures"]:
+                yield FrontendTemplateFixture(
+                    template=template, example=fixture["name"], options=fixture["options"], html=fixture["html"]
                 )
 
 
