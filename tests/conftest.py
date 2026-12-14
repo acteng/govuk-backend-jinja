@@ -44,12 +44,12 @@ def pytest_generate_tests(metafunc: Metafunc) -> None:
             _migrate_html(fixture.html),
             id=f"{fixture.component}-{fixture.example}",
         )
-        for fixture in _load_frontend_fixtures()
+        for fixture in _load_frontend_component_fixtures()
     ]
     metafunc.parametrize("component,example,options,html", params)
 
 
-def _load_frontend_fixtures() -> Generator[FrontendFixture]:
+def _load_frontend_component_fixtures() -> Generator[FrontendFixture]:
     dist_path = Path("node_modules/govuk-frontend/dist")
 
     for fixture_path in sorted(dist_path.glob("govuk/components/*/fixtures.json")):
