@@ -35,3 +35,7 @@ def migrate_html(html: str) -> str:
     Jinja escapes double quotes as `&#34;`: https://github.com/pallets/markupsafe/blob/3.0.4/src/markupsafe/_native.py#L7
     """
     return html.replace("&quot;", "&#34;")
+
+
+def to_macro(string: str) -> str:
+    return "govuk" + "".join(segment.title() for segment in string.split("-"))
