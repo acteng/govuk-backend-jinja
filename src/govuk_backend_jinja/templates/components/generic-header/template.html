@@ -1,6 +1,6 @@
 {% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
-{# _namespace is a private macro option which allows the generic header macro
-to also be used by the 'main' header #}
+{#+ _namespace is a private macro option which allows the generic header macro
+to also be used by the 'main' header +#}
 {% set namespace = params._namespace | default("govuk-generic") %}
 
 <div class="{{ namespace }}-header {%- if params.classes %} {{ params.classes }}{% endif %}" {{- govukAttributes(params.attributes) }}>

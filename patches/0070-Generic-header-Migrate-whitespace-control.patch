@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Thu, 17 Dec 2026 11:26:25 +0000
+Subject: [PATCH] Generic header: Migrate whitespace control
+
+---
+ .../templates/components/generic-header/template.html         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/components/generic-header/template.html b/src/govuk_backend_jinja/templates/components/generic-header/template.html
+index 5747ca54..a66ac484 100644
+--- a/src/govuk_backend_jinja/templates/components/generic-header/template.html
++++ b/src/govuk_backend_jinja/templates/components/generic-header/template.html
+@@ -1,6 +1,6 @@
+ {% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+-{# _namespace is a private macro option which allows the generic header macro
+-to also be used by the 'main' header #}
++{#+ _namespace is a private macro option which allows the generic header macro
++to also be used by the 'main' header +#}
+ {% set namespace = params._namespace | default("govuk-generic") %}
+ 
+ <div class="{{ namespace }}-header {%- if params.classes %} {{ params.classes }}{% endif %}" {{- govukAttributes(params.attributes) }}>
+-- 
+2.43.0
+

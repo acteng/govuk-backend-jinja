@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Thu, 17 Dec 2026 16:35:12 +0000
+Subject: [PATCH] Page template: Migrate string concatenation
+
+---
+ src/govuk_backend_jinja/templates/template.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/govuk_backend_jinja/templates/template.html b/src/govuk_backend_jinja/templates/template.html
+index dbaee0ac..06038e84 100644
+--- a/src/govuk_backend_jinja/templates/template.html
++++ b/src/govuk_backend_jinja/templates/template.html
+@@ -28,7 +28,7 @@
+ 
+     {#- OpenGraph images needs to be absolute, so we need either a URL for the image or for assetUrl to be set #}
+     {% if opengraphImageUrl or assetUrl %}
+-    <meta property="og:image" content="{{ opengraphImageUrl | default(assetUrl + "/images/govuk-opengraph-image.png", true) }}">
++    <meta property="og:image" content="{{ opengraphImageUrl | default(assetUrl ~ "/images/govuk-opengraph-image.png", true) }}">
+     {% endif %}
+   </head>
+   <body class="govuk-template__body {%- if bodyClasses %} {{ bodyClasses }}{% endif %}" {{- govukAttributes(bodyAttributes) }}>
+-- 
+2.43.0
+

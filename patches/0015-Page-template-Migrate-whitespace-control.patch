@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Tue, 15 Dec 2026 12:24:54 +0000
+Subject: [PATCH] Page template: Migrate whitespace control
+
+---
+ src/govuk_backend_jinja/templates/template.html | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/template.html b/src/govuk_backend_jinja/templates/template.html
+index 06038e84..355e9aa5 100644
+--- a/src/govuk_backend_jinja/templates/template.html
++++ b/src/govuk_backend_jinja/templates/template.html
+@@ -26,7 +26,7 @@
+       <link rel="manifest" href="{{ assetPath }}/manifest.json">
+     {% endblock %}
+ 
+-    {#- OpenGraph images needs to be absolute, so we need either a URL for the image or for assetUrl to be set #}
++    {# OpenGraph images needs to be absolute, so we need either a URL for the image or for assetUrl to be set #}
+     {% if opengraphImageUrl or assetUrl %}
+     <meta property="og:image" content="{{ opengraphImageUrl | default(assetUrl ~ "/images/govuk-opengraph-image.png", true) }}">
+     {% endif %}
+@@ -44,7 +44,7 @@
+       {% endblock -%}
+     {% endblock %}
+ 
+-    {# Only output <header> if any of its child blocks have content. #}
++    {#+ Only output <header> if any of its child blocks have content. +#}
+     {% macro _govukTemplateHeader() %}
+       {%- if caller() | trim | length > 0 %}
+         <header class="govuk-template__header {%- if headerClasses %} {{ headerClasses }}{% endif %}" {{- govukAttributes(headerAttributes)}}>
+@@ -83,7 +83,7 @@
+       </div>
+     {% endblock %}
+ 
+-    {# Only output <footer> if any of its child blocks have content. #}
++    {#+ Only output <footer> if any of its child blocks have content. +#}
+     {% macro _govukTemplateFooter() %}
+       {%- if caller() | trim | length > 0 %}
+         <footer class="govuk-template__footer {%- if footerClasses %} {{ footerClasses }}{% endif %}" {{- govukAttributes(footerAttributes)}}>
+-- 
+2.43.0
+
