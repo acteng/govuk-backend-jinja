@@ -91,7 +91,7 @@ To check formatting, lint the code, and run the tests:
 make verify
 ```
 
-## Recreate the patches
+## Recreating the patches
 
 To recreate the patches:
 
