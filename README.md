@@ -2,6 +2,25 @@
 
 Port of GOV.UK Frontend Nunjucks templates to Jinja templates for Python.
 
+[GOV.UK Frontend](https://frontend.design-system.service.gov.uk/) provides Nunjucks templates to generate the HTML for
+pages and components that use the [GOV.UK Design System](https://design-system.service.gov.uk/).
+[Nunjucks](https://mozilla.github.io/nunjucks/) is a templating language for JavaScript that is based on the Python
+templating language [Jinja](https://jinja.palletsprojects.com/). The two have many similarities but they also differ due
+to differences in their underlying programming languages. Unfortunately this means that GOV.UK Frontend cannot be used
+directly with Python.
+
+[GOV.UK Frontend Jinja Macros](https://github.com/LandRegistry/govuk-frontend-jinja) has kindly provided a port of
+GOV.UK Frontend to Jinja for many years. It achieves this by manually incorporating upstream changes when new versions
+are released, migrating any template changes from Nunjucks to Jinja as part of this process. The resulting Jinja
+templates are then tested against the [GOV.UK Frontend test fixtures](https://frontend.design-system.service.gov.uk/testing-your-html/#test-if-your-html-matches-gov-uk-frontend)
+to ensure consistency. 
+
+This project takes a different approach to achieve a similar aim. Instead of incorporating upstream changes on every
+release, a set of patches are maintained that automate migrating the Nunjucks templates to Jinja. This means that the
+Jinja templates can be rebuilt from scratch whenever upstream changes, which minimises any chance of discrepancy between
+the two. A useful side effect of this approach is that the differences between the two templating languages are laid
+bare, allowing these to be rationalised over time to reduce the maintenance burden.
+
 ## Building
 
 1. Install GOV.UK Frontend:
