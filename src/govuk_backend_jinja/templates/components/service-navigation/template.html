@@ -94,7 +94,7 @@ data-module="govuk-service-navigation"
 
 {# If a service name is included, we use a <section> element with an
   aria-label to create a containing landmark region. Otherwise, the <nav> in
-  the innerContent can do the job just fine by itself. #}
+  the innerContent can do the job just fine by itself. +#}
 {% if params.serviceName or (params.slots and (params.slots.start or params.slots.end)) %}
   <section aria-label="{{ params.ariaLabel | default("Service information") }}" {{ commonAttributes | safe }}>
     {{ innerContent | safe }}

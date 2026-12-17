@@ -1,8 +1,8 @@
-{% from "./macros/attributes.njk" import govukAttributes -%}
-{% from "./components/skip-link/macro.njk" import govukSkipLink -%}
-{% from "./components/header/macro.njk" import govukHeader -%}
-{% from "./components/service-navigation/macro.njk" import govukServiceNavigation -%}
-{% from "./components/footer/macro.njk" import govukFooter -%}
+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+{% from "govuk_backend_jinja/components/skip-link/macro.html" import govukSkipLink -%}
+{% from "govuk_backend_jinja/components/header/macro.html" import govukHeader -%}
+{% from "govuk_backend_jinja/components/service-navigation/macro.html" import govukServiceNavigation -%}
+{% from "govuk_backend_jinja/components/footer/macro.html" import govukFooter -%}
 
 {# Hardcoded value is $govuk-brand-blue -#}
 {% set themeColor = themeColor | default("#1d70b8", true) -%}
@@ -26,9 +26,9 @@
       <link rel="manifest" href="{{ assetPath }}/manifest.json">
     {% endblock %}
 
-    {#- OpenGraph images needs to be absolute, so we need either a URL for the image or for assetUrl to be set #}
+    {# OpenGraph images needs to be absolute, so we need either a URL for the image or for assetUrl to be set #}
     {% if opengraphImageUrl or assetUrl %}
-    <meta property="og:image" content="{{ opengraphImageUrl | default(assetUrl + "/images/govuk-opengraph-image.png", true) }}">
+    <meta property="og:image" content="{{ opengraphImageUrl | default(assetUrl ~ "/images/govuk-opengraph-image.png", true) }}">
     {% endif %}
   </head>
   <body class="govuk-template__body {%- if bodyClasses %} {{ bodyClasses }}{% endif %}" {{- govukAttributes(bodyAttributes) }}>
@@ -38,13 +38,13 @@
     {% block govukSkipLink %}
       {%- block skipLink %}
         {{ govukSkipLink({
-          href: '#main-content',
-          text: 'Skip to main content'
+          "href": '#main-content',
+          "text": 'Skip to main content'
         }) }}
       {% endblock -%}
     {% endblock %}
 
-    {# Only output <header> if any of its child blocks have content. #}
+    {#+ Only output <header> if any of its child blocks have content. +#}
     {% macro _govukTemplateHeader() %}
       {%- if caller() | trim | length > 0 %}
         <header class="govuk-template__header {%- if headerClasses %} {{ headerClasses }}{% endif %}" {{- govukAttributes(headerAttributes)}}>
@@ -62,8 +62,8 @@
         {% block govukServiceNavigation %}
           {%- if serviceName %}
             {{ govukServiceNavigation({
-              serviceName: serviceName,
-              serviceUrl: serviceUrl
+              "serviceName": serviceName,
+              "serviceUrl": serviceUrl
             }) }}
           {%- endif  %}
         {% endblock %}
@@ -83,7 +83,7 @@
       </div>
     {% endblock %}
 
-    {# Only output <footer> if any of its child blocks have content. #}
+    {#+ Only output <footer> if any of its child blocks have content. +#}
     {% macro _govukTemplateFooter() %}
       {%- if caller() | trim | length > 0 %}
         <footer class="govuk-template__footer {%- if footerClasses %} {{ footerClasses }}{% endif %}" {{- govukAttributes(footerAttributes)}}>

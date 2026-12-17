@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Tue, 15 Dec 2026 12:30:33 +0000
+Subject: [PATCH] Page template: Migrate dictionary keys
+
+---
+ src/govuk_backend_jinja/templates/template.html | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/template.html b/src/govuk_backend_jinja/templates/template.html
+index a9aeea27..dbaee0ac 100644
+--- a/src/govuk_backend_jinja/templates/template.html
++++ b/src/govuk_backend_jinja/templates/template.html
+@@ -38,8 +38,8 @@
+     {% block govukSkipLink %}
+       {%- block skipLink %}
+         {{ govukSkipLink({
+-          href: '#main-content',
+-          text: 'Skip to main content'
++          "href": '#main-content',
++          "text": 'Skip to main content'
+         }) }}
+       {% endblock -%}
+     {% endblock %}
+@@ -62,8 +62,8 @@
+         {% block govukServiceNavigation %}
+           {%- if serviceName %}
+             {{ govukServiceNavigation({
+-              serviceName: serviceName,
+-              serviceUrl: serviceUrl
++              "serviceName": serviceName,
++              "serviceUrl": serviceUrl
+             }) }}
+           {%- endif  %}
+         {% endblock %}
+-- 
+2.43.0
+

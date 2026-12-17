@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Hobson <mark.hobson@activetravelengland.gov.uk>
+Date: Tue, 15 Dec 2026 11:51:07 +0000
+Subject: [PATCH] Page template: Migrate imports
+
+---
+ src/govuk_backend_jinja/templates/template.html | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/src/govuk_backend_jinja/templates/template.html b/src/govuk_backend_jinja/templates/template.html
+index 0a8ff607..a9aeea27 100644
+--- a/src/govuk_backend_jinja/templates/template.html
++++ b/src/govuk_backend_jinja/templates/template.html
+@@ -1,8 +1,8 @@
+-{% from "./macros/attributes.njk" import govukAttributes -%}
+-{% from "./components/skip-link/macro.njk" import govukSkipLink -%}
+-{% from "./components/header/macro.njk" import govukHeader -%}
+-{% from "./components/service-navigation/macro.njk" import govukServiceNavigation -%}
+-{% from "./components/footer/macro.njk" import govukFooter -%}
++{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
++{% from "govuk_backend_jinja/components/skip-link/macro.html" import govukSkipLink -%}
++{% from "govuk_backend_jinja/components/header/macro.html" import govukHeader -%}
++{% from "govuk_backend_jinja/components/service-navigation/macro.html" import govukServiceNavigation -%}
++{% from "govuk_backend_jinja/components/footer/macro.html" import govukFooter -%}
+ 
+ {# Hardcoded value is $govuk-brand-blue -#}
+ {% set themeColor = themeColor | default("#1d70b8", true) -%}
+-- 
+2.43.0
+

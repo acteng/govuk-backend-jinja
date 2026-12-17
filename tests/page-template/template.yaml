@@ -1,0 +1,158 @@
+# Work around: https://github.com/alphagov/govuk-frontend/issues/7717
+examples:
+  # Based on: https://github.com/alphagov/govuk-frontend/blob/v6.3.0/packages/govuk-frontend-review/src/views/examples/template-default/index.njk
+  - name: default
+    options:
+      blocks:
+        head: <link rel="stylesheet" href="/stylesheets/app.min.css">
+        content: |
+          <!-- block:content -->
+          <h1 class="govuk-heading-xl">Default page template</h1>
+          <!-- endblock:content -->
+        bodyEnd: |
+          <!-- block:bodyEnd -->
+          <script type="module" src="/javascripts/govuk-frontend.min.js"></script>
+          <script type="module">
+            import { initAll } from '/javascripts/govuk-frontend.min.js'
+            initAll()
+          </script>
+          <!-- endblock:bodyEnd -->
+  # Based on: https://github.com/alphagov/govuk-frontend/blob/v6.3.0/packages/govuk-frontend-review/src/views/examples/template-custom/index.njk
+  # Note: Macros are commented out since they are not portable to other template languages
+  - name: custom
+    options:
+      variables:
+        htmlClasses: app-html-class
+        htmlLang: fr
+        assetPath: ''
+        themeColor: blue
+        bodyClasses: app-body-class
+        containerClasses: app-width-container--wide
+        assetUrl: https://govuk-frontend-review.herokuapp.com/assets
+        mainClasses: govuk-main-wrapper--auto-spacing app-main-class
+      blocks:
+        pageTitle: GOV.UK - Le meilleur endroit pour trouver des services gouvernementaux et de l'information
+        headIcons: |
+          <!-- block:headIcons -->
+            {{ super() }}
+          <!-- endblock:headIcons -->
+        head: |
+          <!-- block:head -->
+          <link rel="stylesheet" href="/stylesheets/app.min.css">
+          <!-- endblock:head -->
+        bodyStart: |
+          <!-- block:bodyStart -->
+          <!-- endblock:bodyStart -->
+        govukSkipLink: |
+          <!-- block:govukSkipLink -->
+          <!-- govukSkipLink({
+            href: '#main-content',
+            text: 'Passer au contenu principal'
+          }) -->
+          <!-- endblock:govukSkipLink -->
+        header: |
+          <!-- block:header -->
+          {{ super() }}
+          <!-- endblock:header -->
+        headerStart: |
+          <!-- block:headerStart -->
+          <!-- endblock:headerStart -->
+        govukHeader: |
+          <!-- block:header -->
+          <!-- govukHeader({
+            serviceName: "Nom du service",
+            containerClasses: containerClasses,
+            navigation: [
+              {
+                href: '#1',
+                text: 'Élément de navigation 1',
+                active: true
+              },
+              {
+                href: '#2',
+                text: 'Élément de navigation 2'
+              },
+              {
+                href: '#3',
+                text: 'Élément de navigation 3'
+              }
+            ]
+          }) -->
+          <!-- endblock:header -->
+        govukServiceNavigation: |
+          <!-- block:govukServiceNavigation -->
+          <!-- endblock:govukServiceNavigation -->
+        headerEnd: |
+          <!-- block:headerEnd -->
+          <!-- govukPhaseBanner({
+            classes: containerClasses,
+            tag: {
+              text: "Alpha"
+            },
+            html: 'C\'est un nouveau service - vos <a class="govuk-link" href="#">commentaires</a> nous aideront à l\'améliorer.'
+          }) -->
+          <!-- endblock:headerEnd -->
+        container: |
+          <!-- block:main -->
+          {{ super() }}
+          <!-- endblock:main -->
+        containerStart: |
+          <!-- block:containerStart -->
+          <!-- govukBackLink({
+            href: "/"
+          }) -->
+          <!-- endblock:containerStart -->
+        main: |
+          <!-- block:main -->
+          {{ super() }}
+          <!-- endblock:main -->
+        content: |
+          <!-- block:content -->
+          {{ super() }}
+          <!-- endblock:content -->
+        containerEnd: |
+          <!-- block:containerEnd -->
+          <!-- endblock:containerEnd -->
+        footer: |
+          <!-- block:footer -->
+          {{ super() }}
+          <!-- endblock:footer -->
+        govukFooter: |
+          <!-- block:govukFooter -->
+          <!-- govukFooter({
+            containerClasses: "app-width-container--wide",
+            "meta": {
+              "items": [
+                {
+                  "href": "#1",
+                  "text": "Aidez-moi"
+                },
+                {
+                  "href": "#2",
+                  "text": "Politique de confidentialité"
+                },
+                {
+                  "href": "#3",
+                  "text": "Contactez-nous"
+                }
+              ]
+            }
+          }) -->
+          <!-- endblock:govukFooter -->
+        bodyEnd: |
+          <!-- block:bodyEnd -->
+          <script type="module" src="/javascripts/govuk-frontend.min.js"></script>
+          <script type="module">
+            import { initAll } from '/javascripts/govuk-frontend.min.js'
+            initAll()
+          </script>
+          <!-- endblock:bodyEnd -->
+  - name: opengraph
+    options:
+      variables:
+        opengraphImageUrl: your-opengraph-image.png
+  - name: service navigation
+    options:
+      variables:
+        serviceName: Service name
+        serviceUrl: '#'
