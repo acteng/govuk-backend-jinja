@@ -93,3 +93,7 @@ To recreate the patches:
 ## Migrating templates
 
 How to [migrate templates](docs/migrating.md) from Nunjucks to Jinja.
+
+## Licence
+
+[MIT License](LICENCE)
