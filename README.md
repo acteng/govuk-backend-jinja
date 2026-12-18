@@ -24,6 +24,36 @@ Jinja templates can be rebuilt from scratch whenever upstream changes, which min
 the two. A useful side effect of this approach is that the differences between the two templating languages are laid
 bare, allowing these to be rationalised over time to reduce the maintenance burden.
 
+## Using
+
+To use the Jinja templates in your project:
+
+1. Install this package in your project (there is [no published package](https://github.com/acteng/govuk-backend-jinja/issues/3)
+   yet)
+
+1. Configure the Jinja environment:
+
+   ```python
+   loader = PrefixLoader({"govuk_backend_jinja": PackageLoader("govuk_backend_jinja")})
+   env = Environment(loader=loader, autoescape=True, trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
+   ```
+
+1. Use the page template:
+
+   ```jinja
+   {% extends "govuk_backend_jinja/template.html" %}
+   ```
+
+1. Add a component, for example:
+
+   ```jinja
+   {% from "govuk_backend_jinja/components/button/macro.html" import govukButton %}
+   
+   {{ govukButton({
+     text: "Example button text"
+   }) }}
+   ```
+
 ## Building
 
 1. Install GOV.UK Frontend:
