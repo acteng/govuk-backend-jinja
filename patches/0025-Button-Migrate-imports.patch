@@ -9,21 +9,21 @@ Subject: [PATCH] Button: Migrate imports
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/button/macro.html b/src/govuk_backend_jinja/templates/components/button/macro.html
-index 352d538c..96a1e52b 100644
+index 352d538c..71b31a2c 100644
 --- a/src/govuk_backend_jinja/templates/components/button/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/button/macro.html
 @@ -1,3 +1,3 @@
  {% macro govukButton(params) %}
 -  {%- include "./template.njk" -%}
-+  {%- include "govuk_backend_jinja/components/button/template.html" -%}
++  {%- include "govuk/components/button/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/button/template.html b/src/govuk_backend_jinja/templates/components/button/template.html
-index 76fc4da6..400d2e47 100644
+index 76fc4da6..250074da 100644
 --- a/src/govuk_backend_jinja/templates/components/button/template.html
 +++ b/src/govuk_backend_jinja/templates/components/button/template.html
 @@ -1,4 +1,4 @@
 -{% from "../../macros/attributes.njk" import govukAttributes %}
-+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
++{% from "govuk/macros/attributes.html" import govukAttributes %}
  
  {#- Set classes for this component #}
  {%- set classNames = "govuk-button" -%}

@@ -8,7 +8,7 @@ Subject: [PATCH] Task list: Migrate string concatenation
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/task-list/template.html b/src/govuk_backend_jinja/templates/components/task-list/template.html
-index 5d7cb100..a47a66d2 100644
+index 3bf63a42..33bf9653 100644
 --- a/src/govuk_backend_jinja/templates/components/task-list/template.html
 +++ b/src/govuk_backend_jinja/templates/components/task-list/template.html
 @@ -4,8 +4,8 @@

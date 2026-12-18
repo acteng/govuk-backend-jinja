@@ -8,11 +8,11 @@ Subject: [PATCH] Tabs: Migrate string concatenation
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/tabs/template.html b/src/govuk_backend_jinja/templates/components/tabs/template.html
-index 5ac15e7a..071b291e 100644
+index de116f67..990fd9c4 100644
 --- a/src/govuk_backend_jinja/templates/components/tabs/template.html
 +++ b/src/govuk_backend_jinja/templates/components/tabs/template.html
 @@ -1,7 +1,7 @@
- {% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
+ {% from "govuk/macros/attributes.html" import govukAttributes %}
  
  {%- macro _tabListItem(params, item, index) %}
 -{% set tabPanelId = item.id if item.id else idPrefix + "-" + index -%}

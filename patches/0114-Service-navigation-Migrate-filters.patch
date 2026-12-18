@@ -8,7 +8,7 @@ Subject: [PATCH] Service navigation: Migrate filters
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/service-navigation/template.html b/src/govuk_backend_jinja/templates/components/service-navigation/template.html
-index dfe1fe04..7a61329c 100644
+index ea2484dc..c556c102 100644
 --- a/src/govuk_backend_jinja/templates/components/service-navigation/template.html
 +++ b/src/govuk_backend_jinja/templates/components/service-navigation/template.html
 @@ -32,8 +32,8 @@ data-module="govuk-service-navigation"

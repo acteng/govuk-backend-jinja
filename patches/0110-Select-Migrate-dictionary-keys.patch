@@ -8,7 +8,7 @@ Subject: [PATCH] Select: Migrate dictionary keys
  1 file changed, 17 insertions(+), 17 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/select/template.html b/src/govuk_backend_jinja/templates/components/select/template.html
-index 6f81f7bb..d2f0138c 100644
+index 245da695..603780f4 100644
 --- a/src/govuk_backend_jinja/templates/components/select/template.html
 +++ b/src/govuk_backend_jinja/templates/components/select/template.html
 @@ -11,34 +11,34 @@

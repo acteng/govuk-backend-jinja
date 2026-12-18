@@ -8,7 +8,7 @@ Subject: [PATCH] Checkboxes: Migrate string concatenation
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/checkboxes/template.html b/src/govuk_backend_jinja/templates/components/checkboxes/template.html
-index 399f26a7..678c4d92 100644
+index df50a9d4..f84aa321 100644
 --- a/src/govuk_backend_jinja/templates/components/checkboxes/template.html
 +++ b/src/govuk_backend_jinja/templates/components/checkboxes/template.html
 @@ -21,7 +21,7 @@

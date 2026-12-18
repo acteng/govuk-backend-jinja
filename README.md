@@ -34,20 +34,20 @@ To use the Jinja templates in your project:
 1. Configure the Jinja environment:
 
    ```python
-   loader = PrefixLoader({"govuk_backend_jinja": PackageLoader("govuk_backend_jinja")})
+   loader = PrefixLoader({"govuk": PackageLoader("govuk_backend_jinja")})
    env = Environment(loader=loader, autoescape=True, trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
    ```
 
 1. Use the page template:
 
    ```jinja
-   {% extends "govuk_backend_jinja/template.html" %}
+   {% extends "govuk/template.html" %}
    ```
 
 1. Add a component, for example:
 
    ```jinja
-   {% from "govuk_backend_jinja/components/button/macro.html" import govukButton %}
+   {% from "govuk/components/button/macro.html" import govukButton %}
    
    {{ govukButton({
      text: "Example button text"

@@ -8,7 +8,7 @@ Subject: [PATCH] Phase banner: Migrate chained optional attributes
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/phase-banner/template.html b/src/govuk_backend_jinja/templates/components/phase-banner/template.html
-index a271aa9d..aeffb80e 100644
+index b552c4f1..86a9cbca 100644
 --- a/src/govuk_backend_jinja/templates/components/phase-banner/template.html
 +++ b/src/govuk_backend_jinja/templates/components/phase-banner/template.html
 @@ -6,9 +6,9 @@

@@ -9,23 +9,23 @@ Subject: [PATCH] Exit this page: Migrate imports
  2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/exit-this-page/macro.html b/src/govuk_backend_jinja/templates/components/exit-this-page/macro.html
-index cbcca089..2d198abb 100644
+index cbcca089..02695a9b 100644
 --- a/src/govuk_backend_jinja/templates/components/exit-this-page/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/exit-this-page/macro.html
 @@ -1,3 +1,3 @@
  {% macro govukExitThisPage(params) %}
 -  {%- include "./template.njk" -%}
-+  {%- include "govuk_backend_jinja/components/exit-this-page/template.html" -%}
++  {%- include "govuk/components/exit-this-page/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/exit-this-page/template.html b/src/govuk_backend_jinja/templates/components/exit-this-page/template.html
-index 3ca2aa7e..d8d08807 100644
+index 3ca2aa7e..f1161b30 100644
 --- a/src/govuk_backend_jinja/templates/components/exit-this-page/template.html
 +++ b/src/govuk_backend_jinja/templates/components/exit-this-page/template.html
 @@ -1,5 +1,5 @@
 -{% from "../../macros/attributes.njk" import govukAttributes %}
 -{% from "../button/macro.njk" import govukButton %}
-+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
-+{% from "govuk_backend_jinja/components/button/macro.html" import govukButton %}
++{% from "govuk/macros/attributes.html" import govukAttributes %}
++{% from "govuk/components/button/macro.html" import govukButton %}
  
  {%- set defaultHtml %}
    <span class="govuk-visually-hidden">Emergency</span> Exit this page

@@ -9,21 +9,21 @@ Subject: [PATCH] Details: Migrate imports
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/details/macro.html b/src/govuk_backend_jinja/templates/components/details/macro.html
-index e5396998..4a40615f 100644
+index e5396998..3c5a538c 100644
 --- a/src/govuk_backend_jinja/templates/components/details/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/details/macro.html
 @@ -1,3 +1,3 @@
  {% macro govukDetails(params) %}
 -  {%- include "./template.njk" -%}
-+  {%- include "govuk_backend_jinja/components/details/template.html" -%}
++  {%- include "govuk/components/details/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/details/template.html b/src/govuk_backend_jinja/templates/components/details/template.html
-index 6f80541e..5ab7fd24 100644
+index 6f80541e..6d682300 100644
 --- a/src/govuk_backend_jinja/templates/components/details/template.html
 +++ b/src/govuk_backend_jinja/templates/components/details/template.html
 @@ -1,4 +1,4 @@
 -{% from "../../macros/attributes.njk" import govukAttributes -%}
-+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
++{% from "govuk/macros/attributes.html" import govukAttributes -%}
  
  <details {%- if params.id %} id="{{ params.id }}"{% endif %} class="govuk-details {%- if params.classes %} {{ params.classes }}{% endif %}"
    {{- govukAttributes(params.attributes) -}}

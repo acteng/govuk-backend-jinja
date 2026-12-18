@@ -8,7 +8,7 @@ Subject: [PATCH] Character count: Migrate chained optional attributes
  1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/character-count/template.html b/src/govuk_backend_jinja/templates/components/character-count/template.html
-index 059a92dd..0b462e93 100644
+index a56e119d..b07cffbc 100644
 --- a/src/govuk_backend_jinja/templates/components/character-count/template.html
 +++ b/src/govuk_backend_jinja/templates/components/character-count/template.html
 @@ -18,9 +18,9 @@

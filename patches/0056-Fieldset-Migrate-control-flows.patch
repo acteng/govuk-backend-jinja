@@ -8,7 +8,7 @@ Subject: [PATCH] Fieldset: Migrate control flows
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/fieldset/template.html b/src/govuk_backend_jinja/templates/components/fieldset/template.html
-index 64696230..80641d3d 100644
+index 841d4427..d14dedb1 100644
 --- a/src/govuk_backend_jinja/templates/components/fieldset/template.html
 +++ b/src/govuk_backend_jinja/templates/components/fieldset/template.html
 @@ -18,7 +18,7 @@

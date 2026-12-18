@@ -8,7 +8,7 @@ Subject: [PATCH] File upload: Migrate dictionary keys
  1 file changed, 29 insertions(+), 29 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/file-upload/template.html b/src/govuk_backend_jinja/templates/components/file-upload/template.html
-index bf310bbb..410801dc 100644
+index 66328590..cdc86a5b 100644
 --- a/src/govuk_backend_jinja/templates/components/file-upload/template.html
 +++ b/src/govuk_backend_jinja/templates/components/file-upload/template.html
 @@ -12,34 +12,34 @@

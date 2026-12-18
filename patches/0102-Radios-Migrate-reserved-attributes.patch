@@ -8,7 +8,7 @@ Subject: [PATCH] Radios: Migrate reserved attributes
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/radios/template.html b/src/govuk_backend_jinja/templates/components/radios/template.html
-index e5b56442..d45587e5 100644
+index 08cfb3d9..2eaaa476 100644
 --- a/src/govuk_backend_jinja/templates/components/radios/template.html
 +++ b/src/govuk_backend_jinja/templates/components/radios/template.html
 @@ -88,7 +88,7 @@

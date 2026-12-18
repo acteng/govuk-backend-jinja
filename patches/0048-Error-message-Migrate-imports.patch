@@ -9,21 +9,21 @@ Subject: [PATCH] Error message: Migrate imports
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/error-message/macro.html b/src/govuk_backend_jinja/templates/components/error-message/macro.html
-index 053b23bd..6523c03b 100644
+index 053b23bd..e626fd84 100644
 --- a/src/govuk_backend_jinja/templates/components/error-message/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/error-message/macro.html
 @@ -1,3 +1,3 @@
  {% macro govukErrorMessage(params) %}
 -  {%- include "./template.njk" -%}
-+  {%- include "govuk_backend_jinja/components/error-message/template.html" -%}
++  {%- include "govuk/components/error-message/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/error-message/template.html b/src/govuk_backend_jinja/templates/components/error-message/template.html
-index 9503dfdc..d4217d82 100644
+index 9503dfdc..1db49656 100644
 --- a/src/govuk_backend_jinja/templates/components/error-message/template.html
 +++ b/src/govuk_backend_jinja/templates/components/error-message/template.html
 @@ -1,4 +1,4 @@
 -{% from "../../macros/attributes.njk" import govukAttributes -%}
-+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
++{% from "govuk/macros/attributes.html" import govukAttributes -%}
  
  {% set visuallyHiddenText = params.visuallyHiddenText | default("Error") -%}
  {% set errorMessageText = params.html | safe | trim | indent(2) if params.html else params.text -%}

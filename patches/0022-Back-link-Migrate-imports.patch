@@ -9,21 +9,21 @@ Subject: [PATCH] Back link: Migrate imports
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/back-link/macro.html b/src/govuk_backend_jinja/templates/components/back-link/macro.html
-index efcdad27..f59a291b 100644
+index efcdad27..ee18dd2d 100644
 --- a/src/govuk_backend_jinja/templates/components/back-link/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/back-link/macro.html
 @@ -1,3 +1,3 @@
  {% macro govukBackLink(params) %}
 -  {%- include "./template.njk" -%}
-+  {%- include "govuk_backend_jinja/components/back-link/template.html" -%}
++  {%- include "govuk/components/back-link/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/back-link/template.html b/src/govuk_backend_jinja/templates/components/back-link/template.html
-index 76903147..f7b08845 100644
+index 76903147..51630c2a 100644
 --- a/src/govuk_backend_jinja/templates/components/back-link/template.html
 +++ b/src/govuk_backend_jinja/templates/components/back-link/template.html
 @@ -1,4 +1,4 @@
 -{% from "../../macros/attributes.njk" import govukAttributes -%}
-+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
++{% from "govuk/macros/attributes.html" import govukAttributes -%}
  
  <a href="{{ params.href | default('#', true) }}" class="govuk-back-link {%- if params.classes %} {{ params.classes }}{% endif %}"
    {{- govukAttributes(params.attributes) }}>

@@ -8,7 +8,7 @@ Subject: [PATCH] Tabs: Migrate reserved attributes
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/tabs/template.html b/src/govuk_backend_jinja/templates/components/tabs/template.html
-index 826a8109..49779f64 100644
+index bc4ef65c..7b0ae1ca 100644
 --- a/src/govuk_backend_jinja/templates/components/tabs/template.html
 +++ b/src/govuk_backend_jinja/templates/components/tabs/template.html
 @@ -31,15 +31,15 @@

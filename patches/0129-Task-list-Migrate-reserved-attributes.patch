@@ -8,7 +8,7 @@ Subject: [PATCH] Task list: Migrate reserved attributes
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/task-list/template.html b/src/govuk_backend_jinja/templates/components/task-list/template.html
-index 3ae07056..5d7cb100 100644
+index 59ae8392..3bf63a42 100644
 --- a/src/govuk_backend_jinja/templates/components/task-list/template.html
 +++ b/src/govuk_backend_jinja/templates/components/task-list/template.html
 @@ -35,7 +35,7 @@

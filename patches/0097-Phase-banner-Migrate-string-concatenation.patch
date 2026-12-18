@@ -8,7 +8,7 @@ Subject: [PATCH] Phase banner: Migrate string concatenation
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/phase-banner/template.html b/src/govuk_backend_jinja/templates/components/phase-banner/template.html
-index 2c3cc9c9..e465a7d4 100644
+index c3aba495..deca6a83 100644
 --- a/src/govuk_backend_jinja/templates/components/phase-banner/template.html
 +++ b/src/govuk_backend_jinja/templates/components/phase-banner/template.html
 @@ -8,7 +8,7 @@

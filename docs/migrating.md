@@ -9,7 +9,7 @@ extension also changes from `*.njk` to `*.html`:
 
 ```diff
 -{%- include "./template.njk" -%}
-+{%- include "govuk_backend_jinja/components/button/template.html" -%}
++{%- include "govuk/components/button/template.html" -%}
 ```
 
 ## Null types

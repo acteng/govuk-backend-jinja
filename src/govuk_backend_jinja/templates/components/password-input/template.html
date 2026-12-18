@@ -1,8 +1,8 @@
-{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
-{% from "govuk_backend_jinja/macros/i18n.html" import govukI18nAttributes -%}
+{% from "govuk/macros/attributes.html" import govukAttributes -%}
+{% from "govuk/macros/i18n.html" import govukI18nAttributes -%}
 
-{% from "govuk_backend_jinja/components/button/macro.html" import govukButton -%}
-{% from "govuk_backend_jinja/components/input/macro.html" import govukInput -%}
+{% from "govuk/components/button/macro.html" import govukButton -%}
+{% from "govuk/components/input/macro.html" import govukInput -%}
 
 {%- set id = params.id if params.id else params.name -%}
 

@@ -8,7 +8,7 @@ Subject: [PATCH] Select: Migrate chained optional attributes
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/select/template.html b/src/govuk_backend_jinja/templates/components/select/template.html
-index 937cf59e..f3b9c74c 100644
+index 7a5830c2..94b0fce7 100644
 --- a/src/govuk_backend_jinja/templates/components/select/template.html
 +++ b/src/govuk_backend_jinja/templates/components/select/template.html
 @@ -8,8 +8,8 @@

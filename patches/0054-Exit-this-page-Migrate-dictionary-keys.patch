@@ -8,7 +8,7 @@ Subject: [PATCH] Exit this page: Migrate dictionary keys
  1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/exit-this-page/template.html b/src/govuk_backend_jinja/templates/components/exit-this-page/template.html
-index d8d08807..c422c3bb 100644
+index f1161b30..f8493944 100644
 --- a/src/govuk_backend_jinja/templates/components/exit-this-page/template.html
 +++ b/src/govuk_backend_jinja/templates/components/exit-this-page/template.html
 @@ -14,12 +14,12 @@

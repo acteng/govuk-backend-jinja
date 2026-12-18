@@ -8,7 +8,7 @@ Subject: [PATCH] Date input: Migrate string concatenation
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/date-input/template.html b/src/govuk_backend_jinja/templates/components/date-input/template.html
-index 6683e786..3a3ea139 100644
+index 8b06988b..fcac9d52 100644
 --- a/src/govuk_backend_jinja/templates/components/date-input/template.html
 +++ b/src/govuk_backend_jinja/templates/components/date-input/template.html
 @@ -70,7 +70,7 @@

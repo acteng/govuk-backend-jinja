@@ -8,7 +8,7 @@ Subject: [PATCH] Page template: Migrate whitespace control
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/template.html b/src/govuk_backend_jinja/templates/template.html
-index 06038e84..355e9aa5 100644
+index 078a0237..2582aaef 100644
 --- a/src/govuk_backend_jinja/templates/template.html
 +++ b/src/govuk_backend_jinja/templates/template.html
 @@ -26,7 +26,7 @@

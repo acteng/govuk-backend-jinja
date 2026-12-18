@@ -8,7 +8,7 @@ Subject: [PATCH] Textarea: Migrate chained optional attributes
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/textarea/template.html b/src/govuk_backend_jinja/templates/components/textarea/template.html
-index 9ba33450..254f34b7 100644
+index 9a60e911..dd73725d 100644
 --- a/src/govuk_backend_jinja/templates/components/textarea/template.html
 +++ b/src/govuk_backend_jinja/templates/components/textarea/template.html
 @@ -8,8 +8,8 @@

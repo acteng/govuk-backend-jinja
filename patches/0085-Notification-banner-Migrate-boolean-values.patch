@@ -8,7 +8,7 @@ Subject: [PATCH] Notification banner: Migrate boolean values
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/notification-banner/template.html b/src/govuk_backend_jinja/templates/components/notification-banner/template.html
-index 31a2a679..a2d866d1 100644
+index e9cce3c8..a10af52f 100644
 --- a/src/govuk_backend_jinja/templates/components/notification-banner/template.html
 +++ b/src/govuk_backend_jinja/templates/components/notification-banner/template.html
 @@ -29,7 +29,7 @@

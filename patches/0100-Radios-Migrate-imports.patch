@@ -9,16 +9,16 @@ Subject: [PATCH] Radios: Migrate imports
  2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/radios/macro.html b/src/govuk_backend_jinja/templates/components/radios/macro.html
-index 67b4d8b8..71e38921 100644
+index 67b4d8b8..bba76b2d 100644
 --- a/src/govuk_backend_jinja/templates/components/radios/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/radios/macro.html
 @@ -1,3 +1,3 @@
  {% macro govukRadios(params) %}
 -  {%- include "./template.njk" -%}
-+  {%- include "govuk_backend_jinja/components/radios/template.html" -%}
++  {%- include "govuk/components/radios/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/radios/template.html b/src/govuk_backend_jinja/templates/components/radios/template.html
-index edad7606..d1174bb3 100644
+index edad7606..9c5638a6 100644
 --- a/src/govuk_backend_jinja/templates/components/radios/template.html
 +++ b/src/govuk_backend_jinja/templates/components/radios/template.html
 @@ -1,8 +1,8 @@
@@ -27,11 +27,11 @@ index edad7606..d1174bb3 100644
 -{% from "../fieldset/macro.njk" import govukFieldset %}
 -{% from "../hint/macro.njk" import govukHint %}
 -{% from "../label/macro.njk" import govukLabel %}
-+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
-+{% from "govuk_backend_jinja/components/error-message/macro.html" import govukErrorMessage %}
-+{% from "govuk_backend_jinja/components/fieldset/macro.html" import govukFieldset %}
-+{% from "govuk_backend_jinja/components/hint/macro.html" import govukHint %}
-+{% from "govuk_backend_jinja/components/label/macro.html" import govukLabel %}
++{% from "govuk/macros/attributes.html" import govukAttributes %}
++{% from "govuk/components/error-message/macro.html" import govukErrorMessage %}
++{% from "govuk/components/fieldset/macro.html" import govukFieldset %}
++{% from "govuk/components/hint/macro.html" import govukHint %}
++{% from "govuk/components/label/macro.html" import govukLabel %}
  
  {#- If an id 'prefix' is not passed, fall back to using the name attribute
    instead. We need this for error messages and hints as well -#}

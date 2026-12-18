@@ -8,7 +8,7 @@ Subject: [PATCH] Footer: Migrate null types
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
-index a4bb3452..818ce539 100644
+index 5b0d0891..0fc073f2 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/template.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/template.html
 @@ -55,7 +55,7 @@

@@ -8,7 +8,7 @@ Subject: [PATCH] Page template: Migrate string concatenation
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/template.html b/src/govuk_backend_jinja/templates/template.html
-index dbaee0ac..06038e84 100644
+index e1f3b2f5..078a0237 100644
 --- a/src/govuk_backend_jinja/templates/template.html
 +++ b/src/govuk_backend_jinja/templates/template.html
 @@ -28,7 +28,7 @@

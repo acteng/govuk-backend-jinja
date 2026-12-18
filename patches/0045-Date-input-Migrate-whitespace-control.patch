@@ -8,7 +8,7 @@ Subject: [PATCH] Date input: Migrate whitespace control
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/date-input/template.html b/src/govuk_backend_jinja/templates/components/date-input/template.html
-index 2a10d44e..6683e786 100644
+index 362201ef..8b06988b 100644
 --- a/src/govuk_backend_jinja/templates/components/date-input/template.html
 +++ b/src/govuk_backend_jinja/templates/components/date-input/template.html
 @@ -92,7 +92,7 @@

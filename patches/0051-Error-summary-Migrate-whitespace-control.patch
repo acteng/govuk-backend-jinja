@@ -8,7 +8,7 @@ Subject: [PATCH] Error summary: Migrate whitespace control
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/error-summary/template.html b/src/govuk_backend_jinja/templates/components/error-summary/template.html
-index fff83c20..c66760fd 100644
+index 6a8e94b5..5a10809f 100644
 --- a/src/govuk_backend_jinja/templates/components/error-summary/template.html
 +++ b/src/govuk_backend_jinja/templates/components/error-summary/template.html
 @@ -4,7 +4,7 @@

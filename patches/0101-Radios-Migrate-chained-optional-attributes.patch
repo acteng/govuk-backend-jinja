@@ -8,7 +8,7 @@ Subject: [PATCH] Radios: Migrate chained optional attributes
  1 file changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/radios/template.html b/src/govuk_backend_jinja/templates/components/radios/template.html
-index d1174bb3..e5b56442 100644
+index 9c5638a6..08cfb3d9 100644
 --- a/src/govuk_backend_jinja/templates/components/radios/template.html
 +++ b/src/govuk_backend_jinja/templates/components/radios/template.html
 @@ -10,7 +10,7 @@

@@ -8,7 +8,7 @@ Subject: [PATCH] Notification banner: Migrate whitespace control
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/notification-banner/template.html b/src/govuk_backend_jinja/templates/components/notification-banner/template.html
-index b07a0eb0..31a2a679 100644
+index 7d3754e4..e9cce3c8 100644
 --- a/src/govuk_backend_jinja/templates/components/notification-banner/template.html
 +++ b/src/govuk_backend_jinja/templates/components/notification-banner/template.html
 @@ -40,7 +40,7 @@

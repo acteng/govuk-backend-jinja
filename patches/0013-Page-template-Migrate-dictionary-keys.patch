@@ -8,7 +8,7 @@ Subject: [PATCH] Page template: Migrate dictionary keys
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/template.html b/src/govuk_backend_jinja/templates/template.html
-index a9aeea27..dbaee0ac 100644
+index 56ca0509..e1f3b2f5 100644
 --- a/src/govuk_backend_jinja/templates/template.html
 +++ b/src/govuk_backend_jinja/templates/template.html
 @@ -38,8 +38,8 @@

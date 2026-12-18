@@ -8,7 +8,7 @@ Subject: [PATCH] Summary list: Migrate filters
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/summary-list/template.html b/src/govuk_backend_jinja/templates/components/summary-list/template.html
-index 9657bad8..da1c1c0d 100644
+index 7d158c02..95093bf0 100644
 --- a/src/govuk_backend_jinja/templates/components/summary-list/template.html
 +++ b/src/govuk_backend_jinja/templates/components/summary-list/template.html
 @@ -24,8 +24,8 @@

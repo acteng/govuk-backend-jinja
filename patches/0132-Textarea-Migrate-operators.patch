@@ -8,7 +8,7 @@ Subject: [PATCH] Textarea: Migrate operators
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/textarea/template.html b/src/govuk_backend_jinja/templates/components/textarea/template.html
-index 8cee64b3..9ba33450 100644
+index e56aa631..9a60e911 100644
 --- a/src/govuk_backend_jinja/templates/components/textarea/template.html
 +++ b/src/govuk_backend_jinja/templates/components/textarea/template.html
 @@ -45,7 +45,7 @@

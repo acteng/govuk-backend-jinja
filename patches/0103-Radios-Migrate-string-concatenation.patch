@@ -8,7 +8,7 @@ Subject: [PATCH] Radios: Migrate string concatenation
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/radios/template.html b/src/govuk_backend_jinja/templates/components/radios/template.html
-index d45587e5..73e19bab 100644
+index 2eaaa476..1391b90f 100644
 --- a/src/govuk_backend_jinja/templates/components/radios/template.html
 +++ b/src/govuk_backend_jinja/templates/components/radios/template.html
 @@ -18,7 +18,7 @@

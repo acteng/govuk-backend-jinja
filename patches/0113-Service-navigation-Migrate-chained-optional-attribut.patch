@@ -8,7 +8,7 @@ Subject: [PATCH] Service navigation: Migrate chained optional attributes
  1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/service-navigation/template.html b/src/govuk_backend_jinja/templates/components/service-navigation/template.html
-index cd463d41..dfe1fe04 100644
+index 748d3b37..ea2484dc 100644
 --- a/src/govuk_backend_jinja/templates/components/service-navigation/template.html
 +++ b/src/govuk_backend_jinja/templates/components/service-navigation/template.html
 @@ -13,7 +13,7 @@ data-module="govuk-service-navigation"

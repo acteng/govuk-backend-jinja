@@ -9,21 +9,21 @@ Subject: [PATCH] Generic header: Migrate imports
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/generic-header/macro.html b/src/govuk_backend_jinja/templates/components/generic-header/macro.html
-index 7325d9f6..46593eca 100644
+index 7325d9f6..21ff9a12 100644
 --- a/src/govuk_backend_jinja/templates/components/generic-header/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/generic-header/macro.html
 @@ -1,3 +1,3 @@
  {% macro govukGenericHeader(params) %}
 -  {%- include "./template.njk" -%}
-+  {%- include "govuk_backend_jinja/components/generic-header/template.html" -%}
++  {%- include "govuk/components/generic-header/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/generic-header/template.html b/src/govuk_backend_jinja/templates/components/generic-header/template.html
-index 560180e8..5747ca54 100644
+index 560180e8..3d012238 100644
 --- a/src/govuk_backend_jinja/templates/components/generic-header/template.html
 +++ b/src/govuk_backend_jinja/templates/components/generic-header/template.html
 @@ -1,4 +1,4 @@
 -{% from "../../macros/attributes.njk" import govukAttributes -%}
-+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
++{% from "govuk/macros/attributes.html" import govukAttributes -%}
  {# _namespace is a private macro option which allows the generic header macro
  to also be used by the 'main' header #}
  {% set namespace = params._namespace | default("govuk-generic") %}

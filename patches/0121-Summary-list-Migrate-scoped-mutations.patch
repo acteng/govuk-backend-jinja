@@ -8,7 +8,7 @@ Subject: [PATCH] Summary list: Migrate scoped mutations
  1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/summary-list/template.html b/src/govuk_backend_jinja/templates/components/summary-list/template.html
-index da1c1c0d..c04045d4 100644
+index 95093bf0..4c494695 100644
 --- a/src/govuk_backend_jinja/templates/components/summary-list/template.html
 +++ b/src/govuk_backend_jinja/templates/components/summary-list/template.html
 @@ -48,16 +48,17 @@

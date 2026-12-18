@@ -9,21 +9,21 @@ Subject: [PATCH] Breadcrumbs: Migrate imports
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/breadcrumbs/macro.html b/src/govuk_backend_jinja/templates/components/breadcrumbs/macro.html
-index e215beae..bb4f7a1f 100644
+index e215beae..3b7956c8 100644
 --- a/src/govuk_backend_jinja/templates/components/breadcrumbs/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/breadcrumbs/macro.html
 @@ -1,3 +1,3 @@
  {% macro govukBreadcrumbs(params) %}
 -  {%- include "./template.njk" -%}
-+  {%- include "govuk_backend_jinja/components/breadcrumbs/template.html" -%}
++  {%- include "govuk/components/breadcrumbs/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/breadcrumbs/template.html b/src/govuk_backend_jinja/templates/components/breadcrumbs/template.html
-index b6d09428..e5127fec 100644
+index b6d09428..1d181c0f 100644
 --- a/src/govuk_backend_jinja/templates/components/breadcrumbs/template.html
 +++ b/src/govuk_backend_jinja/templates/components/breadcrumbs/template.html
 @@ -1,4 +1,4 @@
 -{% from "../../macros/attributes.njk" import govukAttributes %}
-+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
++{% from "govuk/macros/attributes.html" import govukAttributes %}
  
  {#- Set classes for this component #}
  {%- set classNames = "govuk-breadcrumbs" -%}

@@ -8,7 +8,7 @@ Subject: [PATCH] Input: Migrate dictionary keys
  1 file changed, 44 insertions(+), 44 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/input/template.html b/src/govuk_backend_jinja/templates/components/input/template.html
-index 952b057b..c9292413 100644
+index 9c8e8330..afa96fe9 100644
 --- a/src/govuk_backend_jinja/templates/components/input/template.html
 +++ b/src/govuk_backend_jinja/templates/components/input/template.html
 @@ -27,43 +27,43 @@

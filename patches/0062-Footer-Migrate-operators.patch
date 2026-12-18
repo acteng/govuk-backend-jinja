@@ -8,7 +8,7 @@ Subject: [PATCH] Footer: Migrate operators
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
-index 818ce539..f4081645 100644
+index 0fc073f2..4a2f7098 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/template.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/template.html
 @@ -55,7 +55,7 @@

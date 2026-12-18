@@ -8,7 +8,7 @@ Subject: [PATCH] Input: Migrate boolean values
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/input/template.html b/src/govuk_backend_jinja/templates/components/input/template.html
-index c9292413..29d9a0c6 100644
+index afa96fe9..4073e39a 100644
 --- a/src/govuk_backend_jinja/templates/components/input/template.html
 +++ b/src/govuk_backend_jinja/templates/components/input/template.html
 @@ -32,7 +32,7 @@

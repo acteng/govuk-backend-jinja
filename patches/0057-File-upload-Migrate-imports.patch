@@ -9,16 +9,16 @@ Subject: [PATCH] File upload: Migrate imports
  2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/file-upload/macro.html b/src/govuk_backend_jinja/templates/components/file-upload/macro.html
-index 33796b96..3ffd8ba1 100644
+index 33796b96..f76d7894 100644
 --- a/src/govuk_backend_jinja/templates/components/file-upload/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/file-upload/macro.html
 @@ -1,3 +1,3 @@
  {% macro govukFileUpload(params) %}
 -  {%- include "./template.njk" -%}
-+  {%- include "govuk_backend_jinja/components/file-upload/template.html" -%}
++  {%- include "govuk/components/file-upload/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/file-upload/template.html b/src/govuk_backend_jinja/templates/components/file-upload/template.html
-index ee9291ed..f9b83d0f 100644
+index ee9291ed..111bb28c 100644
 --- a/src/govuk_backend_jinja/templates/components/file-upload/template.html
 +++ b/src/govuk_backend_jinja/templates/components/file-upload/template.html
 @@ -1,8 +1,8 @@
@@ -27,11 +27,11 @@ index ee9291ed..f9b83d0f 100644
 -{% from "../error-message/macro.njk" import govukErrorMessage %}
 -{% from "../hint/macro.njk" import govukHint %}
 -{% from "../label/macro.njk" import govukLabel %}
-+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
-+{% from "govuk_backend_jinja/macros/i18n.html" import govukI18nAttributes %}
-+{% from "govuk_backend_jinja/components/error-message/macro.html" import govukErrorMessage %}
-+{% from "govuk_backend_jinja/components/hint/macro.html" import govukHint %}
-+{% from "govuk_backend_jinja/components/label/macro.html" import govukLabel %}
++{% from "govuk/macros/attributes.html" import govukAttributes %}
++{% from "govuk/macros/i18n.html" import govukI18nAttributes %}
++{% from "govuk/components/error-message/macro.html" import govukErrorMessage %}
++{% from "govuk/components/hint/macro.html" import govukHint %}
++{% from "govuk/components/label/macro.html" import govukLabel %}
  
  {#- a record of other elements that we need to associate with the input using
    aria-describedby – for example hints or error messages -#}

@@ -8,7 +8,7 @@ Subject: [PATCH] Radios: Migrate scoped mutations
  1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/radios/template.html b/src/govuk_backend_jinja/templates/components/radios/template.html
-index d9c1d904..9daf223f 100644
+index e66bb44b..526b7b6f 100644
 --- a/src/govuk_backend_jinja/templates/components/radios/template.html
 +++ b/src/govuk_backend_jinja/templates/components/radios/template.html
 @@ -10,7 +10,8 @@

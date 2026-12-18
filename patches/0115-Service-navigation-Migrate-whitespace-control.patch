@@ -8,7 +8,7 @@ Subject: [PATCH] Service navigation: Migrate whitespace control
  1 file changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/service-navigation/template.html b/src/govuk_backend_jinja/templates/components/service-navigation/template.html
-index 7a61329c..2e2616ff 100644
+index c556c102..902c03a8 100644
 --- a/src/govuk_backend_jinja/templates/components/service-navigation/template.html
 +++ b/src/govuk_backend_jinja/templates/components/service-navigation/template.html
 @@ -12,11 +12,11 @@ data-module="govuk-service-navigation"

@@ -8,7 +8,7 @@ Subject: [PATCH] Pagination: Migrate null types
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/pagination/template.html b/src/govuk_backend_jinja/templates/components/pagination/template.html
-index 401b11b6..a3297172 100644
+index a4db4ca2..39bbd5af 100644
 --- a/src/govuk_backend_jinja/templates/components/pagination/template.html
 +++ b/src/govuk_backend_jinja/templates/components/pagination/template.html
 @@ -68,7 +68,7 @@

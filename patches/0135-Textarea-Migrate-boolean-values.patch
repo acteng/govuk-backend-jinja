@@ -8,7 +8,7 @@ Subject: [PATCH] Textarea: Migrate boolean values
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/textarea/template.html b/src/govuk_backend_jinja/templates/components/textarea/template.html
-index 1dbf0321..edeacf10 100644
+index 28af2f29..a926bed6 100644
 --- a/src/govuk_backend_jinja/templates/components/textarea/template.html
 +++ b/src/govuk_backend_jinja/templates/components/textarea/template.html
 @@ -45,7 +45,7 @@

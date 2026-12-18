@@ -8,7 +8,7 @@ Subject: [PATCH] File upload: Migrate optional chained attributes
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/file-upload/template.html b/src/govuk_backend_jinja/templates/components/file-upload/template.html
-index f9b83d0f..bf310bbb 100644
+index 111bb28c..66328590 100644
 --- a/src/govuk_backend_jinja/templates/components/file-upload/template.html
 +++ b/src/govuk_backend_jinja/templates/components/file-upload/template.html
 @@ -9,8 +9,8 @@

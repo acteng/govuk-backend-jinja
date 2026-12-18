@@ -8,7 +8,7 @@ Subject: [PATCH] Button: Migrate operators
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/button/template.html b/src/govuk_backend_jinja/templates/components/button/template.html
-index 400d2e47..d3fb133a 100644
+index 250074da..f67de393 100644
 --- a/src/govuk_backend_jinja/templates/components/button/template.html
 +++ b/src/govuk_backend_jinja/templates/components/button/template.html
 @@ -37,7 +37,7 @@

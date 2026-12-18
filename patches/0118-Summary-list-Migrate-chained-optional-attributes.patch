@@ -8,7 +8,7 @@ Subject: [PATCH] Summary list: Migrate chained optional attributes
  1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/summary-list/template.html b/src/govuk_backend_jinja/templates/components/summary-list/template.html
-index d7888690..f1016749 100644
+index 06f6fdce..7834d9f0 100644
 --- a/src/govuk_backend_jinja/templates/components/summary-list/template.html
 +++ b/src/govuk_backend_jinja/templates/components/summary-list/template.html
 @@ -14,7 +14,7 @@

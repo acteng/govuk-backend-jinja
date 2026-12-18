@@ -8,7 +8,7 @@ Subject: [PATCH] Date input: Migrate optional chained attributes
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/date-input/template.html b/src/govuk_backend_jinja/templates/components/date-input/template.html
-index 09794d57..9eeecaca 100644
+index 4e6a6f5f..a48245ff 100644
 --- a/src/govuk_backend_jinja/templates/components/date-input/template.html
 +++ b/src/govuk_backend_jinja/templates/components/date-input/template.html
 @@ -6,7 +6,7 @@

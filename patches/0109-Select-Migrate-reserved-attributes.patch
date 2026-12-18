@@ -8,7 +8,7 @@ Subject: [PATCH] Select: Migrate reserved attributes
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/select/template.html b/src/govuk_backend_jinja/templates/components/select/template.html
-index f3b9c74c..6f81f7bb 100644
+index 94b0fce7..245da695 100644
 --- a/src/govuk_backend_jinja/templates/components/select/template.html
 +++ b/src/govuk_backend_jinja/templates/components/select/template.html
 @@ -49,7 +49,8 @@

@@ -8,11 +8,11 @@ Subject: [PATCH] Pagination: Migrate reserved attributes
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/pagination/template.html b/src/govuk_backend_jinja/templates/components/pagination/template.html
-index a3297172..44940bb8 100644
+index 39bbd5af..7c63b4d9 100644
 --- a/src/govuk_backend_jinja/templates/components/pagination/template.html
 +++ b/src/govuk_backend_jinja/templates/components/pagination/template.html
 @@ -1,6 +1,6 @@
- {% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+ {% from "govuk/macros/attributes.html" import govukAttributes -%}
  
 -{% set blockLevel = not params.items and (params.next or params.previous) -%}
 +{% set blockLevel = "items" not in params and (params.next or params.previous) -%}

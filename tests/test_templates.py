@@ -22,7 +22,7 @@ from tests.frontend import load_frontend_component_fixtures, load_frontend_templ
 def test_component(env: Environment, component: str, example: str, options: dict[str, Any], html: str) -> None:
     macro = to_macro(component)
     source = f"""
-        {{%- from "govuk_backend_jinja/components/{component}/macro.html" import {macro} -%}}
+        {{%- from "govuk/components/{component}/macro.html" import {macro} -%}}
         {{{{- {macro}(params) -}}}}
         """
 
@@ -43,7 +43,7 @@ def test_component(env: Environment, component: str, example: str, options: dict
     ],
 )
 def test_template(env: Environment, template: str, example: str, options: dict[str, Any], html: str) -> None:
-    source = f'{{% extends "govuk_backend_jinja/{template}.html" %}}\n'
+    source = f'{{% extends "govuk/{template}.html" %}}\n'
 
     if "variables" in options:
         for name, content in options["variables"].items():

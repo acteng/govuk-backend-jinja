@@ -9,16 +9,16 @@ Subject: [PATCH] Date input: Migrate imports
  2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/date-input/macro.html b/src/govuk_backend_jinja/templates/components/date-input/macro.html
-index 732cdc67..ff59af7d 100644
+index 732cdc67..8707b8b6 100644
 --- a/src/govuk_backend_jinja/templates/components/date-input/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/date-input/macro.html
 @@ -1,3 +1,3 @@
  {% macro govukDateInput(params) %}
 -  {%- include "./template.njk" -%}
-+  {%- include "govuk_backend_jinja/components/date-input/template.html" -%}
++  {%- include "govuk/components/date-input/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/date-input/template.html b/src/govuk_backend_jinja/templates/components/date-input/template.html
-index a7aeca17..dada3747 100644
+index a7aeca17..647ee471 100644
 --- a/src/govuk_backend_jinja/templates/components/date-input/template.html
 +++ b/src/govuk_backend_jinja/templates/components/date-input/template.html
 @@ -1,8 +1,8 @@
@@ -27,11 +27,11 @@ index a7aeca17..dada3747 100644
 -{% from "../fieldset/macro.njk" import govukFieldset %}
 -{% from "../hint/macro.njk" import govukHint %}
 -{% from "../input/macro.njk" import govukInput %}
-+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
-+{% from "govuk_backend_jinja/components/error-message/macro.html" import govukErrorMessage %}
-+{% from "govuk_backend_jinja/components/fieldset/macro.html" import govukFieldset %}
-+{% from "govuk_backend_jinja/components/hint/macro.html" import govukHint %}
-+{% from "govuk_backend_jinja/components/input/macro.html" import govukInput %}
++{% from "govuk/macros/attributes.html" import govukAttributes %}
++{% from "govuk/components/error-message/macro.html" import govukErrorMessage %}
++{% from "govuk/components/fieldset/macro.html" import govukFieldset %}
++{% from "govuk/components/hint/macro.html" import govukHint %}
++{% from "govuk/components/input/macro.html" import govukInput %}
  
  {#- a record of other elements that we need to associate with the input using
    aria-describedby – for example hints or error messages -#}

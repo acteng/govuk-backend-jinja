@@ -1,8 +1,8 @@
-{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
-{% from "govuk_backend_jinja/components/skip-link/macro.html" import govukSkipLink -%}
-{% from "govuk_backend_jinja/components/header/macro.html" import govukHeader -%}
-{% from "govuk_backend_jinja/components/service-navigation/macro.html" import govukServiceNavigation -%}
-{% from "govuk_backend_jinja/components/footer/macro.html" import govukFooter -%}
+{% from "govuk/macros/attributes.html" import govukAttributes -%}
+{% from "govuk/components/skip-link/macro.html" import govukSkipLink -%}
+{% from "govuk/components/header/macro.html" import govukHeader -%}
+{% from "govuk/components/service-navigation/macro.html" import govukServiceNavigation -%}
+{% from "govuk/components/footer/macro.html" import govukFooter -%}
 
 {# Hardcoded value is $govuk-brand-blue -#}
 {% set themeColor = themeColor | default("#1d70b8", true) -%}

@@ -8,11 +8,11 @@ Subject: [PATCH] Generic header: Migrate whitespace control
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/generic-header/template.html b/src/govuk_backend_jinja/templates/components/generic-header/template.html
-index 5747ca54..a66ac484 100644
+index 3d012238..6c5af275 100644
 --- a/src/govuk_backend_jinja/templates/components/generic-header/template.html
 +++ b/src/govuk_backend_jinja/templates/components/generic-header/template.html
 @@ -1,6 +1,6 @@
- {% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
+ {% from "govuk/macros/attributes.html" import govukAttributes -%}
 -{# _namespace is a private macro option which allows the generic header macro
 -to also be used by the 'main' header #}
 +{#+ _namespace is a private macro option which allows the generic header macro

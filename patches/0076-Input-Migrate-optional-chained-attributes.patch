@@ -8,7 +8,7 @@ Subject: [PATCH] Input: Migrate optional chained attributes
  1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/input/template.html b/src/govuk_backend_jinja/templates/components/input/template.html
-index e1cbc674..393144c2 100644
+index b9ccaa51..d95843bd 100644
 --- a/src/govuk_backend_jinja/templates/components/input/template.html
 +++ b/src/govuk_backend_jinja/templates/components/input/template.html
 @@ -21,8 +21,8 @@

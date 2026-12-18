@@ -8,7 +8,7 @@ Subject: [PATCH] Footer: Migrate reserved attributes
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
-index ef169434..9f7820b2 100644
+index 7c34a6c1..77fb819c 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/template.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/template.html
 @@ -13,10 +13,10 @@

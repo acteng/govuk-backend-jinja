@@ -8,7 +8,7 @@ Subject: [PATCH] Footer: Migrate whitespace control
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
-index 4e62c589..ef169434 100644
+index 09a6f091..7c34a6c1 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/template.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/template.html
 @@ -58,7 +58,7 @@

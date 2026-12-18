@@ -8,7 +8,7 @@ Subject: [PATCH] Header: Migrate dictionary keys
  1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/header/template.html b/src/govuk_backend_jinja/templates/components/header/template.html
-index 429287b8..a81968d8 100644
+index 8d171efc..295258ed 100644
 --- a/src/govuk_backend_jinja/templates/components/header/template.html
 +++ b/src/govuk_backend_jinja/templates/components/header/template.html
 @@ -3,8 +3,8 @@

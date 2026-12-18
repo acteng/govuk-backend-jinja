@@ -8,7 +8,7 @@ Subject: [PATCH] Footer: Migrate control flows
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
-index f4081645..5971a3e0 100644
+index 4a2f7098..36ec34cf 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/template.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/template.html
 @@ -35,7 +35,7 @@

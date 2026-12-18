@@ -8,7 +8,7 @@ Subject: [PATCH] Tabs: Migrate chained optional attributes
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/tabs/template.html b/src/govuk_backend_jinja/templates/components/tabs/template.html
-index 49779f64..5ac15e7a 100644
+index 7b0ae1ca..de116f67 100644
 --- a/src/govuk_backend_jinja/templates/components/tabs/template.html
 +++ b/src/govuk_backend_jinja/templates/components/tabs/template.html
 @@ -31,7 +31,7 @@

@@ -8,7 +8,7 @@ Subject: [PATCH] Select: Migrate boolean values
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/select/template.html b/src/govuk_backend_jinja/templates/components/select/template.html
-index d2f0138c..2f1acc5c 100644
+index 603780f4..20e78b92 100644
 --- a/src/govuk_backend_jinja/templates/components/select/template.html
 +++ b/src/govuk_backend_jinja/templates/components/select/template.html
 @@ -54,7 +54,7 @@

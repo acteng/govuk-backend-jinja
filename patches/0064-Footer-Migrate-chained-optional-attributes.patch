@@ -9,16 +9,16 @@ Subject: [PATCH] Footer: Migrate chained optional attributes
  2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/footer/macro.html b/src/govuk_backend_jinja/templates/components/footer/macro.html
-index 1c234deb..b7a89b54 100644
+index 583ab318..138de107 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/macro.html
 @@ -1,3 +1,3 @@
 -{% macro govukFooter(params) %}
 +{% macro govukFooter(params={}) %}
-   {%- include "govuk_backend_jinja/components/footer/template.html" -%}
+   {%- include "govuk/components/footer/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
-index 5971a3e0..03dcbda9 100644
+index 36ec34cf..a337d04b 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/template.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/template.html
 @@ -74,7 +74,7 @@

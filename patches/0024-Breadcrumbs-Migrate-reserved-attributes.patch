@@ -8,7 +8,7 @@ Subject: [PATCH] Breadcrumbs: Migrate reserved attributes
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/breadcrumbs/template.html b/src/govuk_backend_jinja/templates/components/breadcrumbs/template.html
-index e5127fec..49430a5f 100644
+index 1d181c0f..cf5f5093 100644
 --- a/src/govuk_backend_jinja/templates/components/breadcrumbs/template.html
 +++ b/src/govuk_backend_jinja/templates/components/breadcrumbs/template.html
 @@ -13,7 +13,7 @@

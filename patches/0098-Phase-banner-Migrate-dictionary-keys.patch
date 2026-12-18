@@ -8,7 +8,7 @@ Subject: [PATCH] Phase banner: Migrate dictionary keys
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/phase-banner/template.html b/src/govuk_backend_jinja/templates/components/phase-banner/template.html
-index e465a7d4..a271aa9d 100644
+index deca6a83..b552c4f1 100644
 --- a/src/govuk_backend_jinja/templates/components/phase-banner/template.html
 +++ b/src/govuk_backend_jinja/templates/components/phase-banner/template.html
 @@ -6,9 +6,9 @@

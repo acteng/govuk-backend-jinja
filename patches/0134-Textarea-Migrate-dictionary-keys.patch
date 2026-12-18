@@ -8,7 +8,7 @@ Subject: [PATCH] Textarea: Migrate dictionary keys
  1 file changed, 17 insertions(+), 17 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/textarea/template.html b/src/govuk_backend_jinja/templates/components/textarea/template.html
-index 254f34b7..1dbf0321 100644
+index dd73725d..28af2f29 100644
 --- a/src/govuk_backend_jinja/templates/components/textarea/template.html
 +++ b/src/govuk_backend_jinja/templates/components/textarea/template.html
 @@ -11,34 +11,34 @@

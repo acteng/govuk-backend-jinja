@@ -8,7 +8,7 @@ Subject: [PATCH] Pagination: Migrate string concatenation
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/pagination/template.html b/src/govuk_backend_jinja/templates/components/pagination/template.html
-index 44940bb8..1ccfb7da 100644
+index 7c63b4d9..63d7e3fc 100644
 --- a/src/govuk_backend_jinja/templates/components/pagination/template.html
 +++ b/src/govuk_backend_jinja/templates/components/pagination/template.html
 @@ -41,7 +41,7 @@

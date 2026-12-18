@@ -8,7 +8,7 @@ Subject: [PATCH] Logo: Migrate imports
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/macros/logo.html b/src/govuk_backend_jinja/templates/macros/logo.html
-index b1fb5ec9..cbfe0342 100644
+index b1fb5ec9..a69ff3b2 100644
 --- a/src/govuk_backend_jinja/templates/macros/logo.html
 +++ b/src/govuk_backend_jinja/templates/macros/logo.html
 @@ -2,7 +2,7 @@
@@ -16,7 +16,7 @@ index b1fb5ec9..cbfe0342 100644
  releases of Frontend. #}
  
 -{% from "./attributes.njk" import govukAttributes %}
-+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes %}
++{% from "govuk/macros/attributes.html" import govukAttributes %}
  
  {% macro govukLogo(params) %}
    {#- Default options #}

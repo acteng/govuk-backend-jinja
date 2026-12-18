@@ -9,21 +9,21 @@ Subject: [PATCH] Pagination: Migrate imports
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/pagination/macro.html b/src/govuk_backend_jinja/templates/components/pagination/macro.html
-index 66773fe2..edb32654 100644
+index 66773fe2..e1cd54df 100644
 --- a/src/govuk_backend_jinja/templates/components/pagination/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/pagination/macro.html
 @@ -1,3 +1,3 @@
  {% macro govukPagination(params) %}
 -  {%- include "./template.njk" -%}
-+  {%- include "govuk_backend_jinja/components/pagination/template.html" -%}
++  {%- include "govuk/components/pagination/template.html" -%}
  {% endmacro %}
 diff --git a/src/govuk_backend_jinja/templates/components/pagination/template.html b/src/govuk_backend_jinja/templates/components/pagination/template.html
-index 06b2bbf0..401b11b6 100644
+index 06b2bbf0..a4db4ca2 100644
 --- a/src/govuk_backend_jinja/templates/components/pagination/template.html
 +++ b/src/govuk_backend_jinja/templates/components/pagination/template.html
 @@ -1,4 +1,4 @@
 -{% from "../../macros/attributes.njk" import govukAttributes -%}
-+{% from "govuk_backend_jinja/macros/attributes.html" import govukAttributes -%}
++{% from "govuk/macros/attributes.html" import govukAttributes -%}
  
  {% set blockLevel = not params.items and (params.next or params.previous) -%}
  

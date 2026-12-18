@@ -8,7 +8,7 @@ Subject: [PATCH] Radios: Migrate dictionary keys
  1 file changed, 26 insertions(+), 26 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/radios/template.html b/src/govuk_backend_jinja/templates/components/radios/template.html
-index 73e19bab..d9c1d904 100644
+index 1391b90f..e66bb44b 100644
 --- a/src/govuk_backend_jinja/templates/components/radios/template.html
 +++ b/src/govuk_backend_jinja/templates/components/radios/template.html
 @@ -34,19 +34,19 @@

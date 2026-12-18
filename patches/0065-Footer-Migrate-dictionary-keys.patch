@@ -8,7 +8,7 @@ Subject: [PATCH] Footer: Migrate dictionary keys
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/footer/template.html b/src/govuk_backend_jinja/templates/components/footer/template.html
-index 03dcbda9..4e62c589 100644
+index a337d04b..09a6f091 100644
 --- a/src/govuk_backend_jinja/templates/components/footer/template.html
 +++ b/src/govuk_backend_jinja/templates/components/footer/template.html
 @@ -5,8 +5,8 @@

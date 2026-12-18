@@ -8,13 +8,13 @@ Subject: [PATCH] Header: Migrate chained optional attributes
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/header/macro.html b/src/govuk_backend_jinja/templates/components/header/macro.html
-index 54ed60a3..6e8903fc 100644
+index 49d550c8..3756f210 100644
 --- a/src/govuk_backend_jinja/templates/components/header/macro.html
 +++ b/src/govuk_backend_jinja/templates/components/header/macro.html
 @@ -1,3 +1,3 @@
 -{% macro govukHeader(params) %}
 +{% macro govukHeader(params={}) %}
-   {%- include "govuk_backend_jinja/components/header/template.html" -%}
+   {%- include "govuk/components/header/template.html" -%}
  {% endmacro %}
 -- 
 2.43.0

@@ -8,7 +8,7 @@ Subject: [PATCH] Date input: Migrate dictionary keys
  1 file changed, 35 insertions(+), 35 deletions(-)
 
 diff --git a/src/govuk_backend_jinja/templates/components/date-input/template.html b/src/govuk_backend_jinja/templates/components/date-input/template.html
-index 27a3766b..09794d57 100644
+index 4c2ceaa4..4e6a6f5f 100644
 --- a/src/govuk_backend_jinja/templates/components/date-input/template.html
 +++ b/src/govuk_backend_jinja/templates/components/date-input/template.html
 @@ -16,16 +16,16 @@
