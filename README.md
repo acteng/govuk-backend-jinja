@@ -2,6 +2,9 @@
 
 Port of GOV.UK Frontend Nunjucks templates to Jinja templates for Python.
 
+> [!WARNING]
+> This project is experimental and not recommended for production.
+
 [GOV.UK Frontend](https://frontend.design-system.service.gov.uk/) provides Nunjucks templates to generate the HTML for
 pages and components that use the [GOV.UK Design System](https://design-system.service.gov.uk/).
 [Nunjucks](https://mozilla.github.io/nunjucks/) is a templating language for JavaScript that is based on the Python
