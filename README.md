@@ -134,7 +134,11 @@ To recreate the patches:
    make branch
    ```
 
-1. Rebase as necessary
+1. Rebase as necessary:
+
+   ```bash
+   git rebase -i patches-base
+   ```
 
 1. Serialise the commits as patches on `main`:
 
